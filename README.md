@@ -1,0 +1,2 @@
+# web-portfolyo
+Kendi Portfolyom
