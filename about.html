@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ad Soyad hakkında: eğitim, deneyim, yetenekler ve ilgi alanları.">
+  <title>Hakkımda | Ad Soyad Portfolyo</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Ad Soyad — ana sayfa">
+        <span class="logo-mark" aria-hidden="true">AS</span>
+        <span>Ad Soyad</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="projects.html" class="nav-link">Projeler</a></li>
+          <li><a href="about.html" class="nav-link" aria-current="page">Hakkımda</a></li>
+          <li><a href="contact.html" class="nav-link">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Karanlık moda geç">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menüyü aç">
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <span class="section-eyebrow">Tanışalım</span>
+        <h1 id="page-title">Hakkımda</h1>
+        <p>Kod yazmayı, yeni teknolojiler öğrenmeyi ve öğrendiklerimi paylaşmayı seven bir mühendis adayıyım.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="bio-title">
+      <div class="container about-grid">
+        <img class="about-image reveal" src="img/avatar.svg" alt="Ad Soyad'ın profil fotoğrafı (yer tutucu çizim)" width="400" height="400" loading="lazy">
+
+        <article class="about-text reveal">
+          <h2 id="bio-title">Merhaba! 👋</h2>
+          <p>
+            Örnek Üniversitesi Bilgisayar Mühendisliği bölümünde okuyorum. Programlamaya lisede
+            küçük oyunlar yazarak başladım; bugün ağırlıklı olarak web teknolojileri ve mobil uygulamalar üzerinde çalışıyorum.
+          </p>
+          <p>
+            Sade, anlaşılır ve herkesin kullanabileceği arayüzler tasarlamak en büyük motivasyonum.
+            Boş zamanlarımda açık kaynak projeleri inceliyor, teknik yazılar okuyor ve yeni şeyler deniyorum.
+          </p>
+          <ul class="fact-list">
+            <li><strong>Konum</strong> Şehir, Türkiye</li>
+            <li><strong>Bölüm</strong> Bilgisayar Müh.</li>
+            <li><strong>Diller</strong> Türkçe, İngilizce</li>
+            <li><strong>Odak</strong> Frontend &amp; Mobil</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="timeline-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Yolculuğum</span>
+          <h2 class="section-title" id="timeline-title">Eğitim ve Deneyim</h2>
+        </header>
+
+        <ol class="timeline">
+          <li>
+            <article class="timeline-item reveal">
+              <span class="timeline-date">2023 – Günümüz</span>
+              <h3>Bilgisayar Mühendisliği (Lisans)</h3>
+              <p>Örnek Üniversitesi. Web ve mobil programlama, veri yapıları, veritabanı sistemleri.</p>
+            </article>
+          </li>
+          <li>
+            <article class="timeline-item reveal">
+              <span class="timeline-date">Yaz 2025</span>
+              <h3>Stajyer Frontend Geliştirici</h3>
+              <p>Örnek Yazılım A.Ş. — Şirket içi panelin arayüz bileşenlerini geliştirdim ve erişilebilirlik iyileştirmeleri yaptım.</p>
+            </article>
+          </li>
+          <li>
+            <article class="timeline-item reveal">
+              <span class="timeline-date">2024</span>
+              <h3>Kampüs Yazılım Kulübü — Eğitmen</h3>
+              <p>Birinci sınıf öğrencilerine HTML, CSS ve JavaScript temelleri atölyeleri düzenledim.</p>
+            </article>
+          </li>
+          <li>
+            <article class="timeline-item reveal">
+              <span class="timeline-date">2019 – 2023</span>
+              <h3>Anadolu Lisesi</h3>
+              <p>Sayısal bölüm. İlk programlama deneyimimi Python ile küçük oyunlar yazarak edindim.</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="skillbars-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Yetkinlik</span>
+          <h2 class="section-title" id="skillbars-title">Teknik Seviyem</h2>
+        </header>
+
+        <div class="skill-bars reveal">
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span>HTML &amp; CSS</span><span>90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--level: 90%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span>JavaScript</span><span>85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--level: 85%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span>Java</span><span>75%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--level: 75%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span>Python</span><span>70%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--level: 70%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-header"><span>UI / UX Tasarım</span><span>65%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--level: 65%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="interests-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Kod dışında</span>
+          <h2 class="section-title" id="interests-title">İlgi Alanlarım</h2>
+        </header>
+        <ul class="interest-grid">
+          <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true">📷</span>Fotoğrafçılık</li>
+          <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true">🥾</span>Doğa yürüyüşü</li>
+          <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true">♟️</span>Satranç</li>
+          <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true">🎧</span>Podcast</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span class="current-year">2026</span> Ad Soyad · Saf HTML, CSS ve JavaScript ile yapıldı.</p>
+      <ul class="social-links" aria-label="Sosyal medya bağlantıları">
+        <li><a href="https://github.com/kullaniciadi" target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim">GH</a></li>
+        <li><a href="https://www.linkedin.com/in/kullaniciadi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profilim">in</a></li>
+        <li><a href="mailto:ornek@eposta.com" aria-label="E-posta gönder">@</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

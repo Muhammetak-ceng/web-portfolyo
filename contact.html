@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ad Soyad ile iletişime geçin: iletişim formu, e-posta ve sosyal medya.">
+  <title>İletişim | Ad Soyad Portfolyo</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Ad Soyad — ana sayfa">
+        <span class="logo-mark" aria-hidden="true">AS</span>
+        <span>Ad Soyad</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="projects.html" class="nav-link">Projeler</a></li>
+          <li><a href="about.html" class="nav-link">Hakkımda</a></li>
+          <li><a href="contact.html" class="nav-link" aria-current="page">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Karanlık moda geç">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menüyü aç">
+          <span class="hamburger" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <span class="section-eyebrow">Merhaba deyin</span>
+        <h1 id="page-title"><span class="gradient-text">İletişim</span></h1>
+        <p>Bir proje fikriniz, staj teklifiniz ya da sorunuz mu var? Formu doldurun, en kısa sürede dönüş yapayım.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="İletişim bilgileri ve formu">
+      <div class="container contact-grid">
+        <aside class="contact-info" aria-label="İletişim bilgileri">
+          <article class="info-card reveal">
+            <span class="info-icon" aria-hidden="true">✉️</span>
+            <div>
+              <h3>E-posta</h3>
+              <a href="mailto:ornek@eposta.com">ornek@eposta.com</a>
+            </div>
+          </article>
+          <article class="info-card reveal">
+            <span class="info-icon" aria-hidden="true">📍</span>
+            <div>
+              <h3>Konum</h3>
+              <p>Şehir, Türkiye</p>
+            </div>
+          </article>
+          <article class="info-card reveal">
+            <span class="info-icon" aria-hidden="true">💼</span>
+            <div>
+              <h3>LinkedIn</h3>
+              <a href="https://www.linkedin.com/in/kullaniciadi" target="_blank" rel="noopener noreferrer">linkedin.com/in/kullaniciadi</a>
+            </div>
+          </article>
+          <article class="info-card reveal">
+            <span class="info-icon" aria-hidden="true">⏱️</span>
+            <div>
+              <h3>Yanıt süresi</h3>
+              <p>Genellikle 24 saat içinde</p>
+            </div>
+          </article>
+        </aside>
+
+        <!-- novalidate: tarayıcı balonları yerine JavaScript ile alan yanında Türkçe hata gösterilir;
+             required, minlength, type="email" gibi nitelikler doğrulama kuralı olarak kullanılır. -->
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Ad Soyad <span class="required-mark" aria-hidden="true">*</span></label>
+              <input class="form-control" type="text" id="name" name="name" required minlength="3" maxlength="60" autocomplete="name" aria-describedby="name-error">
+              <p class="field-error" id="name-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-posta <span class="required-mark" aria-hidden="true">*</span></label>
+              <input class="form-control" type="email" id="email" name="email" required maxlength="100" autocomplete="email" placeholder="ornek@eposta.com" aria-describedby="email-error">
+              <p class="field-error" id="email-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="subject">Konu <span class="required-mark" aria-hidden="true">*</span></label>
+              <select class="form-control" id="subject" name="subject" required aria-describedby="subject-error">
+                <option value="">Bir konu seçin</option>
+                <option value="proje">Proje teklifi</option>
+                <option value="staj">Staj / iş fırsatı</option>
+                <option value="soru">Soru / geri bildirim</option>
+                <option value="diger">Diğer</option>
+              </select>
+              <p class="field-error" id="subject-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="message">Mesajınız <span class="required-mark" aria-hidden="true">*</span></label>
+              <textarea class="form-control" id="message" name="message" required minlength="20" maxlength="500" aria-describedby="message-hint message-error"></textarea>
+              <div class="field-hint" id="message-hint">
+                <span>En az 20 karakter yazın.</span>
+                <span class="char-counter" id="char-counter">0 / 500</span>
+              </div>
+              <p class="field-error" id="message-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label class="checkbox-label" for="consent">
+                <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+                Bilgilerimin yalnızca bu mesaja yanıt vermek için kullanılmasını kabul ediyorum.
+              </label>
+              <p class="field-error" id="consent-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Mesajı Gönder 🚀</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clear-draft-btn">Formu Temizle</button>
+            <span class="draft-note" id="draft-note" aria-live="polite"></span>
+          </div>
+
+          <div class="form-alert" id="form-alert" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span class="current-year">2026</span> Ad Soyad · Saf HTML, CSS ve JavaScript ile yapıldı.</p>
+      <ul class="social-links" aria-label="Sosyal medya bağlantıları">
+        <li><a href="https://github.com/kullaniciadi" target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim">GH</a></li>
+        <li><a href="https://www.linkedin.com/in/kullaniciadi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profilim">in</a></li>
+        <li><a href="mailto:ornek@eposta.com" aria-label="E-posta gönder">@</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
