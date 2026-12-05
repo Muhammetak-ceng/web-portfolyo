@@ -1,0 +1,8 @@
+# Ödev yönergesi (sitenin parçası değil)
+*.pdf
+
+# Yerel araç ayarları
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
