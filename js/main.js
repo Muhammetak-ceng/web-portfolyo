@@ -1,7 +1,7 @@
 /*
  * main.js — Tüm sayfalarda ortak kullanılan kodlar.
- *  - Mobil menü (aç / kapat)
- *  - Karanlık mod (localStorage'da saklanır)
+ *  - Mobil menü (aç / kapat, dış tıklama, Escape, pencere boyutu)
+ *  - Karanlık mod (localStorage'da saklanır, sekmeler arası eşitlenir)
  *  - Kaydırınca beliren bölümler ve header gölgesi
  *  - Ortak yardımcılar: fetchJson, renderStatus, createProjectCard, favoriler
  */
@@ -10,6 +10,7 @@ const THEME_STORAGE_KEY = "portfolio-theme";
 const FAVORITES_STORAGE_KEY = "portfolio-favorites";
 const DATA_URL = "data/data.json";
 const DESKTOP_NAV_BREAKPOINT = 768;
+const FETCH_TIMEOUT_MS = 10000;
 
 /* ---------- Güvenli localStorage yardımcıları ---------- */
 function readFromStorage(key, fallbackValue) {
@@ -29,6 +30,14 @@ function writeToStorage(key, value) {
   }
 }
 
+function removeFromStorage(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch (error) {
+    console.warn("localStorage'dan silinemedi:", error);
+  }
+}
+
 /* ---------- DOM yardımcısı: createElement + sınıf + metin ---------- */
 function createElement(tagName, className, text) {
   const element = document.createElement(tagName);
@@ -42,8 +51,12 @@ function createElement(tagName, className, text) {
   return element;
 }
 
-/* Yalnızca http/https bağlantılarına izin verir (javascript: gibi zararlı URL'leri engeller) */
+/* Yalnızca boş olmayan http/https bağlantılarına izin verir (javascript: vb. engellenir) */
 function isSafeUrl(url) {
+  if (typeof url !== "string" || url.trim() === "") {
+    return false;
+  }
+
   try {
     const parsedUrl = new URL(url, window.location.href);
     return parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:";
@@ -52,21 +65,31 @@ function isSafeUrl(url) {
   }
 }
 
-/* ---------- Veri çekme: fetch + async/await ---------- */
+/* ---------- Veri çekme: fetch + async/await + zaman aşımı ---------- */
 async function fetchJson(url) {
-  const response = await fetch(url);
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
-  if (!response.ok) {
-    const httpError = new Error(`Sunucu ${response.status} durum koduyla yanıt verdi.`);
-    httpError.status = response.status;
-    throw httpError;
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+
+    if (!response.ok) {
+      const httpError = new Error(`Sunucu ${response.status} durum koduyla yanıt verdi.`);
+      httpError.status = response.status;
+      throw httpError;
+    }
+
+    return await response.json();
+  } finally {
+    clearTimeout(timeoutId);
   }
-
-  return response.json();
 }
 
 /* ---------- Yükleniyor / hata kutusu ---------- */
 function renderStatus(container, type, message, onRetry) {
+  if (!container) return;
+
+  container.setAttribute("aria-busy", String(type === "loading"));
   container.replaceChildren();
 
   const statusBox = createElement("div", `status-box status-box--${type}`);
@@ -186,27 +209,47 @@ function createProjectCard(project, onFavoriteChange) {
 }
 
 /* ---------- Karanlık mod ---------- */
-function updateThemeButton(themeButton) {
-  const darkActive = document.documentElement.classList.contains("dark");
-  const icon = themeButton.querySelector(".theme-icon");
-  icon.textContent = darkActive ? "☀️" : "🌙";
-  themeButton.setAttribute("aria-label", darkActive ? "Aydınlık moda geç" : "Karanlık moda geç");
+function applyThemeMode(isDark, themeButton) {
+  document.documentElement.classList.toggle("dark", isDark);
+
+  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+  if (colorSchemeMeta) {
+    colorSchemeMeta.content = isDark ? "dark" : "light";
+  }
+
+  if (themeButton) {
+    const icon = themeButton.querySelector(".theme-icon");
+    if (icon) {
+      icon.textContent = isDark ? "☀️" : "🌙";
+    }
+    themeButton.setAttribute("aria-label", isDark ? "Aydınlık moda geç" : "Karanlık moda geç");
+    themeButton.setAttribute("aria-pressed", String(isDark));
+  }
 }
 
 function setupThemeToggle() {
   const themeButton = document.getElementById("theme-toggle");
   if (!themeButton) return;
 
-  updateThemeButton(themeButton);
+  applyThemeMode(document.documentElement.classList.contains("dark"), themeButton);
 
   themeButton.addEventListener("click", () => {
-    const darkActive = document.documentElement.classList.toggle("dark");
+    const darkActive = !document.documentElement.classList.contains("dark");
+    applyThemeMode(darkActive, themeButton);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, darkActive ? "dark" : "light");
     } catch (error) {
       console.warn("Tema tercihi kaydedilemedi:", error);
     }
-    updateThemeButton(themeButton);
+  });
+
+  // Başka bir sekmede tema değişirse bu sekmeyi de güncelle
+  window.addEventListener("storage", (event) => {
+    if (event.key !== THEME_STORAGE_KEY) return;
+    const isDark =
+      event.newValue === "dark" ||
+      (event.newValue === null && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    applyThemeMode(isDark, themeButton);
   });
 }
 
@@ -214,12 +257,12 @@ function setupThemeToggle() {
 function setupMobileNav() {
   const navToggle = document.getElementById("nav-toggle");
   const mainNav = document.getElementById("main-nav");
+  const siteHeader = document.getElementById("site-header");
   if (!navToggle || !mainNav) return;
 
   function setMenuOpen(isOpen) {
     mainNav.classList.toggle("is-open", isOpen);
     navToggle.setAttribute("aria-expanded", String(isOpen));
-    navToggle.setAttribute("aria-label", isOpen ? "Menüyü kapat" : "Menüyü aç");
   }
 
   navToggle.addEventListener("click", () => {
@@ -229,6 +272,17 @@ function setupMobileNav() {
   // Bir bağlantıya tıklanınca menüyü kapat
   mainNav.addEventListener("click", (event) => {
     if (event.target.closest("a")) {
+      setMenuOpen(false);
+    }
+  });
+
+  // Menü dışına tıklanınca kapat
+  document.addEventListener("click", (event) => {
+    if (
+      mainNav.classList.contains("is-open") &&
+      siteHeader &&
+      !siteHeader.contains(event.target)
+    ) {
       setMenuOpen(false);
     }
   });
@@ -276,7 +330,7 @@ function setupScrollReveal() {
         }
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0.12 }
   );
 
   revealElements.forEach((element) => observer.observe(element));
