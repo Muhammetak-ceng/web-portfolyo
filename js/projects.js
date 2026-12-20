@@ -246,18 +246,26 @@ function getGithubErrorMessage(error) {
   return "GitHub depoları yüklenirken bir hata oluştu.";
 }
 
+/* Başkasından kopyalanan (fork), şablon olarak işaretli ve arşivlenmiş depoları gizler;
+   böylece listede yalnızca kendi geliştirdiğim projeler görünür. */
+function isOwnRepo(repo) {
+  return !repo.fork && !repo.is_template && !repo.archived;
+}
+
 async function loadGithubRepos() {
   renderStatus(reposGrid, "loading", "GitHub depoları yükleniyor...");
 
+  // Filtrelemeden sonra yeterli depo kalması için limitten fazlası istenir
   const apiUrl =
     `https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/repos` +
-    `?sort=updated&per_page=${GITHUB_REPO_LIMIT}`;
+    `?sort=updated&per_page=30`;
 
   try {
-    const repos = await fetchJson(apiUrl);
+    const allRepos = await fetchJson(apiUrl);
+    const repos = Array.isArray(allRepos) ? allRepos.filter(isOwnRepo).slice(0, GITHUB_REPO_LIMIT) : [];
     reposGrid.setAttribute("aria-busy", "false");
 
-    if (!Array.isArray(repos) || repos.length === 0) {
+    if (repos.length === 0) {
       reposGrid.replaceChildren(createElement("p", "empty-state", "Henüz herkese açık bir depo yok."));
       return;
     }

@@ -77,7 +77,7 @@ web-portfolyo/
 ### JavaScript: veri
 | Gereksinim | Konum |
 |---|---|
-| `fetch` ve `async/await` ile veri çekme | `fetchJson` (`js/main.js` 69, zaman aşımı destekli); `loadHomeContent` (`js/home.js` 82); `loadProjects` (`js/projects.js` 185); `loadGithubRepos` (`js/projects.js` 249) |
+| `fetch` ve `async/await` ile veri çekme | `fetchJson` (`js/main.js` 69, zaman aşımı destekli); `loadHomeContent` (`js/home.js` 82); `loadProjects` (`js/projects.js` 185); `loadGithubRepos` (`js/projects.js` 255) |
 | Yükleniyor ve hata durumları | `renderStatus` (`js/main.js` 89 — dönen yükleniyor göstergesi, hata kutusu ve "Tekrar dene" butonu) |
 | `localStorage` kullanımı | Tema tercihi (`js/main.js` 240, `js/theme.js`), favoriler (`toggleFavorite`, `js/main.js` 126), iletişim formu taslağı (`saveDraft` `js/contact.js` 173, `restoreDraft` 189) |
 
@@ -95,8 +95,8 @@ web-portfolyo/
 
 ## Kullanılan API
 
-- **GitHub REST API** — `https://api.github.com/users/Muhammetak-ceng/repos?sort=updated&per_page=6`
-  Herkese açık ve anahtar gerektirmez (saatlik 60 istek sınırı aşılırsa veya bağlantı yoksa ekranda açıklayıcı hata mesajı ve "Tekrar dene" butonu gösterilir). Kullanıcı adı `js/projects.js` 8. satırdaki `GITHUB_USERNAME` sabitinde tanımlıdır.
+- **GitHub REST API** — `https://api.github.com/users/Muhammetak-ceng/repos?sort=updated&per_page=30`
+  Herkese açık ve anahtar gerektirmez (saatlik 60 istek sınırı aşılırsa veya bağlantı yoksa ekranda açıklayıcı hata mesajı ve "Tekrar dene" butonu gösterilir). Kullanıcı adı `js/projects.js` 8. satırdaki `GITHUB_USERNAME` sabitinde tanımlıdır. Fork, şablon ve arşivlenmiş depolar `isOwnRepo` (`js/projects.js` 251) ile gizlenir ve en son güncellenen 6 depo gösterilir.
 - Yerel proje ve yetenek verisi `data/data.json` dosyasından `fetch` + `async/await` ile okunur.
 
 ## Yayına alma ve yerelde çalıştırma
