@@ -17,6 +17,9 @@ function startRoleRotation() {
   let roleIndex = 0;
 
   setInterval(() => {
+    // Sekme arka plandayken gereksiz DOM güncellemesini atla
+    if (document.hidden) return;
+
     roleElement.classList.add("is-changing");
 
     // Solma animasyonu bitince yazıyı değiştir ve geri göster
@@ -53,10 +56,12 @@ function createSkillCard(skill) {
 }
 
 function renderSkills(skills, container) {
+  container.setAttribute("aria-busy", "false");
   container.replaceChildren(...skills.map(createSkillCard));
 }
 
 function renderFeaturedProjects(projects, container) {
+  container.setAttribute("aria-busy", "false");
   const featuredProjects = projects.filter((project) => project.featured);
 
   if (featuredProjects.length === 0) {
@@ -67,25 +72,29 @@ function renderFeaturedProjects(projects, container) {
   container.replaceChildren(...featuredProjects.map((project) => createProjectCard(project)));
 }
 
-function updateStats(data) {
+function updateStats(skills, projects) {
   const projectCount = document.getElementById("stat-projects");
   const skillCount = document.getElementById("stat-skills");
-  if (projectCount) projectCount.textContent = String(data.projects.length);
-  if (skillCount) skillCount.textContent = String(data.skills.length);
+  if (projectCount) projectCount.textContent = String(projects.length);
+  if (skillCount) skillCount.textContent = String(skills.length);
 }
 
 async function loadHomeContent() {
   const skillsGrid = document.getElementById("skills-grid");
   const featuredGrid = document.getElementById("featured-grid");
+  if (!skillsGrid || !featuredGrid) return;
 
   renderStatus(skillsGrid, "loading", "Yetenekler yükleniyor...");
   renderStatus(featuredGrid, "loading", "Projeler yükleniyor...");
 
   try {
     const data = await fetchJson(DATA_URL);
-    renderSkills(data.skills, skillsGrid);
-    renderFeaturedProjects(data.projects, featuredGrid);
-    updateStats(data);
+    const skills = Array.isArray(data.skills) ? data.skills : [];
+    const projects = Array.isArray(data.projects) ? data.projects : [];
+
+    renderSkills(skills, skillsGrid);
+    renderFeaturedProjects(projects, featuredGrid);
+    updateStats(skills, projects);
   } catch (error) {
     console.error("Ana sayfa verisi yüklenemedi:", error);
     const message = "Veriler yüklenemedi. Siteyi bir sunucu üzerinden (ör. Live Server) açtığınızdan emin olun.";
