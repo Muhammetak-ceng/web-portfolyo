@@ -53,7 +53,10 @@ function getVisibleProjects() {
 
 function updateFavoritesCount() {
   if (!favoritesCountElement) return;
-  const count = getFavoriteIds().length;
+
+  // data.json'dan kaldırılmış eski projelerin id'leri sayılmasın
+  const existingIds = new Set(projectsState.allProjects.map((project) => project.id));
+  const count = getFavoriteIds().filter((id) => existingIds.has(id)).length;
   favoritesCountElement.textContent = `(${count})`;
 }
 
