@@ -1,7 +1,7 @@
 /*
  * contact.js — İletişim formu
  *  - Gönderimde preventDefault ile JavaScript doğrulaması
- *  - Hata mesajları ilgili alanın hemen altında gösterilir
+ *  - Hata mesajları ilgili alanın hemen altında gösterilir ve aria-describedby ile bağlanır
  *  - Form taslağı localStorage'da saklanır, sayfa yenilense de kaybolmaz
  *  - Başarılı gönderimde kullanıcıya geri bildirim verilir
  */
@@ -9,6 +9,7 @@
 const DRAFT_STORAGE_KEY = "portfolio-contact-draft";
 const DRAFT_FIELDS = ["name", "email", "subject", "message"];
 const FAKE_SEND_DELAY_MS = 900;
+const ERROR_ANNOUNCE_DELAY_MS = 400;
 
 const contactForm = document.getElementById("contact-form");
 const messageField = document.getElementById("message");
@@ -17,13 +18,16 @@ const submitButton = document.getElementById("submit-btn");
 const clearDraftButton = document.getElementById("clear-draft-btn");
 const draftNote = document.getElementById("draft-note");
 const formAlert = document.getElementById("form-alert");
+const formAnnouncer = document.getElementById("form-announcer");
 
 /*
  * Her alan için Türkçe hata mesajı üretir.
- * HTML'deki required / minlength / type="email" kuralları Constraint Validation API
+ * HTML'deki required / minlength / maxlength / type="email" kuralları Constraint Validation API
  * (field.validity) üzerinden okunur; e-posta için ek olarak daha sıkı bir desen kontrol edilir.
  */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const touchedFields = new WeakSet();
+let announceTimerId = null;
 
 function getFieldErrorMessage(field) {
   const value = field.type === "checkbox" ? field.checked : field.value.trim();
@@ -32,6 +36,9 @@ function getFieldErrorMessage(field) {
     case "name":
       if (!value) return "Lütfen adınızı ve soyadınızı yazın.";
       if (value.length < Number(field.minLength)) return `Ad soyad en az ${field.minLength} karakter olmalı.`;
+      if (field.maxLength > 0 && value.length > Number(field.maxLength)) {
+        return `Ad soyad en fazla ${field.maxLength} karakter olabilir.`;
+      }
       return "";
 
     case "email":
@@ -49,6 +56,9 @@ function getFieldErrorMessage(field) {
       if (value.length < Number(field.minLength)) {
         return `Mesaj en az ${field.minLength} karakter olmalı (şu an ${value.length}).`;
       }
+      if (field.maxLength > 0 && value.length > Number(field.maxLength)) {
+        return `Mesaj en fazla ${field.maxLength} karakter olabilir.`;
+      }
       return "";
 
     case "consent":
@@ -59,28 +69,75 @@ function getFieldErrorMessage(field) {
   }
 }
 
-/* Alanı doğrular, hatayı yanındaki <p class="field-error"> içine yazar; geçerliyse true döner */
-function validateField(field) {
-  const errorMessage = getFieldErrorMessage(field);
-  const errorElement = document.getElementById(`${field.id}-error`);
+/* Hata mesajının id'sini yalnızca hata varken aria-describedby listesine ekler */
+function syncErrorDescription(field, hasError) {
+  const errorId = field.dataset.error;
+  if (!errorId) return;
 
-  errorElement.textContent = errorMessage;
-  field.setAttribute("aria-invalid", String(Boolean(errorMessage)));
+  const existingIds = (field.getAttribute("aria-describedby") || "")
+    .split(/\s+/)
+    .filter((id) => id && id !== errorId);
 
-  if (field.classList.contains("form-control")) {
-    field.classList.toggle("is-invalid", Boolean(errorMessage));
-    field.classList.toggle("is-valid", !errorMessage);
+  if (hasError) {
+    existingIds.push(errorId);
   }
 
-  return !errorMessage;
+  if (existingIds.length > 0) {
+    field.setAttribute("aria-describedby", existingIds.join(" "));
+  } else {
+    field.removeAttribute("aria-describedby");
+  }
+}
+
+function announceFieldError(field, errorMessage) {
+  if (!formAnnouncer || !errorMessage) return;
+
+  const labelElement = field.labels && field.labels[0];
+  const labelPrefix = labelElement ? `${labelElement.textContent.replace("*", "").trim()}: ` : "";
+
+  clearTimeout(announceTimerId);
+  formAnnouncer.textContent = "";
+  announceTimerId = setTimeout(() => {
+    formAnnouncer.textContent = `${labelPrefix}${errorMessage}`;
+  }, ERROR_ANNOUNCE_DELAY_MS);
+}
+
+/* Alanı doğrular, hatayı yanındaki <p class="field-error"> içine yazar; geçerliyse true döner */
+function validateField(field, shouldAnnounce = false) {
+  const errorMessage = getFieldErrorMessage(field);
+  const errorElement = document.getElementById(field.dataset.error || `${field.id}-error`);
+  const hasError = Boolean(errorMessage);
+
+  if (errorElement) {
+    errorElement.textContent = errorMessage;
+  }
+
+  field.setAttribute("aria-invalid", String(hasError));
+  syncErrorDescription(field, hasError);
+
+  if (field.classList.contains("form-control")) {
+    field.classList.toggle("is-invalid", hasError);
+    field.classList.toggle("is-valid", !hasError);
+  }
+
+  if (hasError && shouldAnnounce) {
+    announceFieldError(field, errorMessage);
+  }
+
+  return !hasError;
+}
+
+function getNamedFields() {
+  return Array.from(contactForm.elements).filter((element) => element.name);
 }
 
 function validateForm() {
-  const fields = Array.from(contactForm.elements).filter((element) => element.name);
+  const fields = getNamedFields();
   let firstInvalidField = null;
 
   fields.forEach((field) => {
-    const fieldIsValid = validateField(field);
+    touchedFields.add(field);
+    const fieldIsValid = validateField(field, false);
     if (!fieldIsValid && !firstInvalidField) {
       firstInvalidField = field;
     }
@@ -101,11 +158,13 @@ function updateCharCounter() {
 }
 
 function showFormAlert(type, message) {
+  formAlert.setAttribute("role", type === "error" ? "alert" : "status");
   formAlert.className = `form-alert form-alert--${type} is-visible`;
   formAlert.textContent = message;
 }
 
 function hideFormAlert() {
+  formAlert.setAttribute("role", "status");
   formAlert.className = "form-alert";
   formAlert.textContent = "";
 }
@@ -122,7 +181,7 @@ function saveDraft() {
     writeToStorage(DRAFT_STORAGE_KEY, draft);
     draftNote.textContent = "💾 Taslak otomatik kaydedildi.";
   } else {
-    localStorage.removeItem(DRAFT_STORAGE_KEY);
+    removeFromStorage(DRAFT_STORAGE_KEY);
     draftNote.textContent = "";
   }
 }
@@ -143,18 +202,19 @@ function restoreDraft() {
 
 function clearFormState() {
   contactForm.reset();
-  try {
-    localStorage.removeItem(DRAFT_STORAGE_KEY);
-  } catch (error) {
-    console.warn("Taslak silinemedi:", error);
-  }
+  removeFromStorage(DRAFT_STORAGE_KEY);
+  clearTimeout(announceTimerId);
+  if (formAnnouncer) formAnnouncer.textContent = "";
 
   contactForm.querySelectorAll(".field-error").forEach((errorElement) => {
     errorElement.textContent = "";
   });
-  contactForm.querySelectorAll(".form-control").forEach((field) => {
+
+  getNamedFields().forEach((field) => {
+    touchedFields.delete(field);
     field.classList.remove("is-invalid", "is-valid");
-    field.removeAttribute("aria-invalid");
+    field.setAttribute("aria-invalid", "false");
+    syncErrorDescription(field, false);
   });
 
   draftNote.textContent = "";
@@ -178,12 +238,14 @@ async function handleSubmit(event) {
   const senderName = contactForm.elements.name.value.trim();
 
   submitButton.disabled = true;
+  clearDraftButton.disabled = true;
   submitButton.textContent = "Gönderiliyor...";
 
   await simulateSend();
 
   clearFormState();
   submitButton.disabled = false;
+  clearDraftButton.disabled = false;
   submitButton.textContent = "Mesajı Gönder 🚀";
 
   // Kullanıcının yazdığı isim textContent ile eklenir (innerHTML yok → XSS riski yok)
@@ -198,25 +260,30 @@ function setupContactForm() {
 
   contactForm.addEventListener("submit", handleSubmit);
 
-  // Yazarken: taslağı kaydet, sayaç güncelle, daha önce hatalı olan alanı canlı doğrula
+  // Yazarken: taslağı kaydet, sayaç güncelle, önceden hatalı olan alanı sessizce yeniden doğrula
   contactForm.addEventListener("input", (event) => {
     const field = event.target;
+    if (field.name) touchedFields.add(field);
     if (field === messageField) updateCharCounter();
-    if (field.getAttribute("aria-invalid") === "true") validateField(field);
+    if (field.getAttribute("aria-invalid") === "true") {
+      validateField(field, false);
+    }
     saveDraft();
   });
 
-  // Alandan çıkınca (focusout kabarcıklanır) doğrula — boş ve hiç dokunulmamış alanları atla
+  // Alandan çıkınca: kullanıcı alanla etkileşime girdiyse doğrula ve hatayı sesli duyur
   contactForm.addEventListener("focusout", (event) => {
     const field = event.target;
-    if (field.name && field.type !== "checkbox" && field.value.trim() !== "") {
-      validateField(field);
+    if (field.name && field.type !== "checkbox" && (touchedFields.has(field) || field.value.trim() !== "")) {
+      validateField(field, true);
     }
   });
 
   contactForm.addEventListener("change", (event) => {
-    if (event.target.type === "checkbox" || event.target.tagName === "SELECT") {
-      validateField(event.target);
+    const field = event.target;
+    if (field.type === "checkbox" || field.tagName === "SELECT") {
+      touchedFields.add(field);
+      validateField(field, true);
       saveDraft();
     }
   });
