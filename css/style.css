@@ -18,13 +18,17 @@
 
 /* ---------- 1. CSS değişkenleri ---------- */
 :root {
-  --color-primary: #7c3aed;
+  color-scheme: light;
+
+  --color-primary: #6d28d9;
   --color-secondary: #ec4899;
+  --color-secondary-text: #be185d;
+  --color-link: #6d28d9;
   --color-accent: #06b6d4;
   --color-warm: #f59e0b;
-  --gradient-main: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  --gradient-main: linear-gradient(135deg, #6d28d9, #db2777);
   --gradient-alt: linear-gradient(135deg, var(--color-accent), var(--color-primary));
-  --gradient-warm: linear-gradient(135deg, var(--color-warm), var(--color-secondary));
+  --gradient-warm: linear-gradient(135deg, #b45309, #be185d);
 
   --bg: #faf7ff;
   --surface: #ffffff;
@@ -59,6 +63,12 @@
 
 /* Koyu tema: <html> etiketine JavaScript ile "dark" sınıfı eklenir */
 html.dark {
+  color-scheme: dark;
+
+  --color-secondary-text: #f472b6;
+  --color-link: #c4b5fd;
+  --gradient-warm: linear-gradient(135deg, #fbbf24, #f472b6);
+
   --bg: #0f0c1d;
   --surface: #1a1630;
   --surface-alt: #241e40;
@@ -102,6 +112,10 @@ main {
   flex: 1;
 }
 
+main:focus {
+  outline: none;
+}
+
 h1,
 h2,
 h3,
@@ -113,17 +127,14 @@ h4 {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-link);
   text-decoration: none;
   transition: color var(--transition);
-}
-
-html.dark a {
-  color: #c4b5fd;
 }
 
 ul {
@@ -175,7 +186,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-secondary);
+  color: var(--color-secondary-text);
   margin-bottom: var(--space-xs);
 }
 
@@ -195,24 +206,28 @@ button {
   color: transparent;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   top: -100px;
   left: 1rem;
   z-index: 200;
-  padding: 0.6rem 1rem;
+  padding: 0.65rem 1.1rem;
   background: var(--color-primary);
   color: #fff;
   border-radius: var(--radius-sm);
+  font-weight: 600;
   transition: top var(--transition);
 }
 
@@ -507,6 +522,12 @@ html.dark .nav-link:hover {
   display: grid;
   gap: var(--space-lg);
   align-items: center;
+}
+
+.hero-grid > *,
+.about-grid > *,
+.contact-grid > * {
+  min-width: 0;
 }
 
 .hero-badge {
@@ -854,7 +875,9 @@ html.dark .tag {
 
 .search-field input {
   width: 100%;
-  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  min-height: 48px;
+  font-size: max(1rem, 1em);
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
   border: 2px solid var(--border);
   border-radius: var(--radius-pill);
   background-color: var(--bg);
@@ -862,9 +885,14 @@ html.dark .tag {
 }
 
 .search-field input:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18);
+  box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.22);
+}
+
+.search-field input:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .search-icon {
@@ -910,27 +938,55 @@ html.dark .tag {
   gap: var(--space-sm);
 }
 
+.checkbox-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+
+.checkbox-field input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.form-group .checkbox-field {
+  align-items: flex-start;
+  padding-block: 0.35rem;
+}
+
+.form-group .checkbox-field input[type="checkbox"] {
+  margin-top: 0.2rem;
+}
+
 .checkbox-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   font-weight: 500;
   cursor: pointer;
 }
 
-.checkbox-label input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--color-secondary);
+.favorites-count {
+  color: var(--text-muted);
+  font-weight: 600;
 }
 
 .result-count {
   color: var(--text-muted);
   font-size: 0.9rem;
+  margin-bottom: var(--space-sm);
 }
 
 .empty-state {
   grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
   text-align: center;
   padding: var(--space-lg);
   color: var(--text-muted);
@@ -1040,9 +1096,10 @@ html.dark .tag {
 }
 
 .about-image {
+  width: 100%;
+  max-width: 380px;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
-  max-width: 380px;
   margin-inline: auto;
 }
 
@@ -1058,7 +1115,7 @@ html.dark .tag {
 
 .fact-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 0.75rem;
   margin-top: var(--space-md);
 }
@@ -1073,7 +1130,7 @@ html.dark .tag {
 
 .fact-list strong {
   display: block;
-  color: var(--color-secondary);
+  color: var(--color-secondary-text);
 }
 
 /* Zaman çizelgesi */
@@ -1129,7 +1186,7 @@ html.dark .tag {
   display: inline-block;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--color-secondary);
+  color: var(--color-secondary-text);
   margin-bottom: 0.25rem;
 }
 
@@ -1143,7 +1200,7 @@ html.dark .tag {
   font-size: 0.95rem;
 }
 
-/* Yetenek çubukları: genişlik --level değişkeninden gelir */
+/* Yetenek çubukları: genişlik sınıfları harici stil dosyasından gelir */
 .skill-bars {
   display: grid;
   gap: var(--space-md);
@@ -1165,15 +1222,35 @@ html.dark .tag {
 }
 
 .skill-bar-fill {
-  width: 0;
+  width: var(--level, 0%);
   height: 100%;
   border-radius: inherit;
   background: var(--gradient-alt);
   transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.is-visible .skill-bar-fill {
-  width: var(--level);
+.skill-bar-fill--90 {
+  --level: 90%;
+}
+
+.skill-bar-fill--85 {
+  --level: 85%;
+}
+
+.skill-bar-fill--75 {
+  --level: 75%;
+}
+
+.skill-bar-fill--70 {
+  --level: 70%;
+}
+
+.skill-bar-fill--65 {
+  --level: 65%;
+}
+
+html.js .reveal:not(.is-visible) .skill-bar-fill {
+  width: 0;
 }
 
 .interest-grid {
@@ -1252,12 +1329,29 @@ html.dark .tag {
   word-break: break-word;
 }
 
+.info-card a:hover,
+.info-card a:focus-visible {
+  color: var(--color-link);
+  text-decoration: underline;
+}
+
 .contact-form {
   padding: var(--space-md);
   border-radius: var(--radius-lg);
   background-color: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
+}
+
+.form-heading {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.form-intro {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-md);
 }
 
 .form-grid {
@@ -1281,12 +1375,14 @@ html.dark .tag {
 }
 
 .required-mark {
-  color: var(--color-secondary);
+  color: var(--color-secondary-text);
 }
 
 .form-control {
   width: 100%;
-  padding: 0.8rem 1rem;
+  min-height: 48px;
+  font-size: max(1rem, 1em);
+  padding: 0.75rem 1rem;
   border: 2px solid var(--border);
   border-radius: var(--radius-sm);
   background-color: var(--bg);
@@ -1298,9 +1394,14 @@ html.dark .tag {
 }
 
 .form-control:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18);
+  box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.22);
+}
+
+.form-control:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 textarea.form-control {
@@ -1422,14 +1523,14 @@ textarea.form-control {
 }
 
 /* ---------- 12. Animasyonlar ---------- */
-/* Kaydırınca beliren bölümler (sınıfı JavaScript ekler) */
-.reveal {
+/* Kaydırınca beliren bölümler (yalnızca JS aktifken gizlenir → progressive enhancement) */
+html.js .reveal {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 700ms ease, transform 700ms ease;
 }
 
-.reveal.is-visible {
+html.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -1505,9 +1606,22 @@ textarea.form-control {
     scroll-behavior: auto !important;
   }
 
-  .reveal {
+  html.js .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  html.js .reveal:not(.is-visible) .skill-bar-fill {
+    width: var(--level, 0%);
+  }
+}
+
+/* Dokunmatik ekranlarda daha rahat dokunma hedefleri */
+@media (pointer: coarse) {
+  .form-control,
+  .search-field input,
+  .filter-btn {
+    min-height: 48px;
   }
 }
 
@@ -1625,10 +1739,11 @@ textarea.form-control {
 
   .toolbar {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
   }
 
   .toolbar .search-field {
-    flex: 1;
+    flex: 1 1 260px;
   }
 }
