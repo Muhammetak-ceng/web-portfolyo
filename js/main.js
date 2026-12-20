@@ -85,6 +85,23 @@ async function fetchJson(url) {
   }
 }
 
+/*
+ * Site verisini data/data.json'dan fetch ile okur.
+ * index.html çift tıklanarak (file://) açıldığında tarayıcı yerel fetch'e izin vermez;
+ * bu durumda data/data.js'teki aynı verinin kopyası kullanılır.
+ */
+async function loadPortfolioData() {
+  try {
+    return await fetchJson(DATA_URL);
+  } catch (error) {
+    if (window.PORTFOLIO_DATA) {
+      console.warn("data.json okunamadı, data/data.js içindeki yedek veri kullanılıyor.", error);
+      return window.PORTFOLIO_DATA;
+    }
+    throw error;
+  }
+}
+
 /* ---------- Yükleniyor / hata kutusu ---------- */
 function renderStatus(container, type, message, onRetry) {
   if (!container) return;

@@ -88,7 +88,7 @@ async function loadHomeContent() {
   renderStatus(featuredGrid, "loading", "Projeler yükleniyor...");
 
   try {
-    const data = await fetchJson(DATA_URL);
+    const data = await loadPortfolioData();
     const skills = Array.isArray(data.skills) ? data.skills : [];
     const projects = Array.isArray(data.projects) ? data.projects : [];
 

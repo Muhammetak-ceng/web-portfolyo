@@ -187,7 +187,7 @@ async function loadProjects() {
   resultCount.textContent = "";
 
   try {
-    const data = await fetchJson(DATA_URL);
+    const data = await loadPortfolioData();
     projectsState.allProjects = Array.isArray(data.projects) ? data.projects : [];
     renderFilterButtons(projectsState.allProjects);
     updateFavoritesCount();
