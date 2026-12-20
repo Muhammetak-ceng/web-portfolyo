@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ad Soyad'ın web, mobil, veri ve oyun projeleri; arama, filtreleme ve favorilere ekleme.">
-  <title>Projeler | Ad Soyad Portfolyo</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Muhammet AK'ın web, mobil, veri ve oyun projeleri; arama, filtreleme ve favorilere ekleme.">
+  <title>Projeler | Muhammet AK Portfolyo</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,9 +20,9 @@
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="Ad Soyad — ana sayfa">
-        <span class="logo-mark" aria-hidden="true">AS</span>
-        <span>Ad Soyad</span>
+      <a href="index.html" class="logo" aria-label="Muhammet AK — ana sayfa">
+        <span class="logo-mark" aria-hidden="true">MA</span>
+        <span>Muhammet AK</span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Ana menü">
@@ -37,19 +38,19 @@
         <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Karanlık moda geç">
           <span class="theme-icon" aria-hidden="true">🌙</span>
         </button>
-        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menüyü aç">
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Gezinme menüsü">
           <span class="hamburger" aria-hidden="true"></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="page-hero" aria-labelledby="page-title">
       <div class="container">
         <span class="section-eyebrow">Çalışmalarım</span>
         <h1 id="page-title">Proje <span class="gradient-text">Galerisi</span></h1>
-        <p>Projeleri arayın, kategoriye göre filtreleyin ve beğendiklerinizi ♥ ile favorilerinize ekleyin. Favorileriniz tarayıcınızda saklanır.</p>
+        <p>Projeleri arayın, kategoriye göre filtreleyin ve beğendiklerinizi <span aria-hidden="true">♥</span> ile favorilerinize ekleyin. Favorileriniz tarayıcınızda saklanır.</p>
       </div>
     </section>
 
@@ -58,11 +59,21 @@
       <div class="container">
         <h2 class="visually-hidden" id="projects-title">Proje listesi</h2>
 
-        <div class="toolbar" role="search">
+        <search class="toolbar" aria-label="Proje arama ve filtreleme">
           <div class="search-field">
             <label for="project-search" class="visually-hidden">Projelerde ara</label>
             <span class="search-icon" aria-hidden="true">🔍</span>
-            <input type="search" id="project-search" placeholder="Proje adı, açıklama veya teknoloji ara..." autocomplete="off">
+            <input
+              type="search"
+              id="project-search"
+              name="q"
+              placeholder="Proje, açıklama veya teknoloji ara..."
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="search"
+            >
           </div>
 
           <div class="filter-group" id="filter-group" role="group" aria-label="Kategoriye göre filtrele">
@@ -70,14 +81,17 @@
           </div>
 
           <div class="toolbar-row">
-            <label class="checkbox-label">
-              <input type="checkbox" id="favorites-only">
-              Sadece favoriler
-            </label>
+            <div class="checkbox-field">
+              <input type="checkbox" id="favorites-only" name="favoritesOnly">
+              <label class="checkbox-label" for="favorites-only">
+                Sadece favoriler <span class="favorites-count" id="favorites-count">(0)</span>
+              </label>
+            </div>
           </div>
-        </div>
+        </search>
 
-        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <p class="result-count" id="result-count"></p>
+        <p class="visually-hidden" id="result-announcer" aria-live="polite" aria-atomic="true"></p>
         <div class="card-grid" id="projects-grid"></div>
       </div>
     </section>
@@ -90,21 +104,28 @@
           <h2 class="section-title" id="github-title">GitHub Depolarım</h2>
           <p class="section-subtitle">
             Bu liste GitHub API'sinden anlık olarak çekilir:
-            <a href="https://github.com/" id="github-profile-link" target="_blank" rel="noopener noreferrer">GitHub profilim</a>
+            <a href="https://github.com/Muhammetak-ceng" id="github-profile-link" target="_blank" rel="noopener noreferrer">github.com/Muhammetak-ceng</a>
           </p>
         </header>
-        <div class="card-grid" id="repos-grid" aria-live="polite"></div>
+        <div class="card-grid" id="repos-grid"></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span class="current-year">2026</span> Ad Soyad · Saf HTML, CSS ve JavaScript ile yapıldı.</p>
-      <ul class="social-links" aria-label="Sosyal medya bağlantıları">
-        <li><a href="https://github.com/kullaniciadi" target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim">GH</a></li>
-        <li><a href="https://www.linkedin.com/in/kullaniciadi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profilim">in</a></li>
-        <li><a href="mailto:ornek@eposta.com" aria-label="E-posta gönder">@</a></li>
+      <p>&copy; <span class="current-year">2026</span> Muhammet AK · Saf HTML, CSS ve JavaScript ile yapıldı.</p>
+      <ul class="social-links" aria-label="Sosyal medya ve iletişim bağlantıları">
+        <li>
+          <a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim (yeni sekmede açılır)">
+            <span aria-hidden="true">GH</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:akmuhammet.dev@gmail.com" aria-label="E-posta gönder">
+            <span aria-hidden="true">@</span>
+          </a>
+        </li>
       </ul>
     </div>
   </footer>

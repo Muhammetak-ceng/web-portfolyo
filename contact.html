@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ad Soyad ile iletişime geçin: iletişim formu, e-posta ve sosyal medya.">
-  <title>İletişim | Ad Soyad Portfolyo</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Muhammet AK ile iletişime geçin: iletişim formu, e-posta ve GitHub.">
+  <title>İletişim | Muhammet AK Portfolyo</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,9 +20,9 @@
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="Ad Soyad — ana sayfa">
-        <span class="logo-mark" aria-hidden="true">AS</span>
-        <span>Ad Soyad</span>
+      <a href="index.html" class="logo" aria-label="Muhammet AK — ana sayfa">
+        <span class="logo-mark" aria-hidden="true">MA</span>
+        <span>Muhammet AK</span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Ana menü">
@@ -37,14 +38,14 @@
         <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Karanlık moda geç">
           <span class="theme-icon" aria-hidden="true">🌙</span>
         </button>
-        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menüyü aç">
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Gezinme menüsü">
           <span class="hamburger" aria-hidden="true"></span>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="page-hero" aria-labelledby="page-title">
       <div class="container">
         <span class="section-eyebrow">Merhaba deyin</span>
@@ -53,105 +54,174 @@
       </div>
     </section>
 
-    <section class="section" aria-label="İletişim bilgileri ve formu">
-      <div class="container contact-grid">
-        <aside class="contact-info" aria-label="İletişim bilgileri">
-          <article class="info-card reveal">
-            <span class="info-icon" aria-hidden="true">✉️</span>
-            <div>
-              <h3>E-posta</h3>
-              <a href="mailto:ornek@eposta.com">ornek@eposta.com</a>
-            </div>
-          </article>
-          <article class="info-card reveal">
-            <span class="info-icon" aria-hidden="true">📍</span>
-            <div>
-              <h3>Konum</h3>
-              <p>Şehir, Türkiye</p>
-            </div>
-          </article>
-          <article class="info-card reveal">
-            <span class="info-icon" aria-hidden="true">💼</span>
-            <div>
-              <h3>LinkedIn</h3>
-              <a href="https://www.linkedin.com/in/kullaniciadi" target="_blank" rel="noopener noreferrer">linkedin.com/in/kullaniciadi</a>
-            </div>
-          </article>
-          <article class="info-card reveal">
-            <span class="info-icon" aria-hidden="true">⏱️</span>
-            <div>
-              <h3>Yanıt süresi</h3>
-              <p>Genellikle 24 saat içinde</p>
-            </div>
-          </article>
-        </aside>
+    <section class="section" aria-labelledby="contact-section-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="contact-section-title">İletişim bilgileri ve mesaj formu</h2>
 
-        <!-- novalidate: tarayıcı balonları yerine JavaScript ile alan yanında Türkçe hata gösterilir;
-             required, minlength, type="email" gibi nitelikler doğrulama kuralı olarak kullanılır. -->
-        <form class="contact-form reveal" id="contact-form" novalidate>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="name">Ad Soyad <span class="required-mark" aria-hidden="true">*</span></label>
-              <input class="form-control" type="text" id="name" name="name" required minlength="3" maxlength="60" autocomplete="name" aria-describedby="name-error">
-              <p class="field-error" id="name-error" aria-live="polite"></p>
-            </div>
-
-            <div class="form-group">
-              <label for="email">E-posta <span class="required-mark" aria-hidden="true">*</span></label>
-              <input class="form-control" type="email" id="email" name="email" required maxlength="100" autocomplete="email" placeholder="ornek@eposta.com" aria-describedby="email-error">
-              <p class="field-error" id="email-error" aria-live="polite"></p>
-            </div>
-
-            <div class="form-group form-group--full">
-              <label for="subject">Konu <span class="required-mark" aria-hidden="true">*</span></label>
-              <select class="form-control" id="subject" name="subject" required aria-describedby="subject-error">
-                <option value="">Bir konu seçin</option>
-                <option value="proje">Proje teklifi</option>
-                <option value="staj">Staj / iş fırsatı</option>
-                <option value="soru">Soru / geri bildirim</option>
-                <option value="diger">Diğer</option>
-              </select>
-              <p class="field-error" id="subject-error" aria-live="polite"></p>
-            </div>
-
-            <div class="form-group form-group--full">
-              <label for="message">Mesajınız <span class="required-mark" aria-hidden="true">*</span></label>
-              <textarea class="form-control" id="message" name="message" required minlength="20" maxlength="500" aria-describedby="message-hint message-error"></textarea>
-              <div class="field-hint" id="message-hint">
-                <span>En az 20 karakter yazın.</span>
-                <span class="char-counter" id="char-counter">0 / 500</span>
+        <div class="contact-grid">
+          <aside class="contact-info" aria-label="Doğrudan iletişim bilgileri">
+            <article class="info-card reveal">
+              <span class="info-icon" aria-hidden="true">✉️</span>
+              <div>
+                <h3>E-posta</h3>
+                <a href="mailto:akmuhammet.dev@gmail.com">akmuhammet.dev@gmail.com</a>
               </div>
-              <p class="field-error" id="message-error" aria-live="polite"></p>
+            </article>
+            <article class="info-card reveal">
+              <span class="info-icon" aria-hidden="true">📍</span>
+              <div>
+                <h3>Konum</h3>
+                <p>Türkiye</p>
+              </div>
+            </article>
+            <article class="info-card reveal">
+              <span class="info-icon" aria-hidden="true">💻</span>
+              <div>
+                <h3>GitHub</h3>
+                <a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer">github.com/Muhammetak-ceng</a>
+              </div>
+            </article>
+            <article class="info-card reveal">
+              <span class="info-icon" aria-hidden="true">⏱️</span>
+              <div>
+                <h3>Yanıt süresi</h3>
+                <p>Genellikle 24 saat içinde</p>
+              </div>
+            </article>
+          </aside>
+
+          <!-- novalidate: tarayıcı balonları yerine JavaScript ile alan yanında Türkçe hata gösterilir;
+               required, minlength, type="email" gibi nitelikler doğrulama kuralı olarak kullanılır. -->
+          <form class="contact-form reveal" id="contact-form" aria-labelledby="form-heading" novalidate>
+            <h2 class="form-heading" id="form-heading">Mesaj Gönderin</h2>
+            <p class="form-intro"><span class="required-mark" aria-hidden="true">*</span> ile işaretli alanların doldurulması zorunludur.</p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name">Ad Soyad <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  class="form-control"
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  minlength="3"
+                  maxlength="60"
+                  autocomplete="name"
+                  enterkeyhint="next"
+                  aria-invalid="false"
+                  data-error="name-error"
+                >
+                <p class="field-error" id="name-error"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="email">E-posta <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  class="form-control"
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  maxlength="100"
+                  autocomplete="email"
+                  inputmode="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="next"
+                  placeholder="ad@alanadi.com"
+                  aria-invalid="false"
+                  data-error="email-error"
+                >
+                <p class="field-error" id="email-error"></p>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label for="subject">Konu <span class="required-mark" aria-hidden="true">*</span></label>
+                <select
+                  class="form-control"
+                  id="subject"
+                  name="subject"
+                  required
+                  aria-invalid="false"
+                  data-error="subject-error"
+                >
+                  <option value="">Bir konu seçin</option>
+                  <option value="proje">Proje teklifi</option>
+                  <option value="staj">Staj / iş fırsatı</option>
+                  <option value="soru">Soru / geri bildirim</option>
+                  <option value="diger">Diğer</option>
+                </select>
+                <p class="field-error" id="subject-error"></p>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label for="message">Mesajınız <span class="required-mark" aria-hidden="true">*</span></label>
+                <div class="field-hint" id="message-hint">
+                  <span>En az 20 karakter yazın.</span>
+                  <span class="char-counter" id="char-counter">0 / 500</span>
+                </div>
+                <textarea
+                  class="form-control"
+                  id="message"
+                  name="message"
+                  required
+                  minlength="20"
+                  maxlength="500"
+                  aria-describedby="message-hint"
+                  aria-invalid="false"
+                  data-error="message-error"
+                ></textarea>
+                <p class="field-error" id="message-error"></p>
+              </div>
+
+              <div class="form-group form-group--full">
+                <div class="checkbox-field">
+                  <input
+                    type="checkbox"
+                    id="consent"
+                    name="consent"
+                    required
+                    aria-invalid="false"
+                    data-error="consent-error"
+                  >
+                  <label class="checkbox-label" for="consent">
+                    Bilgilerimin yalnızca bu mesaja yanıt vermek için kullanılmasını kabul ediyorum.
+                  </label>
+                </div>
+                <p class="field-error" id="consent-error"></p>
+              </div>
             </div>
 
-            <div class="form-group form-group--full">
-              <label class="checkbox-label" for="consent">
-                <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
-                Bilgilerimin yalnızca bu mesaja yanıt vermek için kullanılmasını kabul ediyorum.
-              </label>
-              <p class="field-error" id="consent-error" aria-live="polite"></p>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Mesajı Gönder <span aria-hidden="true">🚀</span></button>
+              <button type="button" class="btn btn-outline btn-sm" id="clear-draft-btn">Formu Temizle</button>
+              <span class="draft-note" id="draft-note" aria-live="polite"></span>
             </div>
-          </div>
 
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary" id="submit-btn">Mesajı Gönder 🚀</button>
-            <button type="button" class="btn btn-outline btn-sm" id="clear-draft-btn">Formu Temizle</button>
-            <span class="draft-note" id="draft-note" aria-live="polite"></span>
-          </div>
-
-          <div class="form-alert" id="form-alert" role="status" aria-live="polite"></div>
-        </form>
+            <div class="form-alert" id="form-alert" role="status" aria-live="polite"></div>
+            <div class="visually-hidden" id="form-announcer" aria-live="polite" aria-atomic="true"></div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span class="current-year">2026</span> Ad Soyad · Saf HTML, CSS ve JavaScript ile yapıldı.</p>
-      <ul class="social-links" aria-label="Sosyal medya bağlantıları">
-        <li><a href="https://github.com/kullaniciadi" target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim">GH</a></li>
-        <li><a href="https://www.linkedin.com/in/kullaniciadi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profilim">in</a></li>
-        <li><a href="mailto:ornek@eposta.com" aria-label="E-posta gönder">@</a></li>
+      <p>&copy; <span class="current-year">2026</span> Muhammet AK · Saf HTML, CSS ve JavaScript ile yapıldı.</p>
+      <ul class="social-links" aria-label="Sosyal medya ve iletişim bağlantıları">
+        <li>
+          <a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim (yeni sekmede açılır)">
+            <span aria-hidden="true">GH</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:akmuhammet.dev@gmail.com" aria-label="E-posta gönder">
+            <span aria-hidden="true">@</span>
+          </a>
+        </li>
       </ul>
     </div>
   </footer>
