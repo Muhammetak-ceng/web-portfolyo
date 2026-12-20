@@ -69,15 +69,15 @@ web-portfolyo/
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js` dosyaları, satır içi olay yok | `js/` klasörü; HTML dosyalarında hiç `onclick` vb. satır içi olay yok |
-| `addEventListener` ile 3+ farklı olay | `click` (`js/main.js` 268, `js/projects.js` 157), `input` (`js/projects.js` 151), `change` (`js/projects.js` 167), `submit` / `focusout` (`js/contact.js` 261, 275), `keydown` (`js/main.js` 291), `scroll` (`js/main.js` 313), `resize`, `storage` |
-| JSON verisinden `createElement` ile dinamik öğe | `createElement` yardımcısı (`js/main.js` 42), `createProjectCard` (`js/main.js` 147), `createSkillCard` (`js/home.js` 34), `renderFilterButtons` (`js/projects.js` 132) |
+| `addEventListener` ile 3+ farklı olay | `click` (`js/main.js` 268, `js/projects.js` 160), `input` (`js/projects.js` 154), `change` (`js/projects.js` 170), `submit` / `focusout` (`js/contact.js` 261, 275), `keydown` (`js/main.js` 291), `scroll` (`js/main.js` 313), `resize`, `storage` |
+| JSON verisinden `createElement` ile dinamik öğe | `createElement` yardımcısı (`js/main.js` 42), `createProjectCard` (`js/main.js` 147), `createSkillCard` (`js/home.js` 34), `renderFilterButtons` (`js/projects.js` 135) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 43) — Türkçe büyük/küçük harf duyarlı arama, kategori filtresi, sadece favoriler ve filtre sıfırlama |
 | `classList` ile görünüm değiştirme | Karanlık mod `applyThemeMode` (`js/main.js` 212), mobil menü `setupMobileNav` (`js/main.js` 257), favori butonu, aktif filtre, form doğrulama sınıfları |
 
 ### JavaScript: veri
 | Gereksinim | Konum |
 |---|---|
-| `fetch` ve `async/await` ile veri çekme | `fetchJson` (`js/main.js` 69, zaman aşımı destekli); `loadHomeContent` (`js/home.js` 82); `loadProjects` (`js/projects.js` 182); `loadGithubRepos` (`js/projects.js` 246) |
+| `fetch` ve `async/await` ile veri çekme | `fetchJson` (`js/main.js` 69, zaman aşımı destekli); `loadHomeContent` (`js/home.js` 82); `loadProjects` (`js/projects.js` 185); `loadGithubRepos` (`js/projects.js` 249) |
 | Yükleniyor ve hata durumları | `renderStatus` (`js/main.js` 89 — dönen yükleniyor göstergesi, hata kutusu ve "Tekrar dene" butonu) |
 | `localStorage` kullanımı | Tema tercihi (`js/main.js` 240, `js/theme.js`), favoriler (`toggleFavorite`, `js/main.js` 126), iletişim formu taslağı (`saveDraft` `js/contact.js` 173, `restoreDraft` 189) |
 
