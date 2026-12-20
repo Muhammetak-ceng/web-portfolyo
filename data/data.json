@@ -11,6 +11,19 @@
   ],
   "projects": [
     {
+      "id": "web-portfolyo",
+      "title": "Kişisel Portfolyo Sitesi",
+      "description": "Hiçbir framework kullanmadan saf HTML, CSS ve JavaScript ile geliştirilmiş çok sayfalı, erişilebilir ve koyu temalı portfolyo.",
+      "category": "Web",
+      "tags": ["HTML5", "CSS Grid", "JavaScript", "GitHub API"],
+      "image": "img/projects/web-portfolyo.svg",
+      "imageAlt": "Küre simgeli kişisel portfolyo web sitesi kapak görseli",
+      "demoUrl": "https://muhammetak-ceng.github.io/web-portfolyo/",
+      "repoUrl": "https://github.com/Muhammetak-ceng/web-portfolyo",
+      "year": 2026,
+      "featured": true
+    },
+    {
       "id": "hava-durumu",
       "title": "Hava Durumu Uygulaması",
       "description": "Açık bir hava durumu API'sinden şehir bazlı anlık ve 5 günlük tahmin gösteren duyarlı web uygulaması.",
@@ -18,8 +31,8 @@
       "tags": ["HTML", "CSS", "JavaScript", "API"],
       "image": "img/projects/hava-durumu.svg",
       "imageAlt": "Hava durumu uygulamasının güneş ve bulut simgeli kapak görseli",
-      "demoUrl": "https://github.com/kullaniciadi/hava-durumu",
-      "repoUrl": "https://github.com/kullaniciadi/hava-durumu",
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Muhammetak-ceng",
       "year": 2026,
       "featured": true
     },
@@ -31,10 +44,10 @@
       "tags": ["JavaScript", "localStorage", "Drag & Drop"],
       "image": "img/projects/gorev-yoneticisi.svg",
       "imageAlt": "Onay işaretli görev listesi gösteren kapak görseli",
-      "demoUrl": "https://github.com/kullaniciadi/gorev-yoneticisi",
-      "repoUrl": "https://github.com/kullaniciadi/gorev-yoneticisi",
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Muhammetak-ceng",
       "year": 2026,
-      "featured": true
+      "featured": false
     },
     {
       "id": "kampus-etkinlik",
@@ -44,8 +57,8 @@
       "tags": ["HTML", "CSS Grid", "JSON"],
       "image": "img/projects/kampus-etkinlik.svg",
       "imageAlt": "Takvim ve konum iğnesi bulunan etkinlik rehberi kapak görseli",
-      "demoUrl": "https://github.com/kullaniciadi/kampus-etkinlik",
-      "repoUrl": "https://github.com/kullaniciadi/kampus-etkinlik",
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Muhammetak-ceng",
       "year": 2025,
       "featured": false
     },
@@ -57,8 +70,8 @@
       "tags": ["Kotlin", "Room", "Android"],
       "image": "img/projects/film-arsivi.svg",
       "imageAlt": "Film şeridi ve yıldız puanı içeren mobil uygulama kapak görseli",
-      "demoUrl": "https://github.com/kullaniciadi/film-arsivi",
-      "repoUrl": "https://github.com/kullaniciadi/film-arsivi",
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Muhammetak-ceng",
       "year": 2025,
       "featured": true
     },
@@ -70,8 +83,8 @@
       "tags": ["Flutter", "Dart"],
       "image": "img/projects/not-hesaplayici.svg",
       "imageAlt": "Hesap makinesi ve not çizelgesi bulunan kapak görseli",
-      "demoUrl": "https://github.com/kullaniciadi/not-hesaplayici",
-      "repoUrl": "https://github.com/kullaniciadi/not-hesaplayici",
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Muhammetak-ceng",
       "year": 2025,
       "featured": false
     },
@@ -83,8 +96,8 @@
       "tags": ["Python", "Pandas", "Matplotlib"],
       "image": "img/projects/satis-analizi.svg",
       "imageAlt": "Yükselen çubuk grafik gösteren veri analizi kapak görseli",
-      "demoUrl": "https://github.com/kullaniciadi/satis-analizi",
-      "repoUrl": "https://github.com/kullaniciadi/satis-analizi",
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Muhammetak-ceng",
       "year": 2026,
       "featured": false
     },
@@ -96,8 +109,8 @@
       "tags": ["JavaScript", "Canvas"],
       "image": "img/projects/yilan-oyunu.svg",
       "imageAlt": "Piksel tarzı yılan ve elma bulunan oyun kapak görseli",
-      "demoUrl": "https://github.com/kullaniciadi/yilan-oyunu",
-      "repoUrl": "https://github.com/kullaniciadi/yilan-oyunu",
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Muhammetak-ceng",
       "year": 2024,
       "featured": false
     },
@@ -109,8 +122,8 @@
       "tags": ["Java", "Swing", "SQL"],
       "image": "img/projects/kutuphane-sistemi.svg",
       "imageAlt": "Kitap yığını simgeli kütüphane sistemi kapak görseli",
-      "demoUrl": "https://github.com/kullaniciadi/kutuphane-sistemi",
-      "repoUrl": "https://github.com/kullaniciadi/kutuphane-sistemi",
+      "demoUrl": "",
+      "repoUrl": "https://github.com/Muhammetak-ceng",
       "year": 2024,
       "featured": false
     }
