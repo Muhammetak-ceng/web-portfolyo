@@ -36,7 +36,8 @@ web-portfolyo/
 │   ├── projects.js        # Projeler: arama, filtreleme, favori sayacı ve GitHub API
 │   └── contact.js         # İletişim: form doğrulama, erişilebilir hata duyuruları ve taslak kaydı
 ├── data/
-│   └── data.json          # Yetenek ve proje verisi
+│   ├── data.json          # Yetenek ve proje verisi (fetch ile okunur)
+│   └── data.js            # data.json'ın kopyası; site sunucusuz açıldığında yedek olarak kullanılır
 └── img/                   # Profil, favicon, proje SVG görselleri ve ekran görüntüleri
 ```
 
@@ -69,17 +70,17 @@ web-portfolyo/
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js` dosyaları, satır içi olay yok | `js/` klasörü; HTML dosyalarında hiç `onclick` vb. satır içi olay yok |
-| `addEventListener` ile 3+ farklı olay | `click` (`js/main.js` 268, `js/projects.js` 160), `input` (`js/projects.js` 154), `change` (`js/projects.js` 170), `submit` / `focusout` (`js/contact.js` 261, 275), `keydown` (`js/main.js` 291), `scroll` (`js/main.js` 313), `resize`, `storage` |
-| JSON verisinden `createElement` ile dinamik öğe | `createElement` yardımcısı (`js/main.js` 42), `createProjectCard` (`js/main.js` 147), `createSkillCard` (`js/home.js` 34), `renderFilterButtons` (`js/projects.js` 135) |
+| `addEventListener` ile 3+ farklı olay | `click` (`js/main.js` 285, `js/projects.js` 160), `input` (`js/projects.js` 154), `change` (`js/projects.js` 170), `submit` / `focusout` (`js/contact.js` 261, 275), `keydown` (`js/main.js` 308), `scroll` (`js/main.js` 330), `resize`, `storage` |
+| JSON verisinden `createElement` ile dinamik öğe | `createElement` yardımcısı (`js/main.js` 42), `createProjectCard` (`js/main.js` 164), `createSkillCard` (`js/home.js` 34), `renderFilterButtons` (`js/projects.js` 135) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 43) — Türkçe büyük/küçük harf duyarlı arama, kategori filtresi, sadece favoriler ve filtre sıfırlama |
-| `classList` ile görünüm değiştirme | Karanlık mod `applyThemeMode` (`js/main.js` 212), mobil menü `setupMobileNav` (`js/main.js` 257), favori butonu, aktif filtre, form doğrulama sınıfları |
+| `classList` ile görünüm değiştirme | Karanlık mod `applyThemeMode` (`js/main.js` 229), mobil menü `setupMobileNav` (`js/main.js` 274), favori butonu, aktif filtre, form doğrulama sınıfları |
 
 ### JavaScript: veri
 | Gereksinim | Konum |
 |---|---|
 | `fetch` ve `async/await` ile veri çekme | `fetchJson` (`js/main.js` 69, zaman aşımı destekli); `loadHomeContent` (`js/home.js` 82); `loadProjects` (`js/projects.js` 185); `loadGithubRepos` (`js/projects.js` 255) |
-| Yükleniyor ve hata durumları | `renderStatus` (`js/main.js` 89 — dönen yükleniyor göstergesi, hata kutusu ve "Tekrar dene" butonu) |
-| `localStorage` kullanımı | Tema tercihi (`js/main.js` 240, `js/theme.js`), favoriler (`toggleFavorite`, `js/main.js` 126), iletişim formu taslağı (`saveDraft` `js/contact.js` 173, `restoreDraft` 189) |
+| Yükleniyor ve hata durumları | `renderStatus` (`js/main.js` 106 — dönen yükleniyor göstergesi, hata kutusu ve "Tekrar dene" butonu) |
+| `localStorage` kullanımı | Tema tercihi (`js/main.js` 257, `js/theme.js`), favoriler (`toggleFavorite`, `js/main.js` 143), iletişim formu taslağı (`saveDraft` `js/contact.js` 173, `restoreDraft` 189) |
 
 ### JavaScript: form (`js/contact.js`)
 | Gereksinim | Satır |
@@ -103,7 +104,9 @@ web-portfolyo/
 
 Site yalnızca statik HTML, CSS ve JavaScript dosyalarından oluşur ve **GitHub Pages** üzerinden `main` dalı seçilerek ücretsiz yayınlanabilir (`Settings → Pages → Deploy from a branch → main / (root)`).
 
-Yerelde `fetch` ile `data/data.json` okunduğu için dosyayı doğrudan çift tıklamak yerine bir yerel sunucu kullanın:
+Veriler `fetch` ile `data/data.json` dosyasından okunur. `index.html` doğrudan çift tıklanarak açıldığında tarayıcı yerel `fetch` isteğine izin vermediği için `loadPortfolioData` (`js/main.js` 93) aynı verinin kopyası olan `data/data.js` dosyasını kullanır; böylece site zip içinden açıldığında da çalışır. GitHub depoları bölümü internet bağlantısı gerektirir.
+
+En doğru sonuç için bir yerel sunucu kullanın:
 
 - VS Code **Live Server** eklentisi ile `index.html` → "Open with Live Server", veya
 - Terminalde: `python -m http.server 5500` → http://localhost:5500
