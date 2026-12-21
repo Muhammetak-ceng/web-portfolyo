@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
-<rect width="640" height="400" fill="#f4b8a6"/>
-<g fill="#f1f7f2"><rect x="56" y="56" width="164" height="132" rx="6"/><rect x="56" y="212" width="164" height="132" rx="6"/><rect x="244" y="56" width="130" height="132" rx="6"/></g>
-<g fill="#c2341b"><ellipse cx="122" cy="96" rx="9" ry="26"/><ellipse cx="154" cy="96" rx="9" ry="26"/><circle cx="138" cy="138" r="32"/></g><g fill="#07291c"><circle cx="127" cy="134" r="4"/><circle cx="149" cy="134" r="4"/></g>
-<ellipse cx="138" cy="280" rx="44" ry="50" fill="#07291c"/><ellipse cx="138" cy="292" rx="28" ry="34" fill="#f1f7f2"/><path d="M130 262h16l-8 12z" fill="#f2c230"/>
-<g fill="#0b5d3c"><path d="M309 82c24 0 38 24 38 48a38 38 0 0 1-76 0c0-24 14-48 38-48z"/></g><circle cx="309" cy="136" r="17" fill="#f2c230"/>
-<circle cx="460" cy="246" r="104" fill="#c2341b"/><g fill="none" stroke="#f1f7f2" stroke-width="5"><path d="M368 204c60-40 130-36 180 12M358 238c70-44 140-36 204 14M362 278c60-40 128-34 184 22M430 146c-34 60-30 140 18 202M480 146c-30 60-22 136 24 194"/></g>
-<path d="M392 324c-60 40-100 6-148 20" fill="none" stroke="#c2341b" stroke-width="6"/>
+<rect width="640" height="400" fill="#ffd9b8"/>
+<g fill="#f3f4f6"><rect x="56" y="56" width="164" height="132" rx="6"/><rect x="56" y="212" width="164" height="132" rx="6"/><rect x="244" y="56" width="130" height="132" rx="6"/></g>
+<g fill="#c4432a"><ellipse cx="122" cy="96" rx="9" ry="26"/><ellipse cx="154" cy="96" rx="9" ry="26"/><circle cx="138" cy="138" r="32"/></g><g fill="#1b1b1f"><circle cx="127" cy="134" r="4"/><circle cx="149" cy="134" r="4"/></g>
+<ellipse cx="138" cy="280" rx="44" ry="50" fill="#1b1b1f"/><ellipse cx="138" cy="292" rx="28" ry="34" fill="#f3f4f6"/><path d="M130 262h16l-8 12z" fill="#ffb27d"/>
+<g fill="#2a6f9e"><path d="M309 82c24 0 38 24 38 48a38 38 0 0 1-76 0c0-24 14-48 38-48z"/></g><circle cx="309" cy="136" r="17" fill="#ffb27d"/>
+<circle cx="460" cy="246" r="104" fill="#c4432a"/><g fill="none" stroke="#f3f4f6" stroke-width="5"><path d="M368 204c60-40 130-36 180 12M358 238c70-44 140-36 204 14M362 278c60-40 128-34 184 22M430 146c-34 60-30 140 18 202M480 146c-30 60-22 136 24 194"/></g>
+<path d="M392 324c-60 40-100 6-148 20" fill="none" stroke="#c4432a" stroke-width="6"/>
 </svg>

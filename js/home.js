@@ -1,6 +1,7 @@
 /*
  * home.js — Ana sayfa
- *  - data/data.json'dan öne çıkan projeleri ve teknoloji listesini çekip createElement ile oluşturur
+ *  - data/data.json'dan öne çıkan projeleri ve proje / dil matrisini createElement ile oluşturur
+ *  - Matriste bir kareye gelince satırı ve sütunu vurgular, anlamını altta yazar
  */
 
 function renderFeaturedProjects(projects, container) {
@@ -17,51 +18,95 @@ function renderFeaturedProjects(projects, container) {
   container.replaceChildren(...cards);
 }
 
-/* Bir teknoloji satırı: adı, notu ve o teknolojiyi kullandığım projelerin bağlantıları */
-function createSkillRow(skill, projects) {
-  const row = createElement("li", "skill-row");
-  row.append(createElement("h3", "skill-name", skill.name), createElement("p", "skill-note", skill.note));
+/* ---------- Proje / dil matrisi ---------- */
+// data.json'daki değerler: 2 = ana dil, 1 = yardımcı dil, yoksa kullanılmadı
+const USAGE_LABELS = ["kullanılmadı", "yardımcı dil", "ana dil"];
+const MATRIX_HINT = "Turuncu ana dil, mavi yardımcı dil. Ayrıntı için bir kareye gelin.";
 
-  const projectLinks = createElement("p", "skill-projects");
-  skill.projects
-    .map((projectId) => projects.find((project) => project.id === projectId))
-    .filter(Boolean)
-    .forEach((project) => {
-      const link = createElement("a", "", project.title);
-      link.href = getProjectUrl(project.id);
-      projectLinks.append(link);
-    });
+function createMatrixCell(project, language, order) {
+  const usage = project.languages[language] || 0;
+  const cell = createElement("td", `matrix-cell matrix-cell--${usage}`);
+  cell.dataset.language = language;
+  cell.dataset.description = `${project.title}, ${language}: ${USAGE_LABELS[usage]}`;
+  cell.style.setProperty("--order", order);
+  cell.append(createElement("span", "visually-hidden", USAGE_LABELS[usage]));
+  return cell;
+}
 
-  row.append(projectLinks);
+function createMatrixHead(languages) {
+  const row = document.createElement("tr");
+  row.append(createElement("td", ""));
+  languages.forEach((language) => {
+    const header = createElement("th", "matrix-language");
+    header.scope = "col";
+    header.dataset.language = language;
+    header.append(createElement("span", "", language));
+    row.append(header);
+  });
+  const head = document.createElement("thead");
+  head.append(row);
+  return head;
+}
+
+function createMatrixRow(project, languages, rowIndex) {
+  const row = document.createElement("tr");
+  const header = createElement("th", "matrix-project");
+  header.scope = "row";
+  const link = createElement("a", "", project.id);
+  link.href = getProjectUrl(project.id);
+  link.setAttribute("aria-label", project.title);
+  header.append(link);
+  row.append(header, ...languages.map((language, column) => createMatrixCell(project, language, rowIndex + column)));
   return row;
 }
 
-function renderSkills(skills, projects, container) {
+function setupMatrixHighlight(table, description) {
+  table.addEventListener("pointerover", (event) => {
+    const cell = event.target.closest(".matrix-cell");
+    table.querySelectorAll("[data-language]").forEach((item) => {
+      item.classList.toggle("is-active", Boolean(cell) && item.dataset.language === cell.dataset.language);
+    });
+    description.textContent = cell ? cell.dataset.description : MATRIX_HINT;
+  });
+
+  table.addEventListener("pointerleave", () => {
+    table.querySelectorAll(".is-active").forEach((item) => item.classList.remove("is-active"));
+    description.textContent = MATRIX_HINT;
+  });
+}
+
+function renderLanguageMatrix(projects, languages, container) {
+  const table = createElement("table", "matrix-table");
+  table.append(createElement("caption", "visually-hidden", "Projelerde kullandığım programlama dilleri"));
+  const body = document.createElement("tbody");
+  body.append(...projects.map((project, index) => createMatrixRow(project, languages, index)));
+  table.append(createMatrixHead(languages), body);
+
+  const description = createElement("p", "matrix-description", MATRIX_HINT);
+  setupMatrixHighlight(table, description);
   container.setAttribute("aria-busy", "false");
-  const list = createElement("ul", "skill-list");
-  list.append(...skills.map((skill) => createSkillRow(skill, projects)));
-  container.replaceChildren(list);
+  container.replaceChildren(table, description);
 }
 
 async function loadHomeContent() {
   const featuredGrid = document.getElementById("featured-grid");
-  const skillsContainer = document.getElementById("skills-container");
-  if (!featuredGrid || !skillsContainer) return;
+  const matrixContainer = document.getElementById("language-matrix");
+  if (!featuredGrid || !matrixContainer) return;
 
   renderStatus(featuredGrid, "loading", "Projeler yükleniyor...");
-  renderStatus(skillsContainer, "loading", "Teknolojiler yükleniyor...");
+  renderStatus(matrixContainer, "loading", "Matris yükleniyor...");
 
   try {
     const data = await loadPortfolioData();
-    const skills = Array.isArray(data.skills) ? data.skills : [];
+    const languages = Array.isArray(data.languages) ? data.languages : [];
     const projects = Array.isArray(data.projects) ? data.projects : [];
 
     renderFeaturedProjects(projects, featuredGrid);
-    renderSkills(skills, projects, skillsContainer);
+    renderLanguageMatrix(projects, languages, matrixContainer);
   } catch (error) {
     console.error("Ana sayfa verisi yüklenemedi:", error);
     renderStatus(featuredGrid, "error", DATA_ERROR_MESSAGE, loadHomeContent);
-    renderStatus(skillsContainer, "error", DATA_ERROR_MESSAGE, loadHomeContent);
+    renderStatus(matrixContainer, "error", DATA_ERROR_MESSAGE, loadHomeContent);
   }
 }
 

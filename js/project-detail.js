@@ -85,8 +85,8 @@ function renderProject(projects, currentIndex) {
 
   const story = createElement("div", "detail-story");
   story.append(
-    createTextSection("Sorun", project.problem),
-    createTextSection("Çözüm", project.solution),
+    createTextSection("Neden yaptım?", project.problem),
+    createTextSection("Nasıl çalışıyor?", project.solution),
     createHighlights(project)
   );
 

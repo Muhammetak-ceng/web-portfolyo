@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Muhammet AK: C öğrenenler için KodMentor, yerel çalışan yapay zekâ asistanı ve diğer projeler.">
+  <meta name="description" content="Muhammet AK: yapay zekâya meraklı bilgisayar mühendisliği öğrencisinin projeleri.">
   <title>Muhammet AK | Bilgisayar mühendisliği öğrencisi</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..700&family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <!-- Tema tercihini sayfa çizilmeden önce uygular (yanıp sönmeyi önler) -->
   <script src="js/theme.js"></script>
@@ -44,34 +44,50 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <h1 id="hero-title">C öğrenenlere mentor, kendime yerel bir asistan yazıyorum.</h1>
-          <p class="hero-text">
-            Ben Muhammet. Recep Tayyip Erdoğan Üniversitesi'nde bilgisayar mühendisliği okuyorum;
-            yapay zekâ araçları ve web siteleri geliştiriyorum.
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="container intro-grid">
+        <div>
+          <h1 id="intro-title">Merhaba, ben Muhammet.</h1>
+          <p class="intro-text">
+            Bilgisayar mühendisliği öğrencisiyim ve yapay zekâ alanına meraklıyım.
+            Sürekli geliştirmeyi seviyorum; geliştirdikçe yeni bilgiler öğreniyorum.
           </p>
-          <div class="hero-actions">
-            <a href="projects.html" class="btn btn-lemon">Projelere bak</a>
-            <a href="contact.html" class="btn btn-ghost">Bana yaz</a>
+          <div class="intro-actions">
+            <a href="projects.html" class="btn btn-primary">Projelerim</a>
+            <a href="about.html" class="btn btn-outline">Hakkımda</a>
           </div>
         </div>
 
-        <!-- Etkileşimli terminal: komutlar js/terminal.js içinde tanımlıdır -->
-        <section class="terminal" aria-label="Etkileşimli terminal">
+        <!-- Proje / dil matrisi: data/data.json'dan js/home.js ile oluşturulur -->
+        <div class="matrix" id="language-matrix"></div>
+      </div>
+    </section>
+
+    <!-- Terminal: komutlar js/terminal.js içinde tanımlıdır -->
+    <section class="section section--tint terminal-section" aria-labelledby="terminal-title">
+      <div class="container terminal-grid">
+        <div>
+          <h2 id="terminal-title">Siteyi terminalden gez</h2>
+          <p class="terminal-help">Bir komuta tıkla ya da kendin yaz. Tab tamamlar, yukarı ok önceki komutu getirir.</p>
+          <ul class="command-list" id="command-list">
+            <li><button type="button" data-command="ls">ls</button> <span>klasörde ne var, göster</span></li>
+            <li><button type="button" data-command="cd ~/projeler">cd projeler</button> <span>klasöre gir</span></li>
+            <li><button type="button" data-command="cd ..">cd ..</button> <span>bir üst klasöre çık</span></li>
+            <li><button type="button" data-command="cat ~/hakkimda.txt">cat hakkimda.txt</button> <span>dosyayı oku</span></li>
+            <li><button type="button" data-command="open ~/projeler/kodmentor">open projeler/kodmentor</button> <span>sayfasını aç</span></li>
+            <li><button type="button" data-command="pwd">pwd</button> <span>hangi klasördeyim?</span></li>
+            <li><button type="button" data-command="theme">theme</button> <span>açık / koyu tema</span></li>
+            <li><button type="button" data-command="clear">clear</button> <span>ekranı temizle</span></li>
+          </ul>
+        </div>
+
+        <div class="terminal">
           <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" tabindex="0" aria-label="Terminal çıktısı"></div>
           <form class="terminal-form" id="terminal-form">
-            <label for="terminal-input" class="terminal-prompt"><span class="visually-hidden">Komut yazın</span><span aria-hidden="true">$</span></label>
-            <input type="text" id="terminal-input" name="command" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+            <label for="terminal-input"><span class="visually-hidden">Komut yazın, bulunduğunuz klasör:</span> <span class="terminal-prompt" id="terminal-prompt">~ $</span></label>
+            <input type="text" id="terminal-input" name="command" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
           </form>
-          <div class="terminal-shortcuts" id="terminal-shortcuts" role="group" aria-label="Hazır komutlar">
-            <button type="button" data-command="yardim">yardim</button>
-            <button type="button" data-command="projeler">projeler</button>
-            <button type="button" data-command="hakkimda">hakkimda</button>
-            <button type="button" data-command="tema">tema</button>
-          </div>
-        </section>
+        </div>
       </div>
     </section>
 
@@ -83,16 +99,6 @@
           <a href="projects.html">Bütün projeler</a>
         </header>
         <div class="featured-grid" id="featured-grid"></div>
-      </div>
-    </section>
-
-    <!-- Teknolojiler: her satır, o teknolojiyi kullandığım projelere bağlanır -->
-    <section class="section section--tint" aria-labelledby="skills-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="skills-title">Neyi nerede kullandım?</h2>
-        </header>
-        <div id="skills-container"></div>
       </div>
     </section>
 

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
-<rect width="640" height="400" fill="#0b5d3c"/>
-<rect x="130" y="52" width="380" height="248" rx="14" fill="#07291c"/>
-<path d="M82 316h476l-24 34H106z" fill="#f1f7f2"/>
-<circle cx="320" cy="176" r="82" fill="none" stroke="#f2c230" stroke-width="5" />
-<g fill="#f2c230"><path d="M0-10 17 0 0 10z" transform="translate(400 186) rotate(94)"/><path d="M0-10 17 0 0 10z" transform="translate(329 258) rotate(180)"/><path d="M0-10 17 0 0 10z" transform="translate(240 162) rotate(-78)"/></g>
-<g fill="#07291c"><rect x="272" y="76" width="96" height="36"/><rect x="358" y="206" width="84" height="36"/><rect x="186" y="206" width="106" height="36"/></g>
-<text x="320" y="101" font-family="Consolas, Menlo, monospace" font-size="20" fill="#f1f7f2" text-anchor="middle" font-weight="700">planla</text>
-<text x="400" y="231" font-family="Consolas, Menlo, monospace" font-size="20" fill="#f1f7f2" text-anchor="middle" font-weight="700">kodla</text>
-<text x="240" y="231" font-family="Consolas, Menlo, monospace" font-size="20" fill="#f1f7f2" text-anchor="middle" font-weight="700">test et</text>
-<text x="320" y="184" font-family="Consolas, Menlo, monospace" font-size="24" fill="#f2c230" text-anchor="middle" font-weight="700">yerel</text>
+<rect width="640" height="400" fill="#2a6f9e"/>
+<rect x="130" y="52" width="380" height="248" rx="14" fill="#1b1b1f"/>
+<path d="M82 316h476l-24 34H106z" fill="#f3f4f6"/>
+<circle cx="320" cy="176" r="82" fill="none" stroke="#ffb27d" stroke-width="5" />
+<g fill="#ffb27d"><path d="M0-10 17 0 0 10z" transform="translate(400 186) rotate(94)"/><path d="M0-10 17 0 0 10z" transform="translate(329 258) rotate(180)"/><path d="M0-10 17 0 0 10z" transform="translate(240 162) rotate(-78)"/></g>
+<g fill="#1b1b1f"><rect x="272" y="76" width="96" height="36"/><rect x="358" y="206" width="84" height="36"/><rect x="186" y="206" width="106" height="36"/></g>
+<text x="320" y="101" font-family="Consolas, Menlo, monospace" font-size="20" fill="#f3f4f6" text-anchor="middle" font-weight="700">planla</text>
+<text x="400" y="231" font-family="Consolas, Menlo, monospace" font-size="20" fill="#f3f4f6" text-anchor="middle" font-weight="700">kodla</text>
+<text x="240" y="231" font-family="Consolas, Menlo, monospace" font-size="20" fill="#f3f4f6" text-anchor="middle" font-weight="700">test et</text>
+<text x="320" y="184" font-family="Consolas, Menlo, monospace" font-size="24" fill="#ffb27d" text-anchor="middle" font-weight="700">yerel</text>
 </svg>

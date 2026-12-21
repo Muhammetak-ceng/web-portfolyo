@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Muhammet AK hakkında: eğitim, üzerinde çalıştığı konular ve projelerin zaman çizelgesi.">
+  <meta name="description" content="Muhammet AK hakkında: eğitimi, çalıştığı yapay zekâ konuları ve projelerinin zaman çizelgesi.">
   <title>Hakkımda | Muhammet AK</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..700&family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <!-- Tema tercihini sayfa çizilmeden önce uygular (yanıp sönmeyi önler) -->
   <script src="js/theme.js"></script>
@@ -44,28 +44,119 @@
 
   <main id="main" tabindex="-1">
     <section class="page-intro" aria-labelledby="page-title">
-      <div class="container">
-        <h1 id="page-title">Hakkımda</h1>
-        <p>Recep Tayyip Erdoğan Üniversitesi'nde bilgisayar mühendisliği öğrencisiyim.</p>
+      <div class="container about-intro">
+        <div>
+          <h1 id="page-title">Hakkımda</h1>
+          <p>
+            Bir konuyu en iyi, onunla bir şey yaparken öğreniyorum. Bu yüzden derste gördüğüm ya da
+            merak ettiğim konuları çalışan bir projeye çevirmeye uğraşıyorum. Son dönemde bu projelerin
+            çoğu yapay zekâ üzerine.
+          </p>
+        </div>
+        <dl class="about-facts">
+          <dt>Üniversite</dt>
+          <dd>Recep Tayyip Erdoğan Üniversitesi, Rize</dd>
+          <dt>Bölüm</dt>
+          <dd>Bilgisayar Mühendisliği, 3. sınıf</dd>
+          <dt>Araştırma projesi</dt>
+          <dd>KodMentor, TÜBİTAK 2209-A desteği (2026)</dd>
+          <dt>Yabancı dil</dt>
+          <dd>İngilizce, B1</dd>
+        </dl>
       </div>
     </section>
 
-    <section class="section section--first" aria-labelledby="focus-title">
-      <div class="container about-grid">
-        <article class="about-text">
-          <h2 id="focus-title">Neyle uğraşıyorum?</h2>
-          <p>
-            En çok yapay zekâyı öğrenmeye yardım eden bir araca dönüştürmekle ilgileniyorum.
-            TÜBİTAK 2209-A kapsamında geliştirdiğim KodMentor, C öğrenen birine çözümü vermek yerine
-            hatasını nasıl bulacağını anlatıyor.
-          </p>
-          <p>
-            Bir yandan da dosyalarımı buluta yüklemeden kullanabildiğim, kendi bilgisayarımda çalışan bir asistan yazıyorum.
-            Derslerde Java ve C ile veri yapıları ve katmanlı uygulamalar üzerinde çalıştım.
-          </p>
-          <p><a href="project.html?id=kodmentor">KodMentor'un ayrıntılarına bak</a></p>
+    <section class="section section--first" aria-labelledby="topics-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="topics-title">Üzerinde çalıştığım konular</h2>
+        </header>
+
+        <article class="about-topic">
+          <img src="img/projects/kodmentor.svg" alt="Hatalı bir C döngüsünü işaretleyip sorunu, nedenini ve kontrol adımını gösteren KodMentor çizimi" width="640" height="400">
+          <div>
+            <h3>Yapay zekâ ile öğrenmek</h3>
+            <p>KodMentor, C öğrenen öğrenciler için geliştirdiğim bir VS Code eklentisi. 2026 yılında TÜBİTAK 2209-A desteği aldı. Koda bakıyor ama hazır çözümü vermiyor.</p>
+            <p>Bunun yerine sorunun ne olduğunu, neden çıktığını ve nasıl kontrol edileceğini Türkçe anlatıyor. Amacım, öğrencinin hatasını kendisinin bulabilmesi.</p>
+            <p><a href="project.html?id=kodmentor">KodMentor'u incele</a></p>
+          </div>
         </article>
-        <img class="about-image" src="img/projects/kodmentor.svg" alt="KodMentor'un hatalı bir C döngüsünü işaretleyip sorunu, nedenini ve kontrol adımını gösterdiği çizim" width="640" height="400">
+
+        <article class="about-topic">
+          <img src="img/projects/yerel-llm.svg" alt="Dizüstü bilgisayarın içinde dönen planla, kodla, test et döngüsü" width="640" height="400">
+          <div>
+            <h3>Kendi bilgisayarımda çalışan yapay zekâ</h3>
+            <p>Ders notlarımı ve dosyalarımı buluta yüklemek istemediğim için Python ile kendi asistanımı yazıyorum. PDF'lerim hakkındaki sorularımı yanıtlıyor, kod yazarken de her değişiklikten önce onayımı istiyor.</p>
+            <p>Ne kadar iyi çalıştığını kendi hazırladığım görevlerle ölçüyorum. 15 görevlik temel sette 14, zor sette 10 görevi tamamladı.</p>
+            <p><a href="project.html?id=yerel-llm">Yerel LLM Asistanı'nı incele</a></p>
+          </div>
+        </article>
+
+        <article class="about-topic">
+          <img src="img/projects/tarif-maliyet.svg" alt="Tarif fiyatlarını tutan üç seviyeli bir B+ ağacı" width="640" height="400">
+          <div>
+            <h3>Veri yapıları ve yazılım tasarımı</h3>
+            <p>Derslerde iki takım projesinde yer aldım. Tarif Maliyet Hesaplayıcı'da B+ ağacı, graf ve hash tablosu gibi yapıları hazır sınıflara başvurmadan Java ve C ile yazdık.</p>
+            <p><a href="project.html?id=sifre-yoneticisi">Şifre Yöneticisi</a>'nde ise parolaları AES-256 ile şifreleyen ve üç farklı yerde saklayabilen bir Java uygulaması geliştirdik.</p>
+            <p><a href="project.html?id=tarif-maliyet">Tarif Maliyet Hesaplayıcı'yı incele</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="skills-title">Neler biliyorum?</h2>
+        </header>
+        <dl class="info-list">
+          <div class="info-row">
+            <dt>Projelerimde kullandığım diller</dt>
+            <dd>C, Java, Python, TypeScript, JavaScript, SQL, HTML/CSS</dd>
+          </div>
+          <div class="info-row">
+            <dt>Çalıştığım diğer diller</dt>
+            <dd>C++, MATLAB, R (dplyr, tidyverse), 8051 Assembly, Verilog</dd>
+          </div>
+          <div class="info-row">
+            <dt>Bilgisayar bilimi</dt>
+            <dd>Veri yapıları ve algoritmalar, nesne yönelimli programlama, sayısal mantık tasarımı, bilgisayar ağları, veri analizi</dd>
+          </div>
+          <div class="info-row">
+            <dt>Yapay zekâ</dt>
+            <dd>Ollama ve llama-server ile Qwen ve DeepSeek gibi modelleri kendi bilgisayarımda çalıştırma, Tailscale ile bunlara uzaktan erişme</dd>
+          </div>
+          <div class="info-row">
+            <dt>Siber güvenlik</dt>
+            <dd>Ağ ve web güvenliğinin temelleri, OWASP Top 10, LLM güvenliği, OSINT, kriptoloji temelleri</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="training-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="training-title">Eğitimler ve topluluk</h2>
+        </header>
+        <dl class="info-list">
+          <div class="info-row">
+            <dt>Siber Vatan 2027</dt>
+            <dd>Doğu Karadeniz Kalkınma Ajansı'nın Rize'deki siber güvenlik eğitim programına Kasım 2026'da kabul edildim.</dd>
+          </div>
+          <div class="info-row">
+            <dt>CyberStart 2.0</dt>
+            <dd>Kodluyoruz ve IBM SkillsBuild tarafından verilen siber güvenlik eğitimini tamamladım.</dd>
+          </div>
+          <div class="info-row">
+            <dt>Akıllı IoT Sistemleri ve Siber Savunma Topluluğu</dt>
+            <dd>Üniversitemdeki bu topluluğun yönetim ekibinde, insan kaynakları tarafındayım. Topluluğun logosunu da ben tasarladım.</dd>
+          </div>
+          <div class="info-row">
+            <dt>DevFest Trabzon 2025</dt>
+            <dd>Kasım 2025'te katılımcı olarak yer aldım.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -76,6 +167,21 @@
           <h2 id="timeline-title">Projelerin zaman çizelgesi</h2>
         </header>
         <div id="timeline-container"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-title">
+      <div class="container about-columns">
+        <div>
+          <h2 id="next-title">Sırada ne var?</h2>
+          <p>2027 yazında 60 günlük zorunlu stajımı yapacağım. Mezun olmadan önce Teknofest gibi bir yarışmaya katılmak ve kendi mobil uygulamamı ya da küçük bir web ürünümü yayınlamak istiyorum.</p>
+          <p><a href="contact.html">Staj ya da proje için bana yaz</a></p>
+        </div>
+        <div>
+          <h2>Bilgisayar başında değilken</h2>
+          <p>Düzenli ağırlık çalışıyor, halı sahada futbol oynuyorum. Çadır kampını ve doğa yürüyüşünü seviyorum; Manisa'daki GSB doğa kampına katıldım.</p>
+          <p>Oyun tarafında Counter-Strike 2 oynuyor, Mount &amp; Blade II: Bannerlord için modlarla uğraşıyorum.</p>
+        </div>
       </div>
     </section>
   </main>

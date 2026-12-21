@@ -4,52 +4,15 @@
  * data.json değiştirildiğinde bu dosya da aynı şekilde güncellenmelidir.
  */
 window.PORTFOLIO_DATA = {
-  "skills": [
-    {
-      "name": "C",
-      "note": "Veri yapıları ve algoritmalar",
-      "projects": [
-        "tarif-maliyet",
-        "kodmentor"
-      ]
-    },
-    {
-      "name": "Java",
-      "note": "Maven, JUnit, katmanlı mimari",
-      "projects": [
-        "sifre-yoneticisi",
-        "tarif-maliyet"
-      ]
-    },
-    {
-      "name": "Python",
-      "note": "Ajanlar, RAG, otomasyon",
-      "projects": [
-        "yerel-llm"
-      ]
-    },
-    {
-      "name": "TypeScript",
-      "note": "VS Code eklenti geliştirme",
-      "projects": [
-        "kodmentor"
-      ]
-    },
-    {
-      "name": "HTML, CSS, JavaScript",
-      "note": "Duyarlı arayüz ve etkileşim",
-      "projects": [
-        "web-portfolyo",
-        "amigurumi-sergisi"
-      ]
-    },
-    {
-      "name": "SQL",
-      "note": "SQLite ve MySQL",
-      "projects": [
-        "sifre-yoneticisi"
-      ]
-    }
+  "languages": [
+    "C",
+    "Java",
+    "Kotlin",
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "HTML/CSS",
+    "SQL"
   ],
   "projects": [
     {
@@ -77,18 +40,22 @@ window.PORTFOLIO_DATA = {
         "Yazılı ve sesli soru; algılanan metin öğrenci onaylamadan işlenmez",
         "Yanıtı Türkçe seslendirme ve C terimleri için 270 girdilik telaffuz sözlüğü",
         "Kaydedince veya yazmaya ara verince yardım öneren, isteğe bağlı proaktif mod",
-        "API anahtarı yalnızca VS Code'un gizli bilgi deposunda tutulur"
+        "Öğrenci kendi API anahtarını girer; anahtar yalnızca VS Code'un gizli deposunda (SecretStorage) tutulur"
       ],
       "facts": [
         {
-          "label": "Kapsam",
-          "value": "TÜBİTAK 2209-A araştırma projesi"
+          "label": "Destek",
+          "value": "TÜBİTAK 2209-A, 2026"
         },
         {
           "label": "Sürüm",
           "value": "0.1.0, araştırma prototipi"
         }
-      ]
+      ],
+      "languages": {
+        "TypeScript": 2,
+        "C": 1
+      }
     },
     {
       "id": "yerel-llm",
@@ -126,12 +93,18 @@ window.PORTFOLIO_DATA = {
           "label": "Arayüz",
           "value": "Tarayıcı ve komut satırı"
         }
-      ]
+      ],
+      "languages": {
+        "Python": 2,
+        "Kotlin": 1,
+        "TypeScript": 1,
+        "HTML/CSS": 1
+      }
     },
     {
       "id": "web-portfolyo",
       "title": "Kişisel Portfolyo",
-      "description": "Şu an gezdiğiniz site. Framework kullanmadan yazıldı; ana sayfasında komutla gezilebilen bir terminal var.",
+      "description": "Şu an gezdiğiniz site. Framework kullanmadan yazıldı; ana sayfasındaki terminalde ls, cd ve cat gibi komutlarla da gezilebiliyor.",
       "category": "Web",
       "tags": [
         "HTML",
@@ -140,7 +113,7 @@ window.PORTFOLIO_DATA = {
         "GitHub API"
       ],
       "image": "img/projects/web-portfolyo.svg",
-      "imageAlt": "Terminal penceresi ve proje listesi bulunan portfolyo sayfasının çizimi",
+      "imageAlt": "Terminal penceresi ve renkli matris bulunan portfolyo sayfasının çizimi",
       "demoUrl": "https://muhammetak-ceng.github.io/web-portfolyo/",
       "repoUrl": "https://github.com/Muhammetak-ceng/web-portfolyo",
       "year": 2026,
@@ -148,9 +121,9 @@ window.PORTFOLIO_DATA = {
       "period": "Aralık 2026",
       "featured": true,
       "problem": "Projelerim farklı depolara dağılmıştı ve çoğu herkese açık değil. Ne yaptığımı tek yerden gösterebileceğim bir sayfaya ihtiyacım vardı.",
-      "solution": "Bütün projeler tek bir JSON dosyasında duruyor. Kartlar, detay sayfaları, zaman çizelgesi ve terminal aynı veriden JavaScript ile oluşturuluyor; yeni proje eklemek için HTML yazmak gerekmiyor.",
+      "solution": "Bütün projeler tek bir JSON dosyasında duruyor. Kartlar, detay sayfaları, dil matrisi, zaman çizelgesi ve terminal aynı veriden JavaScript ile oluşturuluyor; yeni proje eklemek için HTML yazmak gerekmiyor.",
       "highlights": [
-        "Geçmiş ve otomatik tamamlama destekli terminal",
+        "Klasörler arasında gezilen, geçmiş ve Tab tamamlama destekli terminal",
         "Türkçe harflere duyarlı arama, kategori filtresi ve favoriler",
         "Açık ve koyu tema, klavye ile tam kullanım",
         "GitHub API'den canlı commit ve dil bilgisi"
@@ -164,7 +137,11 @@ window.PORTFOLIO_DATA = {
           "label": "Kütüphane",
           "value": "Yok"
         }
-      ]
+      ],
+      "languages": {
+        "JavaScript": 2,
+        "HTML/CSS": 2
+      }
     },
     {
       "id": "sifre-yoneticisi",
@@ -202,7 +179,11 @@ window.PORTFOLIO_DATA = {
           "label": "Çalışma",
           "value": "Takım projesi"
         }
-      ]
+      ],
+      "languages": {
+        "Java": 2,
+        "SQL": 1
+      }
     },
     {
       "id": "tarif-maliyet",
@@ -239,8 +220,16 @@ window.PORTFOLIO_DATA = {
         {
           "label": "Çalışma",
           "value": "Takım projesi"
+        },
+        {
+          "label": "Yazılan yapılar",
+          "value": "9 veri yapısı, KMP arama, Huffman sıkıştırma"
         }
-      ]
+      ],
+      "languages": {
+        "Java": 2,
+        "C": 2
+      }
     },
     {
       "id": "amigurumi-sergisi",
@@ -277,7 +266,11 @@ window.PORTFOLIO_DATA = {
           "label": "Barındırma",
           "value": "Netlify"
         }
-      ]
+      ],
+      "languages": {
+        "HTML/CSS": 2,
+        "JavaScript": 1
+      }
     }
   ]
 };
