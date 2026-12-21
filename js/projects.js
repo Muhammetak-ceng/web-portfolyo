@@ -9,6 +9,8 @@
 const GITHUB_USERNAME = "Muhammetak-ceng";
 const GITHUB_REPO_LIMIT = 6;
 const SITE_REPO_NAME = "web-portfolyo";
+const GITHUB_CACHE_PREFIX = "portfolio-github:";
+const GITHUB_CACHE_MS = 60 * 60 * 1000; // 1 saat
 const ALL_CATEGORIES = "Tümü";
 const ANNOUNCER_DEBOUNCE_MS = 350;
 
@@ -216,6 +218,38 @@ async function loadProjects() {
 }
 
 /* ---------- GitHub API ---------- */
+function readGithubCache(url) {
+  try {
+    return JSON.parse(localStorage.getItem(GITHUB_CACHE_PREFIX + url));
+  } catch {
+    return null; // Kayıt bozuk ya da localStorage kapalı
+  }
+}
+
+function writeGithubCache(url, data) {
+  try {
+    localStorage.setItem(GITHUB_CACHE_PREFIX + url, JSON.stringify({ savedAt: Date.now(), data }));
+  } catch {
+    // localStorage kapalı veya dolu: önbellek olmadan devam edilir
+  }
+}
+
+/* GitHub anahtarsız istekleri saatte 60 ile sınırlar. Yanıt bir saat saklanır;
+   istek başarısız olursa varsa eski kayıt gösterilir. */
+async function fetchGithub(url) {
+  const cached = readGithubCache(url);
+  if (cached && Date.now() - cached.savedAt < GITHUB_CACHE_MS) return cached.data;
+
+  try {
+    const data = await fetchJson(url);
+    writeGithubCache(url, data);
+    return data;
+  } catch (error) {
+    if (cached) return cached.data;
+    throw error;
+  }
+}
+
 function createRepoRow(repo) {
   const card = createElement("li", "repo-row");
 
@@ -232,7 +266,7 @@ function createRepoRow(repo) {
 function getGithubErrorMessage(error) {
   if (error.name === "AbortError") return "GitHub API yanıt vermedi (zaman aşımı). Lütfen tekrar deneyin.";
   if (error.status === 404) return "Aranan bilgi GitHub'da bulunamadı.";
-  if (error.status === 403) return "GitHub API istek sınırı aşıldı. Lütfen birkaç dakika sonra tekrar deneyin.";
+  if (error.status === 403) return "GitHub API istek sınırı aşıldı. Sınır en geç bir saat içinde sıfırlanır.";
   if (!navigator.onLine) return "İnternet bağlantısı yok gibi görünüyor. Bağlantınızı kontrol edin.";
   return "GitHub verileri yüklenirken bir hata oluştu.";
 }
@@ -252,7 +286,7 @@ async function loadGithubRepos() {
     `?sort=updated&per_page=30`;
 
   try {
-    const allRepos = await fetchJson(apiUrl);
+    const allRepos = await fetchGithub(apiUrl);
     const repos = Array.isArray(allRepos) ? allRepos.filter(isOwnRepo).slice(0, GITHUB_REPO_LIMIT) : [];
     reposGrid.setAttribute("aria-busy", "false");
 
@@ -290,7 +324,7 @@ async function loadSiteLanguages() {
   renderStatus(siteLanguages, "loading", "Dil dağılımı yükleniyor...");
 
   try {
-    const languages = await fetchJson(
+    const languages = await fetchGithub(
       `https://api.github.com/repos/${GITHUB_USERNAME}/${SITE_REPO_NAME}/languages`
     );
     siteLanguages.setAttribute("aria-busy", "false");

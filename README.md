@@ -83,17 +83,17 @@ web-portfolyo/
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
-| 3+ farklı olay | `click` (`js/main.js` 285), `input` (`js/projects.js` 171), `change` (`js/projects.js` 187), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 330) |
+| 3+ farklı olay | `click` (`js/main.js` 285), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 330) |
 | JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createProjectCard` (`js/main.js` 198), `renderProject` (`js/project-detail.js` 76), `renderLanguageMatrix` (`js/home.js` 78), `createTimelineItem` (`js/about.js` 6) |
-| Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 46) |
-| `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 244), `setupMobileNav` (`js/main.js` 274), `setActiveFilterButton` (`js/projects.js` 143) |
+| Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
+| `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 244), `setupMobileNav` (`js/main.js` 274), `setActiveFilterButton` (`js/projects.js` 145) |
 
 ### JavaScript: veri
 | Gereksinim | Konum |
 |---|---|
-| `fetch` ve `async/await` | `fetchJson` (`js/main.js` 70), `loadPortfolioData` (`js/main.js` 94), `loadGithubRepos` (`js/projects.js` 246), `loadSiteLanguages` (`js/projects.js` 289) |
+| `fetch` ve `async/await` | `fetchJson` (`js/main.js` 70), `loadPortfolioData` (`js/main.js` 94), `loadGithubRepos` (`js/projects.js` 280), `loadSiteLanguages` (`js/projects.js` 323) |
 | Yükleniyor ve hata durumları | `renderStatus` (`js/main.js` 107), "Tekrar dene" butonuyla birlikte |
-| `localStorage` | Tema (`js/main.js` 248), favoriler (`toggleFavorite`, `js/main.js` 144), form taslağı (`saveDraft`, `js/contact.js` 172) |
+| `localStorage` | Tema (`js/main.js` 248), favoriler (`toggleFavorite`, `js/main.js` 144), form taslağı (`saveDraft`, `js/contact.js` 172), GitHub yanıtları (`writeGithubCache`, `js/projects.js` 229) |
 
 ### JavaScript: form (`js/contact.js`)
 | Gereksinim | Satır |
@@ -113,10 +113,10 @@ Site statik olduğu için mesajı alan bir sunucu yoktur. Doğrulanan mesaj, `bu
 
 **GitHub REST API** (herkese açık, anahtarsız, saatte 60 istek):
 
-- `/users/Muhammetak-ceng/repos`: herkese açık depolar. Fork, şablon ve arşiv depoları `isOwnRepo` (`js/projects.js` 242) ile gizlenir.
+- `/users/Muhammetak-ceng/repos`: herkese açık depolar. Fork, şablon ve arşiv depoları `isOwnRepo` (`js/projects.js` 276) ile gizlenir.
 - `/repos/Muhammetak-ceng/web-portfolyo/languages`: kodun dil dağılımı.
 
-Bağlantı yoksa veya istek sınırı aşılırsa ekranda açıklama ve "Tekrar dene" butonu gösterilir.
+Yanıtlar `fetchGithub` (`js/projects.js` 239) ile bir saat tarayıcıda saklanır. Bağlantı yoksa veya istek sınırı dolmuşsa son kayıt gösterilir; kayıt yoksa açıklama ve "Tekrar dene" butonu çıkar.
 
 ## Yayına alma ve yerelde çalıştırma
 
