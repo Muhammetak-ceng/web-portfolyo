@@ -4,7 +4,7 @@
 - **GitHub deposu:** https://github.com/Muhammetak-ceng/web-portfolyo
 
 Çerçeve (framework) veya kütüphane kullanmadan, yalnızca **HTML, CSS ve JavaScript** ile geliştirilmiş çok sayfalı, duyarlı ve etkileşimli portfolyo sitesi.
-Dışarıdan yalnızca Google Fonts web fontları (`Bricolage Grotesque`, `Instrument Sans`, `JetBrains Mono`) kullanılır.
+Dışarıdan yalnızca Google Fonts web fontları (`Martian Mono`, `Commissioner`) kullanılır.
 
 ## Sitenin amacı
 
@@ -14,15 +14,25 @@ Bilgisayar mühendisliği öğrencisi **Muhammet AK**'ın projelerini tek yerden
 
 | Sayfa | Dosya | İçerik |
 |---|---|---|
-| Ana sayfa | `index.html` | Etkileşimli terminal, öne çıkan projeler, hangi teknolojinin hangi projede kullanıldığı |
+| Ana sayfa | `index.html` | Kısa tanıtım, projelerde kullanılan dilleri gösteren etkileşimli matris, komutla gezilen terminal, öne çıkan projeler |
 | Projeler | `projects.html` | Arama, kategori ve favori filtresi; GitHub API'den son commit'ler, dil dağılımı ve depolar |
 | Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sorun, çözüm ve özellik anlatımı; önceki / sonraki proje |
-| Hakkımda | `about.html` | Kısa tanıtım ve verilerden oluşturulan zaman çizelgesi |
+| Hakkımda | `about.html` | Eğitim bilgileri, çalışılan konular, yetkinlikler, eğitimler, hedefler ve verilerden oluşturulan proje zaman çizelgesi |
 | İletişim | `contact.html` | Doğrulanan, taslağı saklanan ve mesajı e-posta uygulamasında hazır açan form |
 
 ### Terminal komutları
 
-`yardim`, `projeler`, `ac <proje>`, `hakkimda`, `iletisim`, `tema`, `temizle`. Yukarı / aşağı ok komut geçmişinde gezer, sağ ok yazılan komutu tamamlar. Büyük harf ve Türkçe karakterle yazılan komutlar da kabul edilir (`Yardım`, `İletişim`).
+Terminal, siteyi küçük bir dosya sistemi gibi gezdirir. Klasörler `data/data.json` içindeki projelerden oluşur.
+
+| Komut | Görevi |
+|---|---|
+| `ls [yol]` | Klasörün içini listeler |
+| `cd [yol]` | Klasöre girer (`cd ..` üst klasör, `cd` ev dizini) |
+| `cat <dosya>` | Dosyayı okur (`cat hakkimda.txt`) |
+| `open <yol>` | İlgili sayfayı açar (`open projeler/kodmentor`) |
+| `pwd`, `whoami`, `theme`, `clear`, `help` | Bulunulan klasör, kullanıcı, tema değiştirme, ekranı temizleme, komut listesi |
+
+Yukarı / aşağı ok komut geçmişinde gezer, Tab yazılan adı tamamlar.
 
 ## Klasör yapısı
 
@@ -35,13 +45,13 @@ web-portfolyo/
 │   ├── theme.js             # Tema tercihini sayfa çizilmeden uygular
 │   ├── main.js              # Ortak: menü, tema, veri çekme, durum kutuları, proje kartı, favoriler
 │   ├── terminal.js          # Ana sayfadaki terminal
-│   ├── home.js              # Öne çıkan projeler ve teknoloji listesi
+│   ├── home.js              # Öne çıkan projeler ve proje / dil matrisi
 │   ├── projects.js          # Arama, filtreleme ve GitHub API
 │   ├── project-detail.js    # Proje detay sayfası
 │   ├── about.js             # Zaman çizelgesi
 │   └── contact.js           # Form doğrulama ve taslak
 ├── data/
-│   ├── data.json            # Proje ve teknoloji verisi (fetch ile okunur)
+│   ├── data.json            # Proje ve dil verisi (fetch ile okunur)
 │   └── data.js              # data.json'ın kopyası; site sunucusuz açıldığında yedek olarak kullanılır
 └── img/                     # Favicon, proje çizimleri ve ekran görüntüleri
 ```
@@ -53,28 +63,28 @@ web-portfolyo/
 |---|---|
 | En az 3 ayrı sayfa | 5 HTML dosyası (yukarıdaki tablo) |
 | Ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (`index.html` 28) |
-| Anlamsal etiketler | `header` (`index.html` 24), `nav` (28), `main` (46), `section` (62), `footer` (107); `article` (`about.html` 55); `search` (`projects.html` 58) |
+| Anlamsal etiketler | `header` (`index.html` 24), `nav` (28), `main` (46), `section` (47), `footer` (113); `article` (`about.html` 75); `search` (`projects.html` 58) |
 | `meta viewport` | Her sayfada 5. satır |
 | Doğrulama nitelikli form | `contact.html` 66: `required`, `type="email"`, `minlength`, `maxlength` |
-| Anlamlı `alt` metni | `about.html` 68; proje görselleri için `data/data.json` içindeki `imageAlt` |
+| Anlamlı `alt` metni | `about.html` 76; proje görselleri için `data/data.json` içindeki `imageAlt` |
 
 ### CSS (`css/style.css`)
 | Gereksinim | Satır |
 |---|---|
-| CSS değişkenleri | `:root` 23, koyu tema `html.dark` 67 |
-| Flexbox | `.header-inner` 337, `.toolbar` 778 |
-| CSS Grid | `.hero-grid` 479, `.skill-row` 634, `.card-grid` 668, `.detail-top` 949, `.contact-grid` 1109 |
-| Mobilde açılıp kapanan menü | `.main-nav` 356, `.main-nav.is-open` 368 |
-| Medya sorguları | `640px` 1298, `768px` 1325, `1024px` 1374 |
-| Geçiş ve animasyon | `@view-transition` 1265, `@keyframes spin` 1269, `@keyframes pop` 1275; hareket azaltma tercihi 1282 |
-| `:hover` ve `:focus` | `:focus-visible` 183, `.btn-primary:hover` 276, `.form-control:focus` 1168 |
+| CSS değişkenleri | `:root` 23, koyu tema `html.dark` 70 |
+| Flexbox | `.header-inner` 321, `.toolbar` 810 |
+| CSS Grid | `.intro-grid` 461, `.card-grid` 700, `.detail-top` 981, `.contact-grid` 1187 |
+| Mobilde açılıp kapanan menü | `.main-nav` 341, `.main-nav.is-open` 353 |
+| Medya sorguları | `640px` 1383, `768px` 1402, `1024px` 1466 |
+| Geçiş ve animasyon | `@view-transition` 1343, `@keyframes spin` 1347, `@keyframes heat-in` 1353, `@keyframes pop` 1359; hareket azaltma tercihi `prefers-reduced-motion` 1366 |
+| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1246 |
 
 ### JavaScript: DOM ve olaylar
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
-| 3+ farklı olay | `click` (`js/main.js` 285), `input` (`js/projects.js` 172), `change` (`js/projects.js` 188), `submit` (`js/contact.js` 258, `js/terminal.js` 206), `keydown` (`js/terminal.js` 212), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 330) |
-| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createProjectCard` (`js/main.js` 198), `renderProject` (`js/project-detail.js` 76), `createSkillRow` (`js/home.js` 21), `createTimelineItem` (`js/about.js` 6) |
+| 3+ farklı olay | `click` (`js/main.js` 285), `input` (`js/projects.js` 172), `change` (`js/projects.js` 188), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 330) |
+| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createProjectCard` (`js/main.js` 198), `renderProject` (`js/project-detail.js` 76), `renderLanguageMatrix` (`js/home.js` 78), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 47) |
 | `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 244), `setupMobileNav` (`js/main.js` 274), `setActiveFilterButton` (`js/projects.js` 144) |
 
@@ -127,7 +137,7 @@ Yerelde VS Code **Live Server** ile ya da `python -m http.server 5500` komutuyla
 
 ## Yapay zekâ / kaynak kullanım beyanı
 
-- **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımının HTML, CSS ve JavaScript kodu, terminal, proje detay sayfası, proje çizimleri, metin taslakları, testler ve bu README.
+- **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımının HTML, CSS ve JavaScript kodu, terminal, proje / dil matrisi, proje detay sayfası, proje çizimleri, metin taslakları, testler ve bu README.
 - **Google Antigravity:** ilk sürümün kod incelemesi, erişilebilirlik ve duyarlı düzen düzeltmeleri.
 
 Konu, tasarım yönü ve içerik kararları tarafımdan verilmiştir; tanıtılan projeler kendi çalışmalarım veya parçası olduğum takım projeleridir. Hazır şablon kullanılmamış, başka bir projenin kodu kopyalanmamıştır.
