@@ -230,47 +230,6 @@ window.PORTFOLIO_DATA = {
         "Java": 2,
         "C": 2
       }
-    },
-    {
-      "id": "amigurumi-sergisi",
-      "title": "Amigurumi Sergisi",
-      "description": "El örgüsü oyuncakları fotoğraflarıyla sergileyen, yayında olan tek sayfalık site.",
-      "category": "Web",
-      "tags": [
-        "HTML",
-        "JavaScript",
-        "Tailwind CSS",
-        "Netlify"
-      ],
-      "image": "img/projects/amigurumi-sergisi.svg",
-      "imageAlt": "Yün yumağı ve örgü oyuncak fotoğraflarından oluşan galeri çizimi",
-      "demoUrl": "https://kardelenamigurumi.netlify.app/",
-      "repoUrl": "",
-      "year": 2026,
-      "start": "2026-02",
-      "period": "Şubat 2026",
-      "featured": false,
-      "problem": "El yapımı ürünlerin sosyal medya dışında, tek bağlantıyla paylaşılabilecek bir vitrini yoktu.",
-      "solution": "Ürün fotoğraflarını öne çıkaran tek sayfalık bir galeri hazırlandı ve Netlify üzerinden yayına alındı.",
-      "highlights": [
-        "Yirmiden fazla ürün fotoğrafından oluşan galeri",
-        "Tıklama ve klavye ile kullanılabilen görsel gezinme",
-        "Arama motorları için site haritası"
-      ],
-      "facts": [
-        {
-          "label": "Durum",
-          "value": "Yayında"
-        },
-        {
-          "label": "Barındırma",
-          "value": "Netlify"
-        }
-      ],
-      "languages": {
-        "HTML/CSS": 2,
-        "JavaScript": 1
-      }
     }
   ]
 };
