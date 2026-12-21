@@ -4,32 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Muhammet AK — bilgisayar mühendisliği öğrencisi ve web geliştiricinin kişisel portfolyosu.">
-  <title>Ana Sayfa | Muhammet AK Portfolyo</title>
+  <meta name="description" content="Muhammet AK: C öğrenenler için KodMentor, yerel çalışan yapay zekâ asistanı ve diğer projeler.">
+  <title>Muhammet AK | Bilgisayar mühendisliği öğrencisi</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <!-- Tema tercihini sayfa çizilmeden önce uygular (yanıp sönmeyi önler) -->
   <script src="js/theme.js"></script>
   <script src="data/data.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/home.js" defer></script>
+  <script src="js/terminal.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">İçeriğe geç</a>
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="Muhammet AK — ana sayfa">
-        <span class="logo-mark" aria-hidden="true">MA</span>
-        <span>Muhammet AK</span>
-      </a>
+      <a href="index.html" class="logo">Muhammet AK</a>
 
       <nav class="main-nav" id="main-nav" aria-label="Ana menü">
         <ul class="nav-list">
-          <li><a href="index.html" class="nav-link" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="index.html" class="nav-link" aria-current="page">Ana sayfa</a></li>
           <li><a href="projects.html" class="nav-link">Projeler</a></li>
           <li><a href="about.html" class="nav-link">Hakkımda</a></li>
           <li><a href="contact.html" class="nav-link">İletişim</a></li>
@@ -37,10 +35,8 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Karanlık moda geç">
-          <span class="theme-icon" aria-hidden="true">🌙</span>
-        </button>
-        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Gezinme menüsü">
+        <button class="theme-toggle" id="theme-toggle" type="button">Koyu tema</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Gezinme menüsü">
           <span class="hamburger" aria-hidden="true"></span>
         </button>
       </div>
@@ -48,81 +44,62 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Giriş (hero) bölümü -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-content">
-          <p class="hero-badge"><span class="status-dot" aria-hidden="true"></span> Staj ve projelere açığım</p>
-          <h1 class="hero-title" id="hero-title">Merhaba, ben <span class="gradient-text">Muhammet AK</span> <span aria-hidden="true">👋</span></h1>
-          <p class="hero-role-line">
-            <span class="hero-role" id="hero-role">Web Geliştirici</span>
-          </p>
+          <h1 id="hero-title">C öğrenenlere mentor, kendime yerel bir asistan yazıyorum.</h1>
           <p class="hero-text">
-            Bilgisayar mühendisliği öğrencisiyim. Kullanıcı dostu, hızlı ve erişilebilir web arayüzleri
-            tasarlamayı seviyorum. Bu sitede okul ve kişisel projelerimi bulabilirsiniz.
+            Ben Muhammet. Recep Tayyip Erdoğan Üniversitesi'nde bilgisayar mühendisliği okuyorum;
+            yapay zekâ araçları ve web siteleri geliştiriyorum.
           </p>
           <div class="hero-actions">
-            <a href="projects.html" class="btn btn-primary">Projelerimi Gör <span aria-hidden="true">→</span></a>
-            <a href="contact.html" class="btn btn-outline">Bana Ulaşın</a>
+            <a href="projects.html" class="btn btn-lemon">Projelere bak</a>
+            <a href="contact.html" class="btn btn-ghost">Bana yaz</a>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="avatar-frame">
-            <img src="img/avatar.svg" alt="Muhammet AK için gradyan arka planlı profil illüstrasyonu" width="340" height="340">
+        <!-- Etkileşimli terminal: komutlar js/terminal.js içinde tanımlıdır -->
+        <section class="terminal" aria-label="Etkileşimli terminal">
+          <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" tabindex="0" aria-label="Terminal çıktısı"></div>
+          <form class="terminal-form" id="terminal-form">
+            <label for="terminal-input" class="terminal-prompt"><span class="visually-hidden">Komut yazın</span><span aria-hidden="true">$</span></label>
+            <input type="text" id="terminal-input" name="command" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+          </form>
+          <div class="terminal-shortcuts" id="terminal-shortcuts" role="group" aria-label="Hazır komutlar">
+            <button type="button" data-command="yardim">yardim</button>
+            <button type="button" data-command="projeler">projeler</button>
+            <button type="button" data-command="hakkimda">hakkimda</button>
+            <button type="button" data-command="tema">tema</button>
           </div>
-        </div>
-      </div>
-
-      <div class="container">
-        <ul class="stats" aria-label="Kısa istatistikler">
-          <li class="stat">
-            <span class="stat-value gradient-text" id="stat-projects">6</span>
-            <span class="stat-label">Tamamlanan proje</span>
-          </li>
-          <li class="stat">
-            <span class="stat-value gradient-text" id="stat-skills">8</span>
-            <span class="stat-label">Teknoloji</span>
-          </li>
-          <li class="stat">
-            <span class="stat-value gradient-text">3+</span>
-            <span class="stat-label">Yıllık kodlama</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Yetenekler: data/data.json dosyasından dinamik olarak oluşturulur -->
-    <section class="section section--alt" aria-labelledby="skills-title">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Neler biliyorum?</span>
-          <h2 class="section-title" id="skills-title">Yetenekler</h2>
-          <p class="section-subtitle">Günlük olarak kullandığım dil ve araçlar.</p>
-        </header>
-        <div class="skills-grid" id="skills-grid"></div>
+        </section>
       </div>
     </section>
 
     <!-- Öne çıkan projeler: data/data.json dosyasından dinamik olarak oluşturulur -->
     <section class="section" aria-labelledby="featured-title">
       <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Seçtiklerim</span>
-          <h2 class="section-title" id="featured-title">Öne Çıkan Projeler</h2>
-          <p class="section-subtitle">En çok keyif alarak geliştirdiğim çalışmalar.</p>
+        <header class="section-header">
+          <h2 id="featured-title">Şu sıralar üzerinde çalıştıklarım</h2>
+          <a href="projects.html">Bütün projeler</a>
         </header>
-        <div class="card-grid" id="featured-grid"></div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- Teknolojiler: her satır, o teknolojiyi kullandığım projelere bağlanır -->
+    <section class="section section--tint" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="skills-title">Neyi nerede kullandım?</h2>
+        </header>
+        <div id="skills-container"></div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="cta-title">
-      <div class="container">
-        <div class="cta-band reveal">
-          <h2 id="cta-title">Birlikte bir şey üretelim mi?</h2>
-          <p>Proje fikirleri, staj fırsatları veya sadece merhaba demek için yazın.</p>
-          <a href="contact.html" class="btn">İletişime Geç <span aria-hidden="true">✉️</span></a>
-        </div>
+      <div class="container cta">
+        <h2 id="cta-title">Bir fikriniz ya da sorunuz mu var?</h2>
+        <a href="contact.html" class="btn btn-primary">Bana yaz</a>
       </div>
     </section>
   </main>
@@ -130,17 +107,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; <span class="current-year">2026</span> Muhammet AK · Tüm hakları saklıdır.</p>
-      <ul class="social-links" aria-label="Sosyal medya ve iletişim bağlantıları">
-        <li>
-          <a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim (yeni sekmede açılır)">
-            <span aria-hidden="true">GH</span>
-          </a>
-        </li>
-        <li>
-          <a href="mailto:akmuhammet.dev@gmail.com" aria-label="E-posta gönder">
-            <span aria-hidden="true">@</span>
-          </a>
-        </li>
+      <ul class="footer-links">
+        <li><a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer" aria-label="GitHub (yeni sekmede açılır)">GitHub</a></li>
+        <li><a href="mailto:akmuhammet.dev@gmail.com">E-posta</a></li>
       </ul>
     </div>
   </footer>

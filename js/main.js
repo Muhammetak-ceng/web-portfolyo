@@ -2,7 +2,7 @@
  * main.js — Tüm sayfalarda ortak kullanılan kodlar.
  *  - Mobil menü (aç / kapat, dış tıklama, Escape, pencere boyutu)
  *  - Karanlık mod (localStorage'da saklanır, sekmeler arası eşitlenir)
- *  - Kaydırınca beliren bölümler ve header gölgesi
+ *  - Kaydırınca header çizgisi
  *  - Ortak yardımcılar: fetchJson, renderStatus, createProjectCard, favoriler
  */
 
@@ -11,6 +11,7 @@ const FAVORITES_STORAGE_KEY = "portfolio-favorites";
 const DATA_URL = "data/data.json";
 const DESKTOP_NAV_BREAKPOINT = 768;
 const FETCH_TIMEOUT_MS = 10000;
+const DATA_ERROR_MESSAGE = "Veriler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.";
 
 /* ---------- Güvenli localStorage yardımcıları ---------- */
 function readFromStorage(key, fallbackValue) {
@@ -121,7 +122,7 @@ function renderStatus(container, type, message, onRetry) {
   statusBox.append(createElement("p", "", message));
 
   if (typeof onRetry === "function") {
-    const retryButton = createElement("button", "btn btn-outline btn-sm", "Tekrar dene ↻");
+    const retryButton = createElement("button", "btn btn-outline btn-sm", "Tekrar dene");
     retryButton.type = "button";
     retryButton.addEventListener("click", onRetry);
     statusBox.append(retryButton);
@@ -150,78 +151,78 @@ function toggleFavorite(projectId) {
   return updatedIds.includes(projectId);
 }
 
-function updateFavoriteButton(button, projectTitle, favorite) {
-  button.classList.toggle("is-favorite", favorite);
-  button.setAttribute("aria-pressed", String(favorite));
-  button.setAttribute(
-    "aria-label",
-    favorite ? `${projectTitle} projesini favorilerden çıkar` : `${projectTitle} projesini favorilere ekle`
-  );
-  button.textContent = favorite ? "❤️" : "🤍";
+function createFavoriteButton(project, onFavoriteChange) {
+  const button = createElement("button", "fav-btn", "Favori");
+  button.type = "button";
+  button.setAttribute("aria-label", `Favori: ${project.title}`);
+
+  const showState = (favorite) => {
+    button.classList.toggle("is-favorite", favorite);
+    button.setAttribute("aria-pressed", String(favorite));
+  };
+  showState(isFavorite(project.id));
+
+  button.addEventListener("click", () => {
+    showState(toggleFavorite(project.id));
+    if (typeof onFavoriteChange === "function") {
+      onFavoriteChange();
+    }
+  });
+  return button;
 }
 
-/* ---------- Proje kartı (data.json'daki bir nesneden) ---------- */
+/* ---------- Proje parçaları (data.json'daki bir nesneden) ---------- */
+function getProjectUrl(projectId) {
+  return `project.html?id=${encodeURIComponent(projectId)}`;
+}
+
+function createTagList(tags) {
+  const tagList = createElement("ul", "tag-list");
+  tagList.setAttribute("aria-label", "Kullanılan teknolojiler");
+  tagList.append(...tags.map((tagName) => createElement("li", "tag", tagName)));
+  return tagList;
+}
+
+/* Yeni sekmede açılan güvenli bağlantı; adres boş ya da geçersizse null döner */
+function createExternalLink(url, text, className, projectTitle) {
+  if (!isSafeUrl(url)) return null;
+
+  const link = createElement("a", className, text);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", `${text}: ${projectTitle} (yeni sekmede açılır)`);
+  return link;
+}
+
 function createProjectCard(project, onFavoriteChange) {
   const card = createElement("article", "project-card");
 
-  // Görsel alanı
-  const media = createElement("div", "project-media");
-  const image = document.createElement("img");
+  const image = createElement("img", "project-image");
   image.src = project.image;
   image.alt = project.imageAlt;
   image.loading = "lazy";
   image.width = 640;
   image.height = 400;
-  media.append(image, createElement("span", "project-category", project.category));
 
-  // Metin alanı
-  const body = createElement("div", "project-body");
-  const title = createElement("h3", "project-title", project.title);
-  const year = createElement("span", "project-year", `${project.year} yılı`);
-  const description = createElement("p", "project-description", project.description);
+  // Başlıktaki bağlantı CSS ile bütün kartı kaplar; kartın her yeri tıklanabilir olur
+  const title = createElement("h3", "project-title");
+  const titleLink = createElement("a", "project-link", project.title);
+  titleLink.href = getProjectUrl(project.id);
+  title.append(titleLink);
 
-  const tagList = createElement("ul", "tag-list");
-  tagList.setAttribute("aria-label", "Kullanılan teknolojiler");
-  project.tags.forEach((tagName) => {
-    tagList.append(createElement("li", "tag", tagName));
-  });
-
-  // Bağlantılar ve favori butonu
   const footer = createElement("div", "project-footer");
+  footer.append(createTagList(project.tags), createFavoriteButton(project, onFavoriteChange));
 
-  if (isSafeUrl(project.demoUrl)) {
-    const demoLink = createElement("a", "btn btn-primary btn-sm", "İncele");
-    demoLink.href = project.demoUrl;
-    demoLink.target = "_blank";
-    demoLink.rel = "noopener noreferrer";
-    demoLink.setAttribute("aria-label", `${project.title} projesini incele (yeni sekmede açılır)`);
-    footer.append(demoLink);
-  }
+  const body = createElement("div", "project-body");
+  body.append(
+    createElement("p", "project-meta", `${project.category}, ${project.year}`),
+    title,
+    createElement("p", "project-description", project.description),
+    footer
+  );
 
-  if (isSafeUrl(project.repoUrl)) {
-    const repoLink = createElement("a", "btn btn-outline btn-sm", "Kod");
-    repoLink.href = project.repoUrl;
-    repoLink.target = "_blank";
-    repoLink.rel = "noopener noreferrer";
-    repoLink.setAttribute("aria-label", `${project.title} kaynak kodu (yeni sekmede açılır)`);
-    footer.append(repoLink);
-  }
-
-  const favoriteButton = createElement("button", "fav-btn");
-  favoriteButton.type = "button";
-  updateFavoriteButton(favoriteButton, project.title, isFavorite(project.id));
-
-  favoriteButton.addEventListener("click", () => {
-    const nowFavorite = toggleFavorite(project.id);
-    updateFavoriteButton(favoriteButton, project.title, nowFavorite);
-    if (typeof onFavoriteChange === "function") {
-      onFavoriteChange(project.id, nowFavorite);
-    }
-  });
-  footer.append(favoriteButton);
-
-  body.append(title, year, description, tagList, footer);
-  card.append(media, body);
+  card.append(image, body);
   return card;
 }
 
@@ -235,13 +236,20 @@ function applyThemeMode(isDark, themeButton) {
   }
 
   if (themeButton) {
-    const icon = themeButton.querySelector(".theme-icon");
-    if (icon) {
-      icon.textContent = isDark ? "☀️" : "🌙";
-    }
-    themeButton.setAttribute("aria-label", isDark ? "Aydınlık moda geç" : "Karanlık moda geç");
-    themeButton.setAttribute("aria-pressed", String(isDark));
+    themeButton.textContent = isDark ? "Açık tema" : "Koyu tema";
   }
+}
+
+/* Temayı değiştirir, tercihi saklar ve yeni durumu döndürür (terminaldeki "tema" komutu da kullanır) */
+function toggleTheme() {
+  const isDark = !document.documentElement.classList.contains("dark");
+  applyThemeMode(isDark, document.getElementById("theme-toggle"));
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+  } catch (error) {
+    console.warn("Tema tercihi kaydedilemedi:", error);
+  }
+  return isDark;
 }
 
 function setupThemeToggle() {
@@ -250,15 +258,7 @@ function setupThemeToggle() {
 
   applyThemeMode(document.documentElement.classList.contains("dark"), themeButton);
 
-  themeButton.addEventListener("click", () => {
-    const darkActive = !document.documentElement.classList.contains("dark");
-    applyThemeMode(darkActive, themeButton);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, darkActive ? "dark" : "light");
-    } catch (error) {
-      console.warn("Tema tercihi kaydedilemedi:", error);
-    }
-  });
+  themeButton.addEventListener("click", toggleTheme);
 
   // Başka bir sekmede tema değişirse bu sekmeyi de güncelle
   window.addEventListener("storage", (event) => {
@@ -320,37 +320,14 @@ function setupMobileNav() {
   });
 }
 
-/* ---------- Kaydırma efektleri ---------- */
-function setupHeaderShadow() {
+/* ---------- Kaydırınca header çizgisi ---------- */
+function setupHeaderBorder() {
   const header = document.getElementById("site-header");
   if (!header) return;
 
-  const updateShadow = () => header.classList.toggle("is-scrolled", window.scrollY > 10);
-  updateShadow();
-  window.addEventListener("scroll", updateShadow, { passive: true });
-}
-
-function setupScrollReveal() {
-  const revealElements = document.querySelectorAll(".reveal");
-
-  if (!("IntersectionObserver" in window)) {
-    revealElements.forEach((element) => element.classList.add("is-visible"));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
-  revealElements.forEach((element) => observer.observe(element));
+  const updateBorder = () => header.classList.toggle("is-scrolled", window.scrollY > 10);
+  updateBorder();
+  window.addEventListener("scroll", updateBorder, { passive: true });
 }
 
 function updateFooterYear() {
@@ -363,6 +340,5 @@ function updateFooterYear() {
 /* ---------- Başlat ---------- */
 setupThemeToggle();
 setupMobileNav();
-setupHeaderShadow();
-setupScrollReveal();
+setupHeaderBorder();
 updateFooterYear();

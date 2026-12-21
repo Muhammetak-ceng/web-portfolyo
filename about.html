@@ -4,29 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Muhammet AK hakkında: eğitim, deneyim, yetenekler ve ilgi alanları.">
-  <title>Hakkımda | Muhammet AK Portfolyo</title>
+  <meta name="description" content="Muhammet AK hakkında: eğitim, üzerinde çalıştığı konular ve projelerin zaman çizelgesi.">
+  <title>Hakkımda | Muhammet AK</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Tema tercihini sayfa çizilmeden önce uygular (yanıp sönmeyi önler) -->
   <script src="js/theme.js"></script>
+  <script src="data/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/about.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">İçeriğe geç</a>
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="Muhammet AK — ana sayfa">
-        <span class="logo-mark" aria-hidden="true">MA</span>
-        <span>Muhammet AK</span>
-      </a>
+      <a href="index.html" class="logo">Muhammet AK</a>
 
       <nav class="main-nav" id="main-nav" aria-label="Ana menü">
         <ul class="nav-list">
-          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="index.html" class="nav-link">Ana sayfa</a></li>
           <li><a href="projects.html" class="nav-link">Projeler</a></li>
           <li><a href="about.html" class="nav-link" aria-current="page">Hakkımda</a></li>
           <li><a href="contact.html" class="nav-link">İletişim</a></li>
@@ -34,10 +34,8 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Karanlık moda geç">
-          <span class="theme-icon" aria-hidden="true">🌙</span>
-        </button>
-        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Gezinme menüsü">
+        <button class="theme-toggle" id="theme-toggle" type="button">Koyu tema</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Gezinme menüsü">
           <span class="hamburger" aria-hidden="true"></span>
         </button>
       </div>
@@ -45,132 +43,39 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="page-hero" aria-labelledby="page-title">
+    <section class="page-intro" aria-labelledby="page-title">
       <div class="container">
-        <span class="section-eyebrow">Tanışalım</span>
         <h1 id="page-title">Hakkımda</h1>
-        <p>Kod yazmayı, yeni teknolojiler öğrenmeyi ve öğrendiklerimi paylaşmayı seven bir bilgisayar mühendisliği öğrencisiyim.</p>
+        <p>Recep Tayyip Erdoğan Üniversitesi'nde bilgisayar mühendisliği öğrencisiyim.</p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="bio-title">
+    <section class="section section--first" aria-labelledby="focus-title">
       <div class="container about-grid">
-        <img class="about-image reveal" src="img/avatar.svg" alt="Muhammet AK için gradyan arka planlı profil illüstrasyonu" width="400" height="400" loading="lazy">
-
-        <article class="about-text reveal">
-          <h2 id="bio-title">Merhaba! <span aria-hidden="true">👋</span></h2>
+        <article class="about-text">
+          <h2 id="focus-title">Neyle uğraşıyorum?</h2>
           <p>
-            Bilgisayar Mühendisliği bölümünde öğrenim görüyorum. Programlamaya küçük projeler ve
-            oyunlar yazarak başladım; bugün ağırlıklı olarak web teknolojileri ve mobil uygulama geliştirme üzerine çalışıyorum.
+            En çok yapay zekâyı öğrenmeye yardım eden bir araca dönüştürmekle ilgileniyorum.
+            TÜBİTAK 2209-A kapsamında geliştirdiğim KodMentor, C öğrenen birine çözümü vermek yerine
+            hatasını nasıl bulacağını anlatıyor.
           </p>
           <p>
-            Sade, anlaşılır ve herkesin erişebileceği arayüzler tasarlamak en büyük motivasyonum.
-            Boş zamanlarımda açık kaynak projeleri inceliyor, teknik yazılar okuyor ve yeni araçlar deniyorum.
+            Bir yandan da dosyalarımı buluta yüklemeden kullanabildiğim, kendi bilgisayarımda çalışan bir asistan yazıyorum.
+            Derslerde Java ve C ile veri yapıları ve katmanlı uygulamalar üzerinde çalıştım.
           </p>
-          <ul class="fact-list">
-            <li><strong>Konum</strong> Türkiye</li>
-            <li><strong>Bölüm</strong> Bilgisayar Müh.</li>
-            <li><strong>Diller</strong> Türkçe, İngilizce</li>
-            <li><strong>Odak</strong> Web &amp; Mobil</li>
-          </ul>
+          <p><a href="project.html?id=kodmentor">KodMentor'un ayrıntılarına bak</a></p>
         </article>
+        <img class="about-image" src="img/projects/kodmentor.svg" alt="KodMentor'un hatalı bir C döngüsünü işaretleyip sorunu, nedenini ve kontrol adımını gösterdiği çizim" width="640" height="400">
       </div>
     </section>
 
-    <section class="section section--alt" aria-labelledby="timeline-title">
+    <!-- Zaman çizelgesi: data/data.json'daki projelerden oluşturulur -->
+    <section class="section section--tint" aria-labelledby="timeline-title">
       <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Yolculuğum</span>
-          <h2 class="section-title" id="timeline-title">Eğitim ve Deneyim</h2>
+        <header class="section-header">
+          <h2 id="timeline-title">Projelerin zaman çizelgesi</h2>
         </header>
-
-        <ol class="timeline">
-          <li>
-            <article class="timeline-item reveal">
-              <span class="timeline-date">2023 – Günümüz</span>
-              <h3>Bilgisayar Mühendisliği (Lisans)</h3>
-              <p>Web ve mobil programlama, veri yapıları, algoritmalar ve veritabanı sistemleri üzerine akademik çalışmalar.</p>
-            </article>
-          </li>
-          <li>
-            <article class="timeline-item reveal">
-              <span class="timeline-date">2025 – 2026</span>
-              <h3>Web ve Mobil Proje Geliştirme</h3>
-              <p>Saf HTML, CSS, JavaScript ve mobil araçlarla erişilebilir, duyarlı arayüzler ve API entegrasyonları geliştirme.</p>
-            </article>
-          </li>
-          <li>
-            <article class="timeline-item reveal">
-              <span class="timeline-date">2024</span>
-              <h3>Öğrenci Topluluğu &amp; Atölye Çalışmaları</h3>
-              <p>Temel HTML, CSS, JavaScript ve Git/GitHub iş akışları üzerine ekip içi kod inceleme ve paylaşım oturumları.</p>
-            </article>
-          </li>
-          <li>
-            <article class="timeline-item reveal">
-              <span class="timeline-date">2019 – 2023</span>
-              <h3>Lise Dönemi — İlk Kodlama Deneyimi</h3>
-              <p>Algoritma temellerini ve ilk yazılım projelerimi Python ile küçük konsol uygulamaları ve oyunlar yazarak edindim.</p>
-            </article>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="skillbars-title">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Yetkinlik</span>
-          <h2 class="section-title" id="skillbars-title">Teknik Seviyem</h2>
-        </header>
-
-        <div class="skill-bars reveal">
-          <div class="skill-bar">
-            <div class="skill-bar-header"><span>HTML &amp; CSS</span><span>%90</span></div>
-            <div class="skill-bar-track" role="progressbar" aria-label="HTML ve CSS seviyesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
-              <div class="skill-bar-fill skill-bar-fill--90"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar-header"><span>JavaScript</span><span>%85</span></div>
-            <div class="skill-bar-track" role="progressbar" aria-label="JavaScript seviyesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
-              <div class="skill-bar-fill skill-bar-fill--85"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar-header"><span>Java</span><span>%75</span></div>
-            <div class="skill-bar-track" role="progressbar" aria-label="Java seviyesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
-              <div class="skill-bar-fill skill-bar-fill--75"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar-header"><span>Python</span><span>%70</span></div>
-            <div class="skill-bar-track" role="progressbar" aria-label="Python seviyesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
-              <div class="skill-bar-fill skill-bar-fill--70"></div>
-            </div>
-          </div>
-          <div class="skill-bar">
-            <div class="skill-bar-header"><span>UI / UX Tasarım</span><span>%65</span></div>
-            <div class="skill-bar-track" role="progressbar" aria-label="UI ve UX Tasarım seviyesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
-              <div class="skill-bar-fill skill-bar-fill--65"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt" aria-labelledby="interests-title">
-      <div class="container">
-        <header class="section-header reveal">
-          <span class="section-eyebrow">Kod dışında</span>
-          <h2 class="section-title" id="interests-title">İlgi Alanlarım</h2>
-        </header>
-        <ul class="interest-grid">
-          <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true">📷</span>Fotoğrafçılık</li>
-          <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true">🥾</span>Doğa yürüyüşü</li>
-          <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true">♟️</span>Satranç</li>
-          <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true">🎧</span>Podcast</li>
-        </ul>
+        <div id="timeline-container"></div>
       </div>
     </section>
   </main>
@@ -178,17 +83,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; <span class="current-year">2026</span> Muhammet AK · Tüm hakları saklıdır.</p>
-      <ul class="social-links" aria-label="Sosyal medya ve iletişim bağlantıları">
-        <li>
-          <a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim (yeni sekmede açılır)">
-            <span aria-hidden="true">GH</span>
-          </a>
-        </li>
-        <li>
-          <a href="mailto:akmuhammet.dev@gmail.com" aria-label="E-posta gönder">
-            <span aria-hidden="true">@</span>
-          </a>
-        </li>
+      <ul class="footer-links">
+        <li><a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer" aria-label="GitHub (yeni sekmede açılır)">GitHub</a></li>
+        <li><a href="mailto:akmuhammet.dev@gmail.com">E-posta</a></li>
       </ul>
     </div>
   </footer>
