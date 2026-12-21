@@ -327,6 +327,9 @@ button {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.35rem, 2vw, 0.6rem);
   font-family: var(--font-heading);
   font-size: clamp(0.9rem, 4vw, 1.05rem);
   font-weight: 700;
@@ -335,6 +338,11 @@ button {
   white-space: nowrap;
   color: var(--text);
   text-decoration: none;
+}
+
+.logo img {
+  width: clamp(18px, 6vw, 28px);
+  height: auto;
 }
 
 /* Mobil: menü varsayılan olarak kapalı, açılır panel */
@@ -907,16 +915,10 @@ html:not(.js) .terminal-section {
   gap: var(--space-lg);
 }
 
-.activity-block h3,
-.repos-title {
+.activity-grid h3 {
   margin-bottom: var(--space-sm);
 }
 
-.repos-title {
-  margin-top: var(--space-lg);
-}
-
-.commit-row,
 .repo-row {
   display: grid;
   gap: 0.1rem var(--space-md);
@@ -924,11 +926,6 @@ html:not(.js) .terminal-section {
   border-top: 1px solid var(--line);
 }
 
-.commit-title {
-  overflow-wrap: anywhere;
-}
-
-.commit-date,
 .repo-meta,
 .repo-description {
   color: var(--text-muted);
@@ -1389,10 +1386,6 @@ textarea.form-control {
     padding: var(--space-lg);
   }
 
-  .commit-row {
-    grid-template-columns: 1fr auto;
-  }
-
   .timeline-item {
     grid-template-columns: 13rem 1fr;
   }
@@ -1505,11 +1498,6 @@ textarea.form-control {
   .activity-grid {
     grid-template-columns: 1.6fr 1fr;
     gap: var(--space-xl);
-  }
-
-  .repo-row {
-    grid-template-columns: 1fr 2fr auto;
-    align-items: baseline;
   }
 
   .detail-body {

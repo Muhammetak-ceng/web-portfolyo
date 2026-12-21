@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#2a6f9e"/><path d="M14 18l14 14-14 14" fill="none" stroke="#ffb27d" stroke-width="8"/><path d="M32 47h19" stroke="#f3f4f6" stroke-width="8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Ana sayfadaki proje / dil matrisinin karelerinden oluşan M harfi -->
+  <rect x="0.5" y="0.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <rect x="12.5" y="0.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <rect x="0.5" y="3.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <rect x="3.5" y="3.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <rect x="9.5" y="3.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <rect x="12.5" y="3.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <rect x="0.5" y="6.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <rect x="6.5" y="6.5" width="2.8" height="2.8" fill="#4a9cc7"/>
+  <rect x="12.5" y="6.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <rect x="0.5" y="9.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <rect x="12.5" y="9.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <rect x="0.5" y="12.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <rect x="12.5" y="12.5" width="2.8" height="2.8" fill="#f0703f"/>
+</svg>
