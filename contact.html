@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Muhammet AK ile iletişime geçin: iletişim formu, e-posta ve GitHub.">
-  <title>İletişim | Muhammet AK Portfolyo</title>
+  <meta name="description" content="Muhammet AK ile iletişim: mesaj formu, e-posta ve GitHub.">
+  <title>İletişim | Muhammet AK</title>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Tema tercihini sayfa çizilmeden önce uygular (yanıp sönmeyi önler) -->
   <script src="js/theme.js"></script>
   <script src="js/main.js" defer></script>
   <script src="js/contact.js" defer></script>
@@ -20,14 +21,11 @@
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="logo" aria-label="Muhammet AK — ana sayfa">
-        <span class="logo-mark" aria-hidden="true">MA</span>
-        <span>Muhammet AK</span>
-      </a>
+      <a href="index.html" class="logo">Muhammet AK</a>
 
       <nav class="main-nav" id="main-nav" aria-label="Ana menü">
         <ul class="nav-list">
-          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="index.html" class="nav-link">Ana sayfa</a></li>
           <li><a href="projects.html" class="nav-link">Projeler</a></li>
           <li><a href="about.html" class="nav-link">Hakkımda</a></li>
           <li><a href="contact.html" class="nav-link" aria-current="page">İletişim</a></li>
@@ -35,10 +33,8 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Karanlık moda geç">
-          <span class="theme-icon" aria-hidden="true">🌙</span>
-        </button>
-        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Gezinme menüsü">
+        <button class="theme-toggle" id="theme-toggle" type="button">Koyu tema</button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Gezinme menüsü">
           <span class="hamburger" aria-hidden="true"></span>
         </button>
       </div>
@@ -46,55 +42,30 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="page-hero" aria-labelledby="page-title">
+    <section class="page-intro" aria-labelledby="page-title">
       <div class="container">
-        <span class="section-eyebrow">Merhaba deyin</span>
-        <h1 id="page-title"><span class="gradient-text">İletişim</span></h1>
-        <p>Bir proje fikriniz, staj teklifiniz ya da sorunuz mu var? Formu doldurun, en kısa sürede dönüş yapayım.</p>
+        <h1 id="page-title">İletişim</h1>
+        <p>Proje, staj ya da sadece bir soru: yazabilirsiniz.</p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="contact-section-title">
-      <div class="container">
-        <h2 class="visually-hidden" id="contact-section-title">İletişim bilgileri ve mesaj formu</h2>
-
-        <div class="contact-grid">
-          <aside class="contact-info" aria-label="Doğrudan iletişim bilgileri">
-            <article class="info-card reveal">
-              <span class="info-icon" aria-hidden="true">✉️</span>
-              <div>
-                <h3>E-posta</h3>
-                <a href="mailto:akmuhammet.dev@gmail.com">akmuhammet.dev@gmail.com</a>
-              </div>
-            </article>
-            <article class="info-card reveal">
-              <span class="info-icon" aria-hidden="true">📍</span>
-              <div>
-                <h3>Konum</h3>
-                <p>Türkiye</p>
-              </div>
-            </article>
-            <article class="info-card reveal">
-              <span class="info-icon" aria-hidden="true">💻</span>
-              <div>
-                <h3>GitHub</h3>
-                <a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer">github.com/Muhammetak-ceng</a>
-              </div>
-            </article>
-            <article class="info-card reveal">
-              <span class="info-icon" aria-hidden="true">⏱️</span>
-              <div>
-                <h3>Yanıt süresi</h3>
-                <p>Genellikle 24 saat içinde</p>
-              </div>
-            </article>
-          </aside>
+    <section class="section section--first" aria-labelledby="contact-section-title">
+      <div class="container contact-grid">
+        <aside class="contact-info" aria-labelledby="contact-section-title">
+          <h2 id="contact-section-title">Doğrudan ulaşın</h2>
+          <dl>
+            <dt>E-posta</dt>
+            <dd><a href="mailto:akmuhammet.dev@gmail.com">akmuhammet.dev@gmail.com</a></dd>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer">github.com/Muhammetak-ceng</a></dd>
+          </dl>
+        </aside>
 
           <!-- novalidate: tarayıcı balonları yerine JavaScript ile alan yanında Türkçe hata gösterilir;
                required, minlength, type="email" gibi nitelikler doğrulama kuralı olarak kullanılır. -->
-          <form class="contact-form reveal" id="contact-form" aria-labelledby="form-heading" novalidate>
-            <h2 class="form-heading" id="form-heading">Mesaj Gönderin</h2>
-            <p class="form-intro"><span class="required-mark" aria-hidden="true">*</span> ile işaretli alanların doldurulması zorunludur.</p>
+          <form class="contact-form" id="contact-form" aria-labelledby="form-heading" novalidate>
+            <h2 class="form-heading" id="form-heading">Mesaj gönderin</h2>
+            <p class="form-intro">Butona bastığınızda mesajınız kendi e-posta uygulamanızda hazır açılır. <span class="required-mark" aria-hidden="true">*</span> ile işaretli alanlar zorunludur.</p>
 
             <div class="form-grid">
               <div class="form-group">
@@ -195,15 +166,14 @@
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="submit-btn">Mesajı Gönder <span aria-hidden="true">🚀</span></button>
-              <button type="button" class="btn btn-outline btn-sm" id="clear-draft-btn">Formu Temizle</button>
+              <button type="submit" class="btn btn-primary" id="submit-btn">Mesajı hazırla</button>
+              <button type="button" class="btn btn-outline" id="clear-draft-btn">Formu temizle</button>
               <span class="draft-note" id="draft-note" aria-live="polite"></span>
             </div>
 
             <div class="form-alert" id="form-alert" role="status" aria-live="polite"></div>
             <div class="visually-hidden" id="form-announcer" aria-live="polite" aria-atomic="true"></div>
           </form>
-        </div>
       </div>
     </section>
   </main>
@@ -211,17 +181,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; <span class="current-year">2026</span> Muhammet AK · Tüm hakları saklıdır.</p>
-      <ul class="social-links" aria-label="Sosyal medya ve iletişim bağlantıları">
-        <li>
-          <a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim (yeni sekmede açılır)">
-            <span aria-hidden="true">GH</span>
-          </a>
-        </li>
-        <li>
-          <a href="mailto:akmuhammet.dev@gmail.com" aria-label="E-posta gönder">
-            <span aria-hidden="true">@</span>
-          </a>
-        </li>
+      <ul class="footer-links">
+        <li><a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer" aria-label="GitHub (yeni sekmede açılır)">GitHub</a></li>
+        <li><a href="mailto:akmuhammet.dev@gmail.com">E-posta</a></li>
       </ul>
     </div>
   </footer>

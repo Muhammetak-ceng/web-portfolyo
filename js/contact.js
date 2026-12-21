@@ -3,18 +3,17 @@
  *  - Gönderimde preventDefault ile JavaScript doğrulaması
  *  - Hata mesajları ilgili alanın hemen altında gösterilir ve aria-describedby ile bağlanır
  *  - Form taslağı localStorage'da saklanır, sayfa yenilense de kaybolmaz
- *  - Başarılı gönderimde kullanıcıya geri bildirim verilir
+ *  - Doğrulanan mesaj ziyaretçinin e-posta uygulamasında hazır açılır ve ekranda geri bildirim verilir
  */
 
 const DRAFT_STORAGE_KEY = "portfolio-contact-draft";
 const DRAFT_FIELDS = ["name", "email", "subject", "message"];
-const FAKE_SEND_DELAY_MS = 900;
+const CONTACT_EMAIL = "akmuhammet.dev@gmail.com";
 const ERROR_ANNOUNCE_DELAY_MS = 400;
 
 const contactForm = document.getElementById("contact-form");
 const messageField = document.getElementById("message");
 const charCounter = document.getElementById("char-counter");
-const submitButton = document.getElementById("submit-btn");
 const clearDraftButton = document.getElementById("clear-draft-btn");
 const draftNote = document.getElementById("draft-note");
 const formAlert = document.getElementById("form-alert");
@@ -179,7 +178,7 @@ function saveDraft() {
   const hasContent = Object.values(draft).some((value) => value.trim() !== "");
   if (hasContent) {
     writeToStorage(DRAFT_STORAGE_KEY, draft);
-    draftNote.textContent = "💾 Taslak otomatik kaydedildi.";
+    draftNote.textContent = "Taslak otomatik kaydedildi.";
   } else {
     removeFromStorage(DRAFT_STORAGE_KEY);
     draftNote.textContent = "";
@@ -197,7 +196,7 @@ function restoreDraft() {
     }
   });
 
-  draftNote.textContent = "📝 Önceki taslağınız geri yüklendi.";
+  draftNote.textContent = "Önceki taslağınız geri yüklendi.";
 }
 
 function clearFormState() {
@@ -221,12 +220,15 @@ function clearFormState() {
   updateCharCounter();
 }
 
-/* Gerçek bir sunucu olmadığı için gönderim kısa bir bekleme ile taklit edilir */
-function simulateSend() {
-  return new Promise((resolve) => setTimeout(resolve, FAKE_SEND_DELAY_MS));
+/* Site statik olduğu için sunucu yok: mesaj, konu ve metni doldurulmuş bir mailto bağlantısına çevrilir */
+function buildMailtoUrl() {
+  const { name, email, subject, message } = contactForm.elements;
+  const subjectText = `${subject.selectedOptions[0].textContent} (${name.value.trim()})`;
+  const bodyText = `${message.value.trim()}\n\n${name.value.trim()}\n${email.value.trim()}`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
 }
 
-async function handleSubmit(event) {
+function handleSubmit(event) {
   event.preventDefault();
   hideFormAlert();
 
@@ -237,19 +239,14 @@ async function handleSubmit(event) {
 
   const senderName = contactForm.elements.name.value.trim();
 
-  submitButton.disabled = true;
-  clearDraftButton.disabled = true;
-  submitButton.textContent = "Gönderiliyor...";
-
-  await simulateSend();
-
-  clearFormState();
-  submitButton.disabled = false;
-  clearDraftButton.disabled = false;
-  submitButton.textContent = "Mesajı Gönder 🚀";
+  window.location.href = buildMailtoUrl();
 
   // Kullanıcının yazdığı isim textContent ile eklenir (innerHTML yok → XSS riski yok)
-  showFormAlert("success", `✅ Teşekkürler ${senderName}! Mesajınız alındı, en kısa sürede dönüş yapacağım.`);
+  showFormAlert(
+    "success",
+    `Teşekkürler ${senderName}! Mesajınız e-posta uygulamanızda hazır, oradan gönderebilirsiniz. ` +
+      `Uygulama açılmadıysa ${CONTACT_EMAIL} adresine yazabilirsiniz.`
+  );
 }
 
 function setupContactForm() {
@@ -291,7 +288,7 @@ function setupContactForm() {
   clearDraftButton.addEventListener("click", () => {
     clearFormState();
     hideFormAlert();
-    draftNote.textContent = "🧹 Form temizlendi.";
+    draftNote.textContent = "Form temizlendi.";
   });
 }
 
