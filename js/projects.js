@@ -2,11 +2,14 @@
  * projects.js — Projeler sayfası
  *  - data/data.json'dan projeleri çeker ve kartları dinamik oluşturur
  *  - Arama (input), kategori filtresi (click), sadece favoriler (change)
- *  - GitHub REST API'den herkese açık depoları çeker (API anahtarı gerekmez)
+ *  - GitHub REST API'den herkese açık depoları, bu sitenin son commit'lerini ve dil dağılımını çeker
+ *    (API anahtarı gerekmez)
  */
 
 const GITHUB_USERNAME = "Muhammetak-ceng";
 const GITHUB_REPO_LIMIT = 6;
+const GITHUB_COMMIT_LIMIT = 5;
+const SITE_REPO_NAME = "web-portfolyo";
 const ALL_CATEGORIES = "Tümü";
 const ANNOUNCER_DEBOUNCE_MS = 350;
 
@@ -26,6 +29,7 @@ const filterGroup = document.getElementById("filter-group");
 const favoritesOnlyCheckbox = document.getElementById("favorites-only");
 const favoritesCountElement = document.getElementById("favorites-count");
 const reposGrid = document.getElementById("repos-grid");
+const siteActivity = document.getElementById("site-activity");
 
 let announceTimerId = null;
 
@@ -105,7 +109,7 @@ function renderProjects(shouldAnnounce = false) {
   if (visibleProjects.length === 0) {
     const emptyBox = createElement("div", "empty-state");
     const emptyMessage = projectsState.onlyFavorites
-      ? "Bu ölçütlere uyan favori proje yok. Kartlardaki 🤍 butonuyla favori ekleyebilirsiniz."
+      ? 'Bu ölçütlere uyan favori proje yok. Kartlardaki "Favori" butonuyla ekleyebilirsiniz.'
       : "Aramanıza uygun proje bulunamadı. Farklı bir kelime deneyin.";
     emptyBox.append(createElement("p", "", emptyMessage));
 
@@ -118,9 +122,23 @@ function renderProjects(shouldAnnounce = false) {
     return;
   }
 
-  projectsGrid.replaceChildren(
-    ...visibleProjects.map((project) => createProjectCard(project, handleFavoriteChange))
-  );
+  const cards = visibleProjects.map((project) => {
+    const card = createProjectCard(project, handleFavoriteChange);
+    // Her karta benzersiz ad verilir; tarayıcı filtre değişince kartı eski yerinden yenisine kaydırır
+    card.style.viewTransitionName = `project-${project.id}`;
+    return card;
+  });
+  projectsGrid.replaceChildren(...cards);
+}
+
+/* Destekleyen tarayıcılarda listeyi animasyonla, diğerlerinde doğrudan günceller */
+function renderProjectsAnimated() {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || reduceMotion) {
+    renderProjects(true);
+    return;
+  }
+  document.startViewTransition(() => renderProjects(true));
 }
 
 function setActiveFilterButton(activeButton) {
@@ -163,13 +181,13 @@ function setupProjectControls() {
 
     projectsState.activeCategory = clickedButton.dataset.category;
     setActiveFilterButton(clickedButton);
-    renderProjects(true);
+    renderProjectsAnimated();
   });
 
   // 3) change olayı: sadece favoriler
   favoritesOnlyCheckbox.addEventListener("change", (event) => {
     projectsState.onlyFavorites = event.target.checked;
-    renderProjects(true);
+    renderProjectsAnimated();
   });
 
   // Başka bir sekmede favoriler değişirse eşitle
@@ -194,12 +212,7 @@ async function loadProjects() {
     renderProjects(false);
   } catch (error) {
     console.error("Projeler yüklenemedi:", error);
-    renderStatus(
-      projectsGrid,
-      "error",
-      "Projeler yüklenemedi. Siteyi bir sunucu üzerinden (ör. Live Server) açtığınızdan emin olun.",
-      loadProjects
-    );
+    renderStatus(projectsGrid, "error", DATA_ERROR_MESSAGE, loadProjects);
   }
 }
 
@@ -208,33 +221,18 @@ function formatDate(isoDate) {
   return new Date(isoDate).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 }
 
-function createRepoCard(repo) {
-  const card = createElement("article", "repo-card");
+function createRepoRow(repo) {
+  const card = createElement("li", "repo-row");
 
-  const name = createElement("h3", "repo-name", repo.name);
-  // API'den gelen açıklama dış kaynaklı veridir; textContent ile yazılır
-  const description = createElement("p", "repo-description", repo.description || "Bu depo için açıklama eklenmemiş.");
+  const name = createElement("h3", "repo-name");
+  name.append(createExternalLink(repo.html_url, repo.name, "", "GitHub deposu") || repo.name);
 
-  const meta = createElement("ul", "repo-meta");
-  meta.setAttribute("aria-label", "Depo bilgileri");
-  meta.append(
-    createElement("li", "", `💻 ${repo.language || "Belirtilmemiş"}`),
-    createElement("li", "", `⭐ ${repo.stargazers_count ?? 0}`),
-    createElement("li", "", `🍴 ${repo.forks_count ?? 0}`),
-    createElement("li", "", `🕒 ${formatDate(repo.updated_at)}`)
+  card.append(
+    name,
+    // API'den gelen açıklama dış kaynaklı veridir; textContent ile yazılır
+    createElement("p", "repo-description", repo.description || "Bu depo için açıklama eklenmemiş."),
+    createElement("p", "repo-meta", `${repo.language || "Dil belirtilmemiş"}, ${formatDate(repo.updated_at)}`)
   );
-
-  card.append(name, description, meta);
-
-  if (isSafeUrl(repo.html_url)) {
-    const link = createElement("a", "repo-link", "GitHub'da görüntüle →");
-    link.href = repo.html_url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", `${repo.name} deposunu GitHub'da görüntüle (yeni sekmede açılır)`);
-    card.append(link);
-  }
-
   return card;
 }
 
@@ -243,7 +241,7 @@ function getGithubErrorMessage(error) {
   if (error.status === 404) return `"${GITHUB_USERNAME}" adlı GitHub kullanıcısı bulunamadı.`;
   if (error.status === 403) return "GitHub API istek sınırı aşıldı. Lütfen birkaç dakika sonra tekrar deneyin.";
   if (!navigator.onLine) return "İnternet bağlantısı yok gibi görünüyor. Bağlantınızı kontrol edin.";
-  return "GitHub depoları yüklenirken bir hata oluştu.";
+  return "GitHub verileri yüklenirken bir hata oluştu.";
 }
 
 /* Başkasından kopyalanan (fork), şablon olarak işaretli ve arşivlenmiş depoları gizler;
@@ -270,10 +268,79 @@ async function loadGithubRepos() {
       return;
     }
 
-    reposGrid.replaceChildren(...repos.map(createRepoCard));
+    const list = createElement("ul", "repo-list");
+    list.append(...repos.map(createRepoRow));
+    reposGrid.replaceChildren(list);
   } catch (error) {
     console.error("GitHub depoları yüklenemedi:", error);
     renderStatus(reposGrid, "error", getGithubErrorMessage(error), loadGithubRepos);
+  }
+}
+
+/* GitHub'ın bayt cinsinden verdiği dil dağılımını yüzdeye çevirip çubuk olarak çizer */
+function createLanguageChart(languages) {
+  const totalBytes = Object.values(languages).reduce((sum, bytes) => sum + bytes, 0);
+  const list = createElement("ul", "language-list");
+
+  Object.entries(languages).forEach(([name, bytes]) => {
+    const percent = Math.round((bytes / totalBytes) * 100);
+    const item = createElement("li", "language-item");
+    const bar = createElement("span", "language-bar");
+    bar.style.width = `${percent}%`;
+    item.append(createElement("span", "", name), createElement("span", "", `%${percent}`), bar);
+    list.append(item);
+  });
+  return list;
+}
+
+function createCommitList(commits) {
+  const list = createElement("ol", "commit-list");
+  commits.forEach((item) => {
+    const row = createElement("li", "commit-row");
+    // Commit mesajının yalnızca ilk satırı (başlığı) gösterilir
+    const title = item.commit.message.split("\n")[0];
+    row.append(
+      createElement("span", "commit-title", title),
+      createElement("span", "commit-date", formatDate(item.commit.author.date))
+    );
+    list.append(row);
+  });
+  return list;
+}
+
+function createActivityBlock(title, content) {
+  const block = createElement("div", "activity-block");
+  block.append(createElement("h3", "", title), content);
+  return block;
+}
+
+async function loadSiteActivity() {
+  renderStatus(siteActivity, "loading", "Son değişiklikler yükleniyor...");
+  const repoUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${SITE_REPO_NAME}`;
+
+  try {
+    // İki istek birbirini beklemeden aynı anda gönderilir
+    const [commits, languages] = await Promise.all([
+      fetchJson(`${repoUrl}/commits?per_page=${GITHUB_COMMIT_LIMIT}`),
+      fetchJson(`${repoUrl}/languages`),
+    ]);
+
+    siteActivity.setAttribute("aria-busy", "false");
+    siteActivity.replaceChildren(
+      createActivityBlock("Bu sitenin son commit'leri", createCommitList(commits)),
+      createActivityBlock("Dil dağılımı", createLanguageChart(languages))
+    );
+  } catch (error) {
+    // 404: depo gizli demektir; hata yerine bilgi gösterilir
+    if (error.status === 404) {
+      siteActivity.setAttribute("aria-busy", "false");
+      siteActivity.replaceChildren(
+        createElement("p", "empty-state", "Bu sitenin deposu herkese açıldığında son commit'ler burada görünecek.")
+      );
+      return;
+    }
+    console.error("Site etkinliği yüklenemedi:", error);
+    renderStatus(siteActivity, "error", getGithubErrorMessage(error), loadSiteActivity);
   }
 }
 
@@ -291,4 +358,5 @@ if (projectsGrid && searchInput && filterGroup && favoritesOnlyCheckbox) {
   setGithubProfileLink();
   loadProjects();
   loadGithubRepos();
+  loadSiteActivity();
 }
