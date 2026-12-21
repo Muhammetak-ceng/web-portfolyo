@@ -15,7 +15,7 @@ Bilgisayar mühendisliği öğrencisi **Muhammet AK**'ın projelerini tek yerden
 | Sayfa | Dosya | İçerik |
 |---|---|---|
 | Ana sayfa | `index.html` | Kısa tanıtım, projelerde kullanılan dilleri gösteren etkileşimli matris, komutla gezilen terminal, öne çıkan projeler |
-| Projeler | `projects.html` | Arama, kategori ve favori filtresi; GitHub API'den son commit'ler, dil dağılımı ve depolar |
+| Projeler | `projects.html` | Arama, kategori ve favori filtresi; GitHub API'den canlı depo listesi ve dil dağılımı |
 | Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sorun, çözüm ve özellik anlatımı; önceki / sonraki proje |
 | Hakkımda | `about.html` | Eğitim bilgileri, çalışılan konular, yetkinlikler, eğitimler, hedefler ve verilerden oluşturulan proje zaman çizelgesi |
 | İletişim | `contact.html` | Doğrulanan, taslağı saklanan ve mesajı e-posta uygulamasında hazır açan form |
@@ -72,26 +72,26 @@ web-portfolyo/
 | Gereksinim | Satır |
 |---|---|
 | CSS değişkenleri | `:root` 23, koyu tema `html.dark` 70 |
-| Flexbox | `.header-inner` 321, `.toolbar` 810 |
-| CSS Grid | `.intro-grid` 461, `.card-grid` 700, `.detail-top` 981, `.contact-grid` 1187 |
-| Mobilde açılıp kapanan menü | `.main-nav` 341, `.main-nav.is-open` 353 |
-| Medya sorguları | `640px` 1383, `768px` 1402, `1024px` 1466 |
-| Geçiş ve animasyon | `@view-transition` 1343, `@keyframes spin` 1347, `@keyframes heat-in` 1353, `@keyframes pop` 1359; hareket azaltma tercihi `prefers-reduced-motion` 1366 |
-| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1246 |
+| Flexbox | `.header-inner` 321, `.toolbar` 818 |
+| CSS Grid | `.intro-grid` 469, `.card-grid` 708, `.detail-top` 978, `.contact-grid` 1184 |
+| Mobilde açılıp kapanan menü | `.main-nav` 349, `.main-nav.is-open` 361 |
+| Medya sorguları | `640px` 1380, `768px` 1395, `1024px` 1459 |
+| Geçiş ve animasyon | `@view-transition` 1340, `@keyframes spin` 1344, `@keyframes heat-in` 1350, `@keyframes pop` 1356; hareket azaltma tercihi `prefers-reduced-motion` 1363 |
+| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1243 |
 
 ### JavaScript: DOM ve olaylar
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
-| 3+ farklı olay | `click` (`js/main.js` 285), `input` (`js/projects.js` 172), `change` (`js/projects.js` 188), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 330) |
+| 3+ farklı olay | `click` (`js/main.js` 285), `input` (`js/projects.js` 171), `change` (`js/projects.js` 187), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 330) |
 | JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createProjectCard` (`js/main.js` 198), `renderProject` (`js/project-detail.js` 76), `renderLanguageMatrix` (`js/home.js` 78), `createTimelineItem` (`js/about.js` 6) |
-| Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 47) |
-| `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 244), `setupMobileNav` (`js/main.js` 274), `setActiveFilterButton` (`js/projects.js` 144) |
+| Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 46) |
+| `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 244), `setupMobileNav` (`js/main.js` 274), `setActiveFilterButton` (`js/projects.js` 143) |
 
 ### JavaScript: veri
 | Gereksinim | Konum |
 |---|---|
-| `fetch` ve `async/await` | `fetchJson` (`js/main.js` 70), `loadPortfolioData` (`js/main.js` 94), `loadGithubRepos` (`js/projects.js` 253), `loadSiteActivity` (`js/projects.js` 317) |
+| `fetch` ve `async/await` | `fetchJson` (`js/main.js` 70), `loadPortfolioData` (`js/main.js` 94), `loadGithubRepos` (`js/projects.js` 246), `loadSiteLanguages` (`js/projects.js` 289) |
 | Yükleniyor ve hata durumları | `renderStatus` (`js/main.js` 107), "Tekrar dene" butonuyla birlikte |
 | `localStorage` | Tema (`js/main.js` 248), favoriler (`toggleFavorite`, `js/main.js` 144), form taslağı (`saveDraft`, `js/contact.js` 172) |
 
@@ -113,8 +113,7 @@ Site statik olduğu için mesajı alan bir sunucu yoktur. Doğrulanan mesaj, `bu
 
 **GitHub REST API** (herkese açık, anahtarsız, saatte 60 istek):
 
-- `/users/Muhammetak-ceng/repos`: herkese açık depolar. Fork, şablon ve arşiv depoları `isOwnRepo` (`js/projects.js` 249) ile gizlenir.
-- `/repos/Muhammetak-ceng/web-portfolyo/commits`: bu sitenin son 5 commit'i.
+- `/users/Muhammetak-ceng/repos`: herkese açık depolar. Fork, şablon ve arşiv depoları `isOwnRepo` (`js/projects.js` 242) ile gizlenir.
 - `/repos/Muhammetak-ceng/web-portfolyo/languages`: kodun dil dağılımı.
 
 Bağlantı yoksa veya istek sınırı aşılırsa ekranda açıklama ve "Tekrar dene" butonu gösterilir.
