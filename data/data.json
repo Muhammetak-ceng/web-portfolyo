@@ -55,10 +55,11 @@
     {
       "id": "yerel-llm",
       "title": "Yerel LLM Asistanı",
-      "description": "Kendi bilgisayarımda çalışan kişisel yapay zekâ asistanı: sohbet, PDF üzerinde soru-cevap ve onayla çalışan kodlama ajanı.",
+      "description": "Kendi bilgisayarımda çalışan kişisel yapay zekâ asistanı: ders belgeleri üzerinde soru-cevap, kaynaklı araştırma, onayla çalışan kodlama ajanı ve telefondan sesli kullanım.",
       "category": "Yapay Zekâ",
       "tags": [
         "Python",
+        "Kotlin",
         "Ollama",
         "llama.cpp",
         "RAG"
@@ -72,12 +73,13 @@
       "period": "Kasım 2026 – devam ediyor",
       "featured": true,
       "problem": "Bulut tabanlı asistanlara ders notu, e-posta veya proje dosyası yüklemek, kişisel veriyi başka bir sunucuya göndermek demektir.",
-      "solution": "Modeller Ollama ve llama.cpp ile dizüstü bilgisayarda çalışır. Ajan yalnızca seçilen klasörde dosya okuyup yazar, testlerini çalıştırır ve her değişiklikten önce onay ister. Ajan çerçevesi kullanmadan düz Python ile yazıldı.",
+      "solution": "Modeller Ollama ve llama.cpp ile dizüstü bilgisayarda çalışır; belgeler ve notlar yerel modelle işlenir. Tarayıcıdaki arayüzde sohbet, araştırma ve kod bölümleri bulunur. Kodlama ajanı yalnızca seçilen klasörde çalışır ve riskli adımlardan önce onay ister. Telefondaki Android uygulaması Mira, adıyla çağrılınca soruyu şifreli bağlantıyla bilgisayara iletir ve cevabı sesli okur. Bilgisayar kapalıysa telefondaki küçük model devreye girer.",
       "highlights": [
-        "Uzun PDF'lerde anlam ve anahtar kelime aramasını birleştiren RAG",
-        "Test başarısız olursa çıktıyı modele geri veren düzeltme döngüsü",
-        "Kendi hazırladığım 15 görevlik temel sette 14, zor sette 10 başarılı sonuç",
-        "Bir rol için QLoRA eğitimi denendi; temel modeli geçemediği için geri alındı"
+        "Uzun PDF'lerde anlam ve anahtar kelime aramasını birleştiren RAG, taranmış sayfalarda OCR",
+        "Kaynak numaralı araştırma raporu; PDF, Word, Excel ve sunum hazırlama",
+        "Kotlin ile yazılan Mira: sesle uyanma, sesli cevap ve internetsiz çalışma",
+        "Kendi hazırladığım 15 görevlik zor kod setinde başarı, model ve ajan değişiklikleriyle 10'dan 14'e çıktı",
+        "Mira için kayıtlı sesle çalışan 16 senaryoluk telefon testi; son sürümde hepsi geçti"
       ],
       "facts": [
         {
@@ -85,8 +87,12 @@
           "value": "RTX 4070 (8 GB), 32 GB RAM"
         },
         {
+          "label": "Günlük model",
+          "value": "Qwen3.6 35B"
+        },
+        {
           "label": "Arayüz",
-          "value": "Tarayıcı ve komut satırı"
+          "value": "Tarayıcı, Android uygulaması, Telegram ve komut satırı"
         }
       ],
       "languages": {
