@@ -75,7 +75,7 @@ flowchart LR
 
 1. Tarayıcı `muhammetak-ceng.github.io` adını DNS ile GitHub Pages sunucularının IP adresine çevirir.
 2. HTTPS ile `index.html` istenir; ardından içindeki CSS, JavaScript ve görseller ayrı isteklerle gelir.
-3. `js/main.js`, `data/data.json` dosyasını `fetch` ile ister ve gelen JSON'dan proje kartlarını oluşturur. Durum kodu başarılı değilse (`response.ok`) ziyaretçiye hata kutusu gösterilir.
+3. `js/main.js`, `data/data.json` dosyasını `fetch` ile ister ve gelen JSON'dan proje kartlarını oluşturur. Yanıt başarısızsa (`response.ok`) `data/data.js` içindeki yedek veri kullanılır; o da yoksa hata kutusu ve "Tekrar dene" butonu gösterilir.
 4. Projeler sayfası ayrıca GitHub REST API'ye istek atar. Bu, sitenin sunucusundan bağımsız ikinci bir sunucudur.
 
 Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır ve kullanıcı hesabı gerektirmez. Kişisel tercihler (tema, favoriler, form taslağı) sunucuya gönderilmez, ziyaretçinin tarayıcısında kalır.
