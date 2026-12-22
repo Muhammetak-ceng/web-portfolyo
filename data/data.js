@@ -90,9 +90,9 @@ window.PORTFOLIO_DATA = {
       "solution": "Modeller Ollama ve llama.cpp ile dizüstü bilgisayarda çalışır; belgeler ve notlar yerel modelle işlenir. Tarayıcıdaki arayüzde sohbet, araştırma ve kod bölümleri bulunur. Kodlama ajanı yalnızca seçilen klasörde çalışır ve riskli adımlardan önce onay ister. Telefondaki Android uygulaması Mira, adıyla çağrılınca soruyu şifreli bağlantıyla bilgisayara iletir ve cevabı sesli okur. Bilgisayar kapalıysa telefondaki küçük model devreye girer.",
       "highlights": [
         "Uzun PDF'lerde anlam ve anahtar kelime aramasını birleştiren RAG, taranmış sayfalarda OCR",
-        "Hazır ajan çatısı kullanmadan, düz Python ile yazılan araç seçimi ve ajan döngüsü",
+        "Asistanın araç seçimi ve ajan döngüsü düz Python ile yazıldı; Kod bölümü açık kaynaklı Pi ajanını kullanır",
         "35 milyar parametreli model, 8 GB ekran kartlı dizüstünde saniyede yaklaşık 40 token hızla yazar",
-        "Yavaşlığın nedenini bulup giderdim: modelin ilk kelimesi 9-27 saniye yerine 0,3 saniyede geliyor",
+        "Yavaşlığın nedenini bulup giderdim: aynı deneme sorusunda ilk ses 17-28 saniye yerine 4,4 saniyede geldi",
         "Kendi hazırladığım 15 görevlik zor kod setinde başarı, model ve ajan değişiklikleriyle 10'dan 14'e çıktı",
         "Her değişiklikten sonra çalışan 250'den fazla otomatik test"
       ],
