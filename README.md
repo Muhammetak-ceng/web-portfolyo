@@ -53,7 +53,11 @@ web-portfolyo/
 ├── data/
 │   ├── data.json            # Proje ve dil verisi (fetch ile okunur)
 │   └── data.js              # data.json'ın kopyası; site sunucusuz açıldığında yedek olarak kullanılır
-└── img/                     # Favicon, proje çizimleri ve ekran görüntüleri
+├── img/                     # Favicon, proje çizimleri ve ekran görüntüleri
+├── scripts/
+│   └── update-projects.mjs  # Projelerin son gelişmelerini data.json'a aktarır (sitede çalışmaz)
+└── .github/workflows/
+    └── update-projects.yml  # Betiği günde bir kez çalıştırır
 ```
 
 ## Gereksinimlerin karşılandığı yerler
@@ -72,28 +76,28 @@ web-portfolyo/
 | Gereksinim | Satır |
 |---|---|
 | CSS değişkenleri | `:root` 23, koyu tema `html.dark` 70 |
-| Flexbox | `.header-inner` 321, `.toolbar` 817 |
-| CSS Grid | `.intro-grid` 469, `.card-grid` 707, `.detail-top` 977, `.contact-grid` 1183 |
+| Flexbox | `.header-inner` 321, `.toolbar` 822 |
+| CSS Grid | `.intro-grid` 469, `.card-grid` 707, `.detail-top` 982, `.contact-grid` 1188 |
 | Mobilde açılıp kapanan menü | `.main-nav` 349, `.main-nav.is-open` 361 |
-| Medya sorguları | `640px` 1379, `768px` 1394, `1024px` 1458 |
-| Geçiş ve animasyon | `@view-transition` 1339, `@keyframes spin` 1343, `@keyframes heat-in` 1349, `@keyframes pop` 1355; hareket azaltma tercihi `prefers-reduced-motion` 1362 |
-| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1242 |
+| Medya sorguları | `640px` 1384, `768px` 1399, `1024px` 1463 |
+| Geçiş ve animasyon | `@view-transition` 1344, `@keyframes spin` 1348, `@keyframes heat-in` 1354, `@keyframes pop` 1360; hareket azaltma tercihi `prefers-reduced-motion` 1367 |
+| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1247 |
 
 ### JavaScript: DOM ve olaylar
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
-| 3+ farklı olay | `click` (`js/main.js` 285), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 330) |
-| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createProjectCard` (`js/main.js` 198), `renderProject` (`js/project-detail.js` 76), `renderLanguageMatrix` (`js/home.js` 78), `createTimelineItem` (`js/about.js` 6) |
+| 3+ farklı olay | `click` (`js/main.js` 299), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 344) |
+| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 84), `renderLanguageMatrix` (`js/home.js` 78), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
-| `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 244), `setupMobileNav` (`js/main.js` 274), `setActiveFilterButton` (`js/projects.js` 145) |
+| `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 258), `setupMobileNav` (`js/main.js` 288), `setActiveFilterButton` (`js/projects.js` 145) |
 
 ### JavaScript: veri
 | Gereksinim | Konum |
 |---|---|
 | `fetch` ve `async/await` | `fetchJson` (`js/main.js` 70), `loadPortfolioData` (`js/main.js` 94), `loadGithubRepos` (`js/projects.js` 280), `loadSiteLanguages` (`js/projects.js` 323) |
 | Yükleniyor ve hata durumları | `renderStatus` (`js/main.js` 107), "Tekrar dene" butonuyla birlikte |
-| `localStorage` | Tema (`js/main.js` 248), favoriler (`toggleFavorite`, `js/main.js` 144), form taslağı (`saveDraft`, `js/contact.js` 172), GitHub yanıtları (`writeGithubCache`, `js/projects.js` 229) |
+| `localStorage` | Tema (`js/main.js` 262), favoriler (`toggleFavorite`, `js/main.js` 144), form taslağı (`saveDraft`, `js/contact.js` 172), GitHub yanıtları (`writeGithubCache`, `js/projects.js` 229) |
 
 ### JavaScript: form (`js/contact.js`)
 | Gereksinim | Satır |
@@ -107,7 +111,7 @@ Site statik olduğu için mesajı alan bir sunucu yoktur. Doğrulanan mesaj, `bu
 ### Güvenli kodlama
 - Kullanıcı girdisi ve API verisi `textContent` ile yazılır; projede `innerHTML` kullanılmaz (`js/main.js` 43).
 - Dış bağlantılar `isSafeUrl` (`js/main.js` 56) ile denetlenir; yalnızca `http/https` adresleri eklenir.
-- Kullanılan API anahtar gerektirmez; depoda gizli bilgi yoktur.
+- Sitenin kullandığı API anahtar gerektirmez; depoda gizli bilgi yoktur.
 
 ## Kullanılan API
 
@@ -117,6 +121,16 @@ Site statik olduğu için mesajı alan bir sunucu yoktur. Doğrulanan mesaj, `bu
 - `/repos/Muhammetak-ceng/web-portfolyo/languages`: kodun dil dağılımı.
 
 Yanıtlar `fetchGithub` (`js/projects.js` 239) ile bir saat tarayıcıda saklanır. Bağlantı yoksa veya istek sınırı dolmuşsa son kayıt gösterilir; kayıt yoksa açıklama ve "Tekrar dene" butonu çıkar.
+
+## Projelerin otomatik güncellenmesi
+
+KodMentor ve Yerel LLM Asistanı'nın depoları gizlidir; ziyaretçinin tarayıcısı bunları okuyamaz. Bu yüzden:
+
+1. Her projenin deposunda, sitede görünecek bilgileri içeren küçük bir `portfolyo.json` bulunur (`surum`, `guncelleme`, `yenilik`, isteğe bağlı `olcum`).
+2. GitHub Actions günde bir kez `scripts/update-projects.mjs` betiğini çalıştırır. Betik bu dosyaları okuyup denetler, `data/data.json` ile `data/data.js` dosyalarına `latest` alanı olarak yazar.
+3. Değişiklik varsa kaydedilir ve site yeniden yayınlanır. Kartlarda "Son güncelleme", detay sayfasında "Son gelişme" bölümü bu veriden oluşur.
+
+Kullanılan salt okunur anahtar yalnızca GitHub Secrets'ta durur; kodda ve sitede yer almaz. Site bu adım olmadan da çalışır. Canlı sitedeki `latest` bilgileri zip'teki kopyadan daha yeni olabilir.
 
 ## Yayına alma ve yerelde çalıştırma
 
@@ -136,7 +150,7 @@ Yerelde VS Code **Live Server** ile ya da `python -m http.server 5500` komutuyla
 
 ## Yapay zekâ / kaynak kullanım beyanı
 
-- **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımının HTML, CSS ve JavaScript kodu, terminal, proje / dil matrisi, proje detay sayfası, proje çizimleri, metin taslakları, testler ve bu README.
+- **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımının HTML, CSS ve JavaScript kodu, terminal, proje / dil matrisi, proje detay sayfası, projelerin otomatik güncellenmesi, proje çizimleri, metin taslakları, testler ve bu README.
 - **Google Antigravity:** ilk sürümün kod incelemesi, erişilebilirlik ve duyarlı düzen düzeltmeleri.
 
 **Benim yaptıklarım ve kararlarım:**
