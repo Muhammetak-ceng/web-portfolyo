@@ -615,10 +615,9 @@ html:not(.js) .terminal-section {
 }
 
 .terminal-output {
-  height: 20rem;
+  height: min(20rem, 40svh);
   padding: var(--space-sm);
   overflow-y: auto;
-  overscroll-behavior: contain;
   scrollbar-color: var(--terminal-line) transparent;
 }
 
