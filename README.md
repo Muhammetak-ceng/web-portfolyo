@@ -72,12 +72,12 @@ web-portfolyo/
 | Gereksinim | Satır |
 |---|---|
 | CSS değişkenleri | `:root` 23, koyu tema `html.dark` 70 |
-| Flexbox | `.header-inner` 321, `.toolbar` 818 |
-| CSS Grid | `.intro-grid` 469, `.card-grid` 708, `.detail-top` 978, `.contact-grid` 1184 |
+| Flexbox | `.header-inner` 321, `.toolbar` 817 |
+| CSS Grid | `.intro-grid` 469, `.card-grid` 707, `.detail-top` 977, `.contact-grid` 1183 |
 | Mobilde açılıp kapanan menü | `.main-nav` 349, `.main-nav.is-open` 361 |
-| Medya sorguları | `640px` 1380, `768px` 1395, `1024px` 1459 |
-| Geçiş ve animasyon | `@view-transition` 1340, `@keyframes spin` 1344, `@keyframes heat-in` 1350, `@keyframes pop` 1356; hareket azaltma tercihi `prefers-reduced-motion` 1363 |
-| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1243 |
+| Medya sorguları | `640px` 1379, `768px` 1394, `1024px` 1458 |
+| Geçiş ve animasyon | `@view-transition` 1339, `@keyframes spin` 1343, `@keyframes heat-in` 1349, `@keyframes pop` 1355; hareket azaltma tercihi `prefers-reduced-motion` 1362 |
+| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1242 |
 
 ### JavaScript: DOM ve olaylar
 | Gereksinim | Konum |
@@ -139,4 +139,12 @@ Yerelde VS Code **Live Server** ile ya da `python -m http.server 5500` komutuyla
 - **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımının HTML, CSS ve JavaScript kodu, terminal, proje / dil matrisi, proje detay sayfası, proje çizimleri, metin taslakları, testler ve bu README.
 - **Google Antigravity:** ilk sürümün kod incelemesi, erişilebilirlik ve duyarlı düzen düzeltmeleri.
 
-Konu, tasarım yönü ve içerik kararları tarafımdan verilmiştir; tanıtılan projeler kendi çalışmalarım veya parçası olduğum takım projeleridir. Hazır şablon kullanılmamış, başka bir projenin kodu kopyalanmamıştır.
+**Benim yaptıklarım ve kararlarım:**
+
+- Konuyu, renk ve yazı tipi yönünü ve sitenin terminal komutlarıyla (`cd`, `ls`, `cat`) gezilmesi fikrini ben belirledim.
+- Projeler sayfasının GitHub hesabıma bağlanmasını istedim: herkese açık depolarım ve kullanılan diller GitHub API'den canlı gelir. Commit listesi gibi gereksiz bulduğum kısımları çıkarttım.
+- Tanıtılan projeleri, eğitim bilgilerimi ve Hakkımda sayfasının içeriğini ben sağladım.
+- Ara sürümleri deneyip beğenmediğim yerleri (ilk terminal komutları, Hakkımda metni, logo) değiştirttim; telefonda fark ettiğim terminal kaydırma sorununu düzelttirdim.
+- Siteyi GitHub Pages üzerinden kendi hesabımda yayınladım.
+
+Tanıtılan projeler kendi çalışmalarım veya parçası olduğum takım projeleridir. Hazır şablon kullanılmamış, başka bir projenin kodu kopyalanmamıştır.
