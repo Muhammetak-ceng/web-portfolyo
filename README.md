@@ -19,6 +19,7 @@ Bilgisayar mühendisliği öğrencisi **Muhammet AK**'ın projelerini tek yerden
 | Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sorun, çözüm ve özellik anlatımı; önceki / sonraki proje |
 | Hakkımda | `about.html` | Eğitim bilgileri, çalışılan konular, yetkinlikler, eğitimler, hedefler ve verilerden oluşturulan proje zaman çizelgesi |
 | İletişim | `contact.html` | Doğrulanan, taslağı saklanan ve mesajı e-posta uygulamasında hazır açan form |
+| Hata sayfası | `404.html` | Olmayan bir adrese gidilince GitHub Pages'in gösterdiği sayfa |
 
 ### Terminal komutları
 
@@ -39,6 +40,7 @@ Yukarı / aşağı ok komut geçmişinde gezer, Tab yazılan adı tamamlar.
 ```text
 web-portfolyo/
 ├── index.html, projects.html, project.html, about.html, contact.html
+├── 404.html                 # Olmayan adreslerde gösterilir
 ├── css/
 │   └── style.css            # Tek harici stil dosyası
 ├── js/
@@ -59,6 +61,24 @@ web-portfolyo/
 └── .github/workflows/
     └── update-projects.yml  # Betiği günde bir kez çalıştırır
 ```
+
+## Mimari: istemci ve sunucu
+
+Site **statiktir**: sunucu yalnızca hazır dosyaları gönderir, sayfadaki bütün etkileşim ziyaretçinin tarayıcısında (istemcide) çalışır.
+
+```mermaid
+flowchart LR
+  T["Tarayıcı (istemci)"] -->|"HTTPS GET: HTML, CSS, JS, data.json"| P["GitHub Pages (statik sunucu)"]
+  T -->|"fetch: depolar ve diller (JSON)"| A["GitHub REST API"]
+  G["GitHub Actions (günde bir)"] -->|"data.json güncellemesi"| P
+```
+
+1. Tarayıcı `muhammetak-ceng.github.io` adını DNS ile GitHub Pages sunucularının IP adresine çevirir.
+2. HTTPS ile `index.html` istenir; ardından içindeki CSS, JavaScript ve görseller ayrı isteklerle gelir.
+3. `js/main.js`, `data/data.json` dosyasını `fetch` ile ister ve gelen JSON'dan proje kartlarını oluşturur. Durum kodu başarılı değilse (`response.ok`) ziyaretçiye hata kutusu gösterilir.
+4. Projeler sayfası ayrıca GitHub REST API'ye istek atar. Bu, sitenin sunucusundan bağımsız ikinci bir sunucudur.
+
+Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır ve kullanıcı hesabı gerektirmez. Kişisel tercihler (tema, favoriler, form taslağı) sunucuya gönderilmez, ziyaretçinin tarayıcısında kalır.
 
 ## Gereksinimlerin karşılandığı yerler
 
@@ -82,6 +102,25 @@ web-portfolyo/
 | Medya sorguları | `640px` 1444, `768px` 1459, `1024px` 1523 |
 | Geçiş ve animasyon | `@view-transition` 1404, `@keyframes spin` 1408, `@keyframes heat-in` 1414, `@keyframes pop` 1420; hareket azaltma tercihi `prefers-reduced-motion` 1427 |
 | `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1307 |
+
+### Duyarlı düzen
+
+Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya sorguları geniş ekran için sütun ekler. Sayfalar 320, 360, 390, 640, 768, 1024 ve 1440 px genişlikte denendi; hiçbirinde yatay taşma yok.
+
+| Genişlik | Düzen |
+|---|---|
+| 640 px altı | Tek sütun, hamburger menü |
+| 640 px ve üzeri | Form alanları iki sütun, zaman çizelgesinde tarih ve içerik yan yana |
+| 768 px ve üzeri | Yatay menü, iki sütunlu öne çıkan projeler ve Hakkımda bölümleri |
+| 1024 px ve üzeri | Tanıtım, terminal, proje detayı ve iletişim bölümleri yan yana |
+
+### Erişilebilirlik
+
+- **Yapı:** `lang="tr"`, her sayfada tek `h1`, sıralı başlıklar, etiketli bölgeler (`aria-labelledby`) ve "İçeriğe geç" bağlantısı.
+- **Klavye:** Bütün işlemler klavyeyle yapılır, odak her zaman görünür (`:focus-visible`). Menü Escape ile kapanır ve odak butona döner. Hatalı formda odak ilk hatalı alana gider.
+- **Ekran okuyucu:** Menü `aria-expanded`, filtreler ve favoriler `aria-pressed`, form hataları `aria-invalid` ve `aria-describedby`, sonuç sayısı `aria-live` ile bildirilir.
+- **Renk ve hareket:** Metin renklerinin sayfa zeminleriyle kontrastı iki temada da en az 4,6:1'dir. Hareket azaltma tercihi olan kullanıcıda animasyonlar kapanır.
+- **Test:** axe-core 4.10 ile beş sayfa açık (1280 px) ve koyu (360 px) temada tarandı; bulunan tek yapı uyarısı düzeltildi.
 
 ### JavaScript: DOM ve olaylar
 | Gereksinim | Konum |
@@ -134,7 +173,22 @@ Kullanılan salt okunur anahtar yalnızca GitHub Secrets'ta durur; kodda ve site
 
 ## Yayına alma ve yerelde çalıştırma
 
-Site statik dosyalardan oluşur ve **GitHub Pages** ile `main` dalından yayınlanır (`Settings → Pages → Deploy from a branch → main / (root)`).
+Site statik dosyalardan oluşur ve **GitHub Pages** ile yayınlanır. Yayına alma adımları:
+
+1. Herkese açık `web-portfolyo` deposu açıldı ve proje `main` dalına gönderildi (`git push`).
+2. `Settings → Pages` bölümünde kaynak olarak **Deploy from a branch**, dal olarak `main`, klasör olarak `/ (root)` seçildi.
+3. Bundan sonra `main` dalına her gönderimde GitHub siteyi kendiliğinden yeniden yayınlar.
+
+| Yapılandırma | Değer |
+|---|---|
+| Barındırma | GitHub Pages; dosyalar CDN üzerinden dağıtılır |
+| Alan adı | `muhammetak-ceng.github.io`: GitHub'ın hesaba verdiği ücretsiz alt alan adı. Site, depo adından gelen `/web-portfolyo/` yolunda durur |
+| Göreli yollar | Dosyalar `css/style.css` gibi göreli adreslerle çağrılır; site alt yolda, yerel sunucuda ve zip'ten aynı şekilde açılır |
+| HTTPS | Zorunlu (`Enforce HTTPS`): `http://` istekleri `301` ile `https://` adresine yönlenir |
+| Önbellek | Sunucu dosyaları 10 dakika önbellekletir (`max-age=600`). `data.json` `no-cache` ile istendiği için her açılışta güncelliği sorulur (`js/main.js` 96) |
+| Hata sayfası | Olmayan adreslerde `404` durum koduyla `404.html` gösterilir |
+
+Ayrı bir alan adı satın alınmadı. Alınırsa DNS'te GitHub Pages'e yönlendirilip `Settings → Pages → Custom domain` alanına yazılması yeterlidir; göreli yollar sayesinde kod değişmez, yalnızca `404.html` içindeki `<base>` adresi güncellenir.
 
 Yerelde VS Code **Live Server** ile ya da `python -m http.server 5500` komutuyla açılabilir. `index.html` çift tıklanarak açıldığında tarayıcı yerel `fetch` isteğine izin vermez; bu durumda `loadPortfolioData` aynı verinin kopyası olan `data/data.js` dosyasını kullanır. GitHub bölümü internet bağlantısı gerektirir.
 
@@ -150,7 +204,7 @@ Yerelde VS Code **Live Server** ile ya da `python -m http.server 5500` komutuyla
 
 ## Yapay zekâ / kaynak kullanım beyanı
 
-- **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımının HTML, CSS ve JavaScript kodu, terminal, proje / dil matrisi, proje detay sayfası, projelerin otomatik güncellenmesi, proje çizimleri, metin taslakları, testler ve bu README.
+- **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımının HTML, CSS ve JavaScript kodu, terminal, proje / dil matrisi, proje detay sayfası, projelerin otomatik güncellenmesi, proje çizimleri, metin taslakları, hata sayfası, testler ve bu README.
 - **Google Antigravity:** ilk sürümün kod incelemesi, erişilebilirlik ve duyarlı düzen düzeltmeleri.
 
 **Benim yaptıklarım ve kararlarım:**
