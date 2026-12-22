@@ -76,19 +76,19 @@ web-portfolyo/
 | Gereksinim | Satır |
 |---|---|
 | CSS değişkenleri | `:root` 23, koyu tema `html.dark` 70 |
-| Flexbox | `.header-inner` 321, `.toolbar` 822 |
-| CSS Grid | `.intro-grid` 469, `.card-grid` 707, `.detail-top` 982, `.contact-grid` 1188 |
-| Mobilde açılıp kapanan menü | `.main-nav` 349, `.main-nav.is-open` 361 |
-| Medya sorguları | `640px` 1384, `768px` 1399, `1024px` 1463 |
-| Geçiş ve animasyon | `@view-transition` 1344, `@keyframes spin` 1348, `@keyframes heat-in` 1354, `@keyframes pop` 1360; hareket azaltma tercihi `prefers-reduced-motion` 1367 |
-| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1247 |
+| Flexbox | `.header-inner` 321, `.toolbar` 823 |
+| CSS Grid | `.intro-grid` 470, `.card-grid` 708, `.detail-top` 983, `.contact-grid` 1189 |
+| Mobilde açılıp kapanan menü | `.main-nav` 350, `.main-nav.is-open` 362 |
+| Medya sorguları | `640px` 1385, `768px` 1400, `1024px` 1464 |
+| Geçiş ve animasyon | `@view-transition` 1345, `@keyframes spin` 1349, `@keyframes heat-in` 1355, `@keyframes pop` 1361; hareket azaltma tercihi `prefers-reduced-motion` 1368 |
+| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1248 |
 
 ### JavaScript: DOM ve olaylar
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
 | 3+ farklı olay | `click` (`js/main.js` 299), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 344) |
-| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 84), `renderLanguageMatrix` (`js/home.js` 78), `createTimelineItem` (`js/about.js` 6) |
+| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 85), `renderLanguageMatrix` (`js/home.js` 78), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
 | `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 258), `setupMobileNav` (`js/main.js` 288), `setActiveFilterButton` (`js/projects.js` 145) |
 

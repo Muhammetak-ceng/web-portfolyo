@@ -329,9 +329,10 @@ button {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: clamp(0.35rem, 2vw, 0.6rem);
+  flex-shrink: 0;
+  gap: clamp(0.3rem, 2vw, 0.6rem);
   font-family: var(--font-heading);
-  font-size: clamp(0.9rem, 4vw, 1.05rem);
+  font-size: clamp(0.78rem, 4vw, 1.05rem);
   font-weight: 700;
   font-stretch: 87.5%;
   letter-spacing: -0.03em;
@@ -403,8 +404,8 @@ button {
 }
 
 .theme-toggle {
-  padding-inline: clamp(0.5rem, 3vw, 0.9rem);
-  font-size: 0.95rem;
+  padding-inline: clamp(0.4rem, 3vw, 0.9rem);
+  font-size: clamp(0.85rem, 4vw, 0.95rem);
   white-space: nowrap;
 }
 

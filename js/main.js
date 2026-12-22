@@ -67,12 +67,12 @@ function isSafeUrl(url) {
 }
 
 /* ---------- Veri çekme: fetch + async/await + zaman aşımı ---------- */
-async function fetchJson(url) {
+async function fetchJson(url, options = {}) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
   try {
-    const response = await fetch(url, { signal: controller.signal });
+    const response = await fetch(url, { ...options, signal: controller.signal });
 
     if (!response.ok) {
       const httpError = new Error(`Sunucu ${response.status} durum koduyla yanıt verdi.`);
@@ -87,13 +87,13 @@ async function fetchJson(url) {
 }
 
 /*
- * Site verisini data/data.json'dan fetch ile okur.
+ * Site verisini data/data.json'dan fetch ile okur; "no-cache" tarayıcının eski kopyayı sormadan kullanmasını önler.
  * index.html çift tıklanarak (file://) açıldığında tarayıcı yerel fetch'e izin vermez;
  * bu durumda data/data.js'teki aynı verinin kopyası kullanılır.
  */
 async function loadPortfolioData() {
   try {
-    return await fetchJson(DATA_URL);
+    return await fetchJson(DATA_URL, { cache: "no-cache" });
   } catch (error) {
     if (window.PORTFOLIO_DATA) {
       console.warn("data.json okunamadı, data/data.js içindeki yedek veri kullanılıyor.", error);

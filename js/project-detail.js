@@ -45,7 +45,8 @@ function createHighlights(project) {
 function createLatestSection({ version, date, commits, added }) {
   const section = createTextSection("Güncel durum", `Sürüm ${version}. Son değişiklik: ${formatDate(date)}.`);
   if (added) section.append(createElement("p", "", `Son sürümde eklenenler: ${added.join(", ")}.`));
-  section.append(createElement("p", "detail-note", `Bugüne kadar ${commits} commit. Bilgiler projenin deposundan otomatik alınır.`));
+  const commitText = Number.isFinite(commits) ? `Bugüne kadar ${commits} commit. ` : "";
+  section.append(createElement("p", "detail-note", `${commitText}Bilgiler projenin deposundan otomatik alınır.`));
   return section;
 }
 
