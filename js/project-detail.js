@@ -41,6 +41,14 @@ function createHighlights(project) {
   return section;
 }
 
+/* Projenin kendi deposundan otomatik gelen son gelişme (scripts/update-projects.mjs) */
+function createLatestSection({ version, date, text, measurement }) {
+  const section = createTextSection("Son gelişme", text);
+  if (measurement) section.append(createElement("p", "", `Son ölçüm: ${measurement}.`));
+  section.append(createElement("p", "detail-note", `Sürüm: ${version}, ${formatDate(date)}`));
+  return section;
+}
+
 function createFacts(project) {
   const aside = createElement("aside", "detail-facts");
   aside.setAttribute("aria-label", "Proje bilgileri");
@@ -89,6 +97,7 @@ function renderProject(projects, currentIndex) {
     createTextSection("Nasıl çalışıyor?", project.solution),
     createHighlights(project)
   );
+  if (project.latest) story.append(createLatestSection(project.latest));
 
   const top = createElement("div", "detail-top");
   top.append(createDetailHeader(project), cover);

@@ -176,6 +176,16 @@ function getProjectUrl(projectId) {
   return `project.html?id=${encodeURIComponent(projectId)}`;
 }
 
+/* "2026-12-22" -> "22 Aralık 2026" */
+function formatDate(isoDate) {
+  return new Date(isoDate).toLocaleDateString("tr-TR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 function createTagList(tags) {
   const tagList = createElement("ul", "tag-list");
   tagList.setAttribute("aria-label", "Kullanılan teknolojiler");
@@ -218,9 +228,13 @@ function createProjectCard(project, onFavoriteChange) {
   body.append(
     createElement("p", "project-meta", `${project.category}, ${project.year}`),
     title,
-    createElement("p", "project-description", project.description),
-    footer
+    createElement("p", "project-description", project.description)
   );
+  // latest alanını GitHub Actions günde bir kez projelerin depolarından getirir
+  if (project.latest) {
+    body.append(createElement("p", "project-update", `Son güncelleme: ${formatDate(project.latest.date)}`));
+  }
+  body.append(footer);
 
   card.append(image, body);
   return card;

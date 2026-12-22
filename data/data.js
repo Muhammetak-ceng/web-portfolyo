@@ -48,13 +48,18 @@ window.PORTFOLIO_DATA = {
           "value": "TÜBİTAK 2209-A, 2026"
         },
         {
-          "label": "Sürüm",
-          "value": "0.1.0, araştırma prototipi"
+          "label": "Durum",
+          "value": "Araştırma prototipi"
         }
       ],
       "languages": {
         "TypeScript": 2,
         "C": 1
+      },
+      "latest": {
+        "version": "0.1.1",
+        "date": "2026-12-22",
+        "text": "Kodu inceleme ve paneli açma için klavye kısayolları eklendi. Türkçe sesli konuşulabilen canlı asistan deneme aşamasında."
       }
     },
     {
@@ -83,8 +88,7 @@ window.PORTFOLIO_DATA = {
         "Uzun PDF'lerde anlam ve anahtar kelime aramasını birleştiren RAG, taranmış sayfalarda OCR",
         "Kaynak numaralı araştırma raporu; PDF, Word, Excel ve sunum hazırlama",
         "Kotlin ile yazılan Mira: sesle uyanma, sesli cevap ve internetsiz çalışma",
-        "Kendi hazırladığım 15 görevlik zor kod setinde başarı, model ve ajan değişiklikleriyle 10'dan 14'e çıktı",
-        "Mira için kayıtlı sesle çalışan 16 senaryoluk telefon testi; son sürümde hepsi geçti"
+        "Kendi hazırladığım 15 görevlik zor kod setinde başarı, model ve ajan değişiklikleriyle 10'dan 14'e çıktı"
       ],
       "facts": [
         {
@@ -105,6 +109,12 @@ window.PORTFOLIO_DATA = {
         "Kotlin": 1,
         "TypeScript": 1,
         "HTML/CSS": 1
+      },
+      "latest": {
+        "version": "Mira 0.39.0",
+        "date": "2026-12-22",
+        "text": "Telefondaki dil modeli ayrı bir süreçte çalışıyor; bellek yetmediğinde asistan kapanmadan dinlemeye devam ediyor.",
+        "measurement": "16 telefon senaryosunun 16'sı geçti"
       }
     },
     {

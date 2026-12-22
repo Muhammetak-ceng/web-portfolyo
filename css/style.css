@@ -746,8 +746,13 @@ html:not(.js) .terminal-section {
   color: var(--text-muted);
 }
 
-.project-meta {
+.project-meta,
+.project-update {
   font-size: 0.95rem;
+}
+
+.project-update {
+  color: var(--cold);
 }
 
 .project-title {
