@@ -41,11 +41,11 @@ function createHighlights(project) {
   return section;
 }
 
-/* Projenin kendi deposundan otomatik gelen son gelişme (scripts/update-projects.mjs) */
-function createLatestSection({ version, date, text, measurement }) {
-  const section = createTextSection("Son gelişme", text);
-  if (measurement) section.append(createElement("p", "", `Son ölçüm: ${measurement}.`));
-  section.append(createElement("p", "detail-note", `Sürüm: ${version}, ${formatDate(date)}`));
+/* Projenin kendi deposundan otomatik gelen güncel durum (scripts/update-projects.mjs) */
+function createLatestSection({ version, date, commits, added }) {
+  const section = createTextSection("Güncel durum", `Sürüm ${version}. Son değişiklik: ${formatDate(date)}.`);
+  if (added) section.append(createElement("p", "", `Son sürümde eklenenler: ${added.join(", ")}.`));
+  section.append(createElement("p", "detail-note", `Bugüne kadar ${commits} commit. Bilgiler projenin deposundan otomatik alınır.`));
   return section;
 }
 

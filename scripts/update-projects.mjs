@@ -1,17 +1,33 @@
 /*
- * update-projects.mjs — Projelerin son gelişmelerini siteye aktarır.
+ * update-projects.mjs — Projelerin güncel durumunu siteye aktarır.
  *  - Sitenin parçası değildir; GitHub Actions günde bir kez çalıştırır (.github/workflows/update-projects.yml)
- *  - Her projenin deposundaki portfolyo.json dosyasını okur, data/data.json ve data/data.js dosyalarını günceller
+ *  - Sürümü, son değişiklik tarihini, commit sayısını ve varsa CHANGELOG'daki yenilikleri doğrudan
+ *    projelerin depolarından okur; data/data.json ve data/data.js dosyalarını günceller
  *  - Depolar gizli olduğu için salt okunur anahtar gerekir; anahtar yalnızca GitHub Secrets'ta durur
  */
 import { readFile, writeFile } from "node:fs/promises";
 
 const OWNER = "Muhammetak-ceng";
-const SOURCE_FILE = "portfolyo.json";
+const VERSION_PATTERN = /"?version(?:Name)?"?\s*[:=]\s*"(\d+(?:\.\d+){1,3})"/;
+const MAX_ADDED_ITEMS = 4;
+const MAX_ITEM_LENGTH = 60;
+
 // id: data.json'daki proje, branch: güncel kodun bulunduğu dal
 const SOURCES = [
-  { id: "kodmentor", repo: "kodmentor", branch: "master" },
-  { id: "yerel-llm", repo: "yerel-llm", branch: "main" },
+  {
+    id: "kodmentor",
+    repo: "kodmentor",
+    branch: "master",
+    versionFile: "package.json",
+    changelog: "CHANGELOG.md",
+  },
+  {
+    id: "yerel-llm",
+    repo: "yerel-llm",
+    branch: "main",
+    versionFile: "mira_android/app/build.gradle.kts",
+    versionPrefix: "Mira ",
+  },
 ];
 
 const API_URL = process.env.GITHUB_API_URL || "https://api.github.com";
@@ -20,43 +36,68 @@ const DATA_JSON = new URL("../data/data.json", import.meta.url);
 const DATA_JS = new URL("../data/data.js", import.meta.url);
 const ASSIGNMENT = "window.PORTFOLIO_DATA = ";
 
-function readText(source, field, maxLength, isRequired) {
-  const value = source[field];
-  if (value === undefined && !isRequired) return undefined;
-  if (typeof value !== "string" || !value.trim()) throw new Error(`"${field}" alanı boş ya da metin değil`);
-  if (value.length > maxLength) throw new Error(`"${field}" en fazla ${maxLength} karakter olabilir`);
-  return value.trim();
-}
-
-/* Yalnızca bilinen alanlar alınır; dosyaya yanlışlıkla yazılan başka bir bilgi siteye geçmez */
-function toLatest(source) {
-  const date = readText(source, "guncelleme", 10, true);
-  const parsedDate = new Date(`${date}T00:00:00Z`);
-  if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
-    throw new Error('"guncelleme" YYYY-AA-GG biçiminde geçerli bir tarih olmalı');
-  }
-
-  const latest = {
-    version: readText(source, "surum", 40, true),
-    date,
-    text: readText(source, "yenilik", 300, true),
-  };
-  const measurement = readText(source, "olcum", 120, false);
-  if (measurement) latest.measurement = measurement;
-  return latest;
-}
-
-async function fetchLatest({ repo, branch }) {
-  const response = await fetch(`${API_URL}/repos/${OWNER}/${repo}/contents/${SOURCE_FILE}?ref=${branch}`, {
-    headers: {
-      Accept: "application/vnd.github.raw+json",
-      Authorization: `Bearer ${TOKEN}`,
-      "User-Agent": "portfolio-updater",
-    },
+async function requestGithub(path, accept) {
+  const response = await fetch(`${API_URL}/repos/${OWNER}/${path}`, {
+    headers: { Accept: accept, Authorization: `Bearer ${TOKEN}`, "User-Agent": "portfolio-updater" },
     signal: AbortSignal.timeout(20000),
   });
-  if (!response.ok) throw new Error(`GitHub ${response.status} döndürdü (anahtarın süresi ve izni kontrol edilmeli)`);
-  return toLatest(JSON.parse(await response.text()));
+  if (!response.ok) {
+    throw new Error(`${path}: GitHub ${response.status} döndürdü (anahtarın süresi ve izni kontrol edilmeli)`);
+  }
+  return response;
+}
+
+async function readRepoFile({ repo, branch }, filePath) {
+  const response = await requestGithub(
+    `${repo}/contents/${filePath}?ref=${branch}`,
+    "application/vnd.github.raw+json"
+  );
+  return response.text();
+}
+
+/* Son commit'in Türkiye saatine göre günü ve toplam commit sayısı; commit mesajları siteye alınmaz */
+async function readActivity({ repo, branch }) {
+  const response = await requestGithub(
+    `${repo}/commits?sha=${branch}&per_page=1`,
+    "application/vnd.github+json"
+  );
+  const [lastCommit] = await response.json();
+  const commitDate = new Date(lastCommit.commit.committer.date);
+  if (Number.isNaN(commitDate.getTime())) throw new Error("son commit'in tarihi okunamadı");
+
+  // Sayfa başına bir commit istendiği için son sayfanın numarası toplam sayıya eşittir
+  const lastPage = /[?&]page=(\d+)>; rel="last"/.exec(response.headers.get("link") || "");
+  return {
+    date: commitDate.toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" }),
+    commits: lastPage ? Number(lastPage[1]) : 1,
+  };
+}
+
+/* CHANGELOG'da verilen sürümün "Eklendi" bölümündeki kalın başlıkları alır */
+function readAddedItems(changelog, version) {
+  const release = changelog.split(/^## /m).find((part) => part.startsWith(`[${version}]`));
+  const added = release && release.split(/^### /m).find((part) => part.startsWith("Eklendi"));
+  if (!added) return [];
+  return [...added.matchAll(/^- \*\*(.+?)\*\*/gm)]
+    .map((match) => match[1].replace(/[`:]/g, "").trim())
+    .filter((title) => title && title.length <= MAX_ITEM_LENGTH)
+    .slice(0, MAX_ADDED_ITEMS);
+}
+
+async function fetchLatest(source) {
+  const [activity, versionText, changelog] = await Promise.all([
+    readActivity(source),
+    readRepoFile(source, source.versionFile),
+    source.changelog ? readRepoFile(source, source.changelog) : "",
+  ]);
+
+  const version = VERSION_PATTERN.exec(versionText)?.[1];
+  if (!version) throw new Error(`${source.versionFile} içinde sürüm bulunamadı`);
+
+  const latest = { version: `${source.versionPrefix || ""}${version}`, ...activity };
+  const added = readAddedItems(changelog, version);
+  if (added.length > 0) latest.added = added;
+  return latest;
 }
 
 async function main() {
@@ -70,7 +111,7 @@ async function main() {
     try {
       if (!project) throw new Error("data.json içinde bu proje yok");
       project.latest = await fetchLatest(source);
-      console.log(`${source.id}: ${project.latest.version}, ${project.latest.date}`);
+      console.log(`${source.id}: ${project.latest.version}, ${project.latest.date}, ${project.latest.commits} commit`);
     } catch (error) {
       // Bir proje okunamazsa sitedeki eski bilgisi kalır, diğerleri yine güncellenir
       console.error(`::error::${source.id}: ${error.message}`);

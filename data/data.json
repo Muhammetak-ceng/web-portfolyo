@@ -54,7 +54,11 @@
       "latest": {
         "version": "0.1.1",
         "date": "2026-12-22",
-        "text": "Pilot deneme sürümü hazırlandı. Kodu inceleme ve paneli açma için klavye kısayolları eklendi; Türkçe sesli konuşulabilen canlı asistan deneme aşamasında."
+        "commits": 48,
+        "added": [
+          "Klavye kısayolları",
+          "Deney kaydı"
+        ]
       }
     },
     {
@@ -106,10 +110,9 @@
         "HTML/CSS": 1
       },
       "latest": {
-        "version": "Mira 0.39.0",
+        "version": "Mira 0.38.1",
         "date": "2026-12-22",
-        "text": "Telefondaki dil modeli ayrı bir süreçte çalışıyor; bellek yetmediğinde asistan kapanmadan dinlemeye devam ediyor.",
-        "measurement": "16 telefon senaryosunun 16'sı geçti"
+        "commits": 123
       }
     },
     {

@@ -55,7 +55,7 @@ web-portfolyo/
 │   └── data.js              # data.json'ın kopyası; site sunucusuz açıldığında yedek olarak kullanılır
 ├── img/                     # Favicon, proje çizimleri ve ekran görüntüleri
 ├── scripts/
-│   └── update-projects.mjs  # Projelerin son gelişmelerini data.json'a aktarır (sitede çalışmaz)
+│   └── update-projects.mjs  # Projelerin güncel durumunu data.json'a aktarır (sitede çalışmaz)
 └── .github/workflows/
     └── update-projects.yml  # Betiği günde bir kez çalıştırır
 ```
@@ -126,9 +126,9 @@ Yanıtlar `fetchGithub` (`js/projects.js` 239) ile bir saat tarayıcıda saklan�
 
 KodMentor ve Yerel LLM Asistanı'nın depoları gizlidir; ziyaretçinin tarayıcısı bunları okuyamaz. Bu yüzden:
 
-1. Her projenin deposunda, sitede görünecek bilgileri içeren küçük bir `portfolyo.json` bulunur (`surum`, `guncelleme`, `yenilik`, isteğe bağlı `olcum`).
-2. GitHub Actions günde bir kez `scripts/update-projects.mjs` betiğini çalıştırır. Betik bu dosyaları okuyup denetler, `data/data.json` ile `data/data.js` dosyalarına `latest` alanı olarak yazar.
-3. Değişiklik varsa kaydedilir ve site yeniden yayınlanır. Kartlarda "Son güncelleme", detay sayfasında "Son gelişme" bölümü bu veriden oluşur.
+1. GitHub Actions günde bir kez `scripts/update-projects.mjs` betiğini çalıştırır.
+2. Betik projelerin depolarından sürüm numarasını, son değişiklik tarihini, commit sayısını ve varsa `CHANGELOG.md` içindeki yeni özelliklerin başlıklarını okur. Kaynak kod ve commit mesajları siteye alınmaz.
+3. Bilgiler `data/data.json` ile `data/data.js` dosyalarına `latest` alanı olarak yazılır. Değişiklik varsa kaydedilir ve site yeniden yayınlanır. Kartlarda "Son güncelleme", detay sayfasında "Güncel durum" bölümü bu veriden oluşur.
 
 Kullanılan salt okunur anahtar yalnızca GitHub Secrets'ta durur; kodda ve sitede yer almaz. Site bu adım olmadan da çalışır. Canlı sitedeki `latest` bilgileri zip'teki kopyadan daha yeni olabilir.
 
