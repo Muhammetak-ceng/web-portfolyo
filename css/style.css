@@ -1101,6 +1101,65 @@ html:not(.js) .terminal-section {
   font-weight: 700;
 }
 
+/* Tam genişlikteki bölümler: yetenekler ve ekran görüntüleri */
+.detail-wide {
+  margin-top: var(--space-xl);
+}
+
+.detail-wide h2 {
+  margin-bottom: var(--space-md);
+}
+
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-md) var(--space-lg);
+}
+
+.capability {
+  padding-top: var(--space-sm);
+  border-top: 2px solid var(--line);
+}
+
+.capability h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+}
+
+.capability p {
+  color: var(--text-muted);
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* Büyüme payı en-boy oranı kadar: bir satırdaki görüntülerin yüksekliği eşitlenir */
+.gallery-item {
+  flex: var(--ratio) 1 calc(var(--ratio) * 20rem);
+  min-width: 0;
+  max-width: min(100%, calc(var(--ratio) * 38rem));
+}
+
+.gallery-link {
+  display: block;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.gallery-item figcaption {
+  margin-top: var(--space-xs);
+  color: var(--text-muted);
+}
+
 /* ---------- 11. Hakkımda sayfası ---------- */
 .about-intro {
   display: grid;

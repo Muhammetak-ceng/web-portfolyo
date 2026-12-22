@@ -77,18 +77,18 @@ web-portfolyo/
 |---|---|
 | CSS değişkenleri | `:root` 23, koyu tema `html.dark` 70 |
 | Flexbox | `.header-inner` 321, `.toolbar` 823 |
-| CSS Grid | `.intro-grid` 470, `.card-grid` 708, `.detail-top` 983, `.contact-grid` 1189 |
+| CSS Grid | `.intro-grid` 470, `.card-grid` 708, `.detail-top` 983, `.contact-grid` 1248 |
 | Mobilde açılıp kapanan menü | `.main-nav` 350, `.main-nav.is-open` 362 |
-| Medya sorguları | `640px` 1385, `768px` 1400, `1024px` 1464 |
-| Geçiş ve animasyon | `@view-transition` 1345, `@keyframes spin` 1349, `@keyframes heat-in` 1355, `@keyframes pop` 1361; hareket azaltma tercihi `prefers-reduced-motion` 1368 |
-| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1248 |
+| Medya sorguları | `640px` 1444, `768px` 1459, `1024px` 1523 |
+| Geçiş ve animasyon | `@view-transition` 1404, `@keyframes spin` 1408, `@keyframes heat-in` 1414, `@keyframes pop` 1420; hareket azaltma tercihi `prefers-reduced-motion` 1427 |
+| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1307 |
 
 ### JavaScript: DOM ve olaylar
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
 | 3+ farklı olay | `click` (`js/main.js` 299), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 344) |
-| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 85), `renderLanguageMatrix` (`js/home.js` 78), `createTimelineItem` (`js/about.js` 6) |
+| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 128), `renderLanguageMatrix` (`js/home.js` 78), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
 | `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 258), `setupMobileNav` (`js/main.js` 288), `setActiveFilterButton` (`js/projects.js` 145) |
 

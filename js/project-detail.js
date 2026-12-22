@@ -41,6 +41,49 @@ function createHighlights(project) {
   return section;
 }
 
+/* İsteğe bağlı ekran görüntüleri: --ratio sayesinde aynı satırdaki görüntüler eşit yükseklikte durur */
+function createGallery(gallery) {
+  const section = createElement("section", "detail-wide");
+  const list = createElement("div", "gallery");
+
+  gallery.forEach(({ src, alt, caption, width, height }) => {
+    const figure = createElement("figure", "gallery-item");
+    figure.style.setProperty("--ratio", (width / height).toFixed(3));
+
+    const link = createElement("a", "gallery-link");
+    link.href = src;
+
+    const image = document.createElement("img");
+    image.src = src;
+    image.alt = alt;
+    image.width = width;
+    image.height = height;
+    image.loading = "lazy";
+
+    link.append(image);
+    figure.append(link, createElement("figcaption", "", caption));
+    list.append(figure);
+  });
+
+  section.append(createElement("h2", "", "Ekran görüntüleri"), list);
+  return section;
+}
+
+/* İsteğe bağlı yetenek listesi: başlık ve tek cümlelik açıklama */
+function createCapabilities(capabilities) {
+  const section = createElement("section", "detail-wide");
+  const list = createElement("ul", "capability-grid");
+
+  capabilities.forEach(({ title, text }) => {
+    const item = createElement("li", "capability");
+    item.append(createElement("h3", "", title), createElement("p", "", text));
+    list.append(item);
+  });
+
+  section.append(createElement("h2", "", "Neler yapabiliyor?"), list);
+  return section;
+}
+
 /* Projenin kendi deposundan otomatik gelen güncel durum (scripts/update-projects.mjs) */
 function createLatestSection({ version, date, commits, added }) {
   const section = createTextSection("Güncel durum", `Sürüm ${version}. Son değişiklik: ${formatDate(date)}.`);
@@ -107,7 +150,10 @@ function renderProject(projects, currentIndex) {
   body.append(story, createFacts(project));
 
   const article = createElement("article", "detail");
-  article.append(top, body);
+  article.append(top);
+  if (project.capabilities) article.append(createCapabilities(project.capabilities));
+  if (project.gallery) article.append(createGallery(project.gallery));
+  article.append(body);
 
   projectContainer.setAttribute("aria-busy", "false");
   projectContainer.replaceChildren(article, createPager(projects, currentIndex));

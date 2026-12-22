@@ -85,9 +85,11 @@
       "solution": "Modeller Ollama ve llama.cpp ile dizüstü bilgisayarda çalışır; belgeler ve notlar yerel modelle işlenir. Tarayıcıdaki arayüzde sohbet, araştırma ve kod bölümleri bulunur. Kodlama ajanı yalnızca seçilen klasörde çalışır ve riskli adımlardan önce onay ister. Telefondaki Android uygulaması Mira, adıyla çağrılınca soruyu şifreli bağlantıyla bilgisayara iletir ve cevabı sesli okur. Bilgisayar kapalıysa telefondaki küçük model devreye girer.",
       "highlights": [
         "Uzun PDF'lerde anlam ve anahtar kelime aramasını birleştiren RAG, taranmış sayfalarda OCR",
-        "Kaynak numaralı araştırma raporu; PDF, Word, Excel ve sunum hazırlama",
-        "Kotlin ile yazılan Mira: sesle uyanma, sesli cevap ve internetsiz çalışma",
-        "Kendi hazırladığım 15 görevlik zor kod setinde başarı, model ve ajan değişiklikleriyle 10'dan 14'e çıktı"
+        "Hazır ajan çatısı kullanmadan, düz Python ile yazılan araç seçimi ve ajan döngüsü",
+        "35 milyar parametreli model, 8 GB ekran kartlı dizüstünde saniyede yaklaşık 40 token hızla yazar",
+        "Yavaşlığın nedenini bulup giderdim: modelin ilk kelimesi 9-27 saniye yerine 0,3 saniyede geliyor",
+        "Kendi hazırladığım 15 görevlik zor kod setinde başarı, model ve ajan değişiklikleriyle 10'dan 14'e çıktı",
+        "Her değişiklikten sonra çalışan 250'den fazla otomatik test"
       ],
       "facts": [
         {
@@ -109,6 +111,70 @@
         "TypeScript": 1,
         "HTML/CSS": 1
       },
+      "capabilities": [
+        {
+          "title": "Araştırır",
+          "text": "İnternette ve çevrimdışı Türkçe Vikipedi'de arar, cevabı kaynak numarasıyla verir, uzun rapor yazar."
+        },
+        {
+          "title": "Ders çalıştırır",
+          "text": "Ders belgelerinden soru cevaplar, bilgi kartı hazırlar, aralıklı tekrar ve sesli sözlü yaptırır."
+        },
+        {
+          "title": "Belge hazırlar",
+          "text": "Tek cümlelik istekten sunum, PDF, Word, formüllü Excel ve grafik üretir."
+        },
+        {
+          "title": "Görsel ve ses üretir",
+          "text": "Görsel oluşturur ve düzenler, metni seslendirir, ders kaydını nota çevirir."
+        },
+        {
+          "title": "Günü düzenler",
+          "text": "Yapılacaklar, takvim, hava, kur ve deprem bilgisi; her gün Telegram'a kısa özet."
+        },
+        {
+          "title": "Kod yazar",
+          "text": "Seçilen klasörde önce plan yapar, sonra yazar ve test eder; riskli adımda onay bekler."
+        },
+        {
+          "title": "Telefondan çalışır",
+          "text": "Android uygulaması Mira adıyla uyanır ve sesli cevap verir; Telegram'dan da komut alır."
+        },
+        {
+          "title": "Gizliliği gözetir",
+          "text": "Ana model bilgisayarda çalışır. İnternet araması, Telegram ve isteğe bağlı bulut servisleri dışarı bağlanır."
+        }
+      ],
+      "gallery": [
+        {
+          "src": "img/projects/yerel-llm/arastirma.webp",
+          "alt": "Asistanın James Webb teleskobu sorusuna verdiği üç maddelik cevap ve altındaki dört kaynak",
+          "caption": "Kaynaklı cevap: soru internette doğrulanır, her bilginin yanında kaynak numarası durur.",
+          "width": 1264,
+          "height": 800
+        },
+        {
+          "src": "img/projects/yerel-llm/canli.webp",
+          "alt": "Canlı sesli asistanın telefondaki ekranı: mikrofon, kamera ve ekran paylaşma düğmeleri",
+          "caption": "Canlı kipi: telefondan sesle konuşma.",
+          "width": 384,
+          "height": 820
+        },
+        {
+          "src": "img/projects/yerel-llm/sunum.webp",
+          "alt": "Asistanın hazırladığı Güneş Sistemi sunumundan dört slayt",
+          "caption": "Tek cümlelik istekle hazırlanan sunum.",
+          "width": 1204,
+          "height": 692
+        },
+        {
+          "src": "img/projects/yerel-llm/kod.webp",
+          "alt": "Kod bölümü: proje klasörü, model ve onay kipi seçimi",
+          "caption": "Kod bölümü: silme, indirme ve proje dışı işler onay ister.",
+          "width": 1264,
+          "height": 800
+        }
+      ],
       "latest": {
         "version": "Mira 0.39.0",
         "date": "2026-12-22",
