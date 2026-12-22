@@ -59,7 +59,7 @@ window.PORTFOLIO_DATA = {
       "latest": {
         "version": "0.1.1",
         "date": "2026-12-22",
-        "text": "Kodu inceleme ve paneli açma için klavye kısayolları eklendi. Türkçe sesli konuşulabilen canlı asistan deneme aşamasında."
+        "text": "Pilot deneme sürümü hazırlandı. Kodu inceleme ve paneli açma için klavye kısayolları eklendi; Türkçe sesli konuşulabilen canlı asistan deneme aşamasında."
       }
     },
     {
