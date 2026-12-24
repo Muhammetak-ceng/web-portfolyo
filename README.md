@@ -39,7 +39,7 @@ Site, **CEN303 Web Mobil Programlama** dersinin final projesi olarak hazırland�
 
 Ada hazır bir resim değildir, `data/data.json` içindeki verilerden tarayıcıda çizilir (`js/terrain.js`, `js/island-map.js`).
 
-1. Her proje, zaman sırasına göre soldan sağa yerleştirilmiş bir tepedir. Tepenin yüksekliği commit sayısına eşittir. KodMentor ve Yerel LLM'in sayısı otomatik güncellendiği için bu tepeler yeni commit atıldıkça büyür.
+1. Her proje, zaman sırasına göre soldan sağa yerleştirilmiş bir tepedir. Tepenin yüksekliği commit sayısına eşittir. KodMentor ve Yerel LLM'in sayısı otomatik güncellendiği için bu tepeler yeni commit atıldıkça büyür. Diğerlerinin sayısı elle yazılmıştır (24 Aralık 2026); takım projelerinde ekibin bütün commit'leri sayılır.
 2. Arazinin yüksekliği bir ızgara üzerinde hesaplanır ve her 10 commit'te bir yatay kesilir. Kesimlerin sınırları (eş yükselti eğrileri) "marching squares" yöntemiyle bulunur.
 3. Kesimler alttan üste, kâğıt katmanlar gibi `<canvas>` üzerine boyanır. Katmanlar yatay olduğu için adayı döndürürken eğriler yeniden hesaplanmaz, yalnızca çizim matrisi değişir.
 4. Duraklar gerçek HTML butonlarıdır. Ada fareyle ya da parmakla sürüklenerek, butonlarla ve klavyeyle kullanılabilir; aynı projelere liste olarak da ulaşılır.
@@ -71,6 +71,23 @@ Terminal, siteyi küçük bir dosya sistemi gibi gezdirir. Klasörler `data/data
 | `pwd`, `whoami`, `theme`, `clear`, `help` | Bulunulan klasör, kullanıcı, tema değiştirme, ekranı temizleme, komut listesi |
 
 Yukarı / aşağı ok komut geçmişinde gezer, Tab yazılan adı tamamlar.
+
+## Kullanılan yapılar
+
+Hazır framework, kütüphane ya da şablon yok; site tarayıcının kendi özellikleriyle çalışır.
+
+| Yapı | Nerede kullanıldı? |
+|---|---|
+| **HTML5** | Anlamsal etiketler, form doğrulama nitelikleri, `<dialog>` (büyüyen ekran görüntüleri), `<search>` |
+| **CSS3** | Grid ve Flexbox, CSS değişkenleriyle açık / koyu tema, `clamp()` ile akıcı yazı boyutu, `color-mix()`, sayfa geçişleri (`@view-transition`) |
+| **JavaScript (ES2022)** | `fetch` ve `async/await`, `createElement` ile içerik oluşturma, her biri tek işten sorumlu dosyalar |
+| **Canvas** | Proje adasının çizimi ve döndürülmesi |
+| **Web Crypto** | Şifre Yöneticisi denemesinde AES-256-GCM şifreleme |
+| **localStorage** | Tema, favoriler, form taslağı ve GitHub yanıtlarının saklanması |
+| **GitHub REST API** | Herkese açık depolar ve sitenin dil dağılımı |
+| **GitHub Actions** | Proje sürümlerinin ve commit sayılarının her gün güncellenmesi |
+| **GitHub Pages** | Ücretsiz yayın |
+| **Yazı tipleri** | Google Fonts'taki açık lisanslı `Commissioner` (sitenin tamamı) ve `Anybody` (yalnızca dil modeli denemesi). Dosyaları `fonts/` klasöründedir; site internet olmadan da aynı görünür |
 
 ## Klasör yapısı
 
