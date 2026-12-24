@@ -3,17 +3,20 @@
  *  - Gönderimde preventDefault ile JavaScript doğrulaması
  *  - Hata mesajları ilgili alanın hemen altında gösterilir ve aria-describedby ile bağlanır
  *  - Form taslağı localStorage'da saklanır, sayfa yenilense de kaybolmaz
- *  - Doğrulanan mesaj ziyaretçinin e-posta uygulamasında hazır açılır ve ekranda geri bildirim verilir
+ *  - Doğrulanan mesaj fetch ile FormSubmit servisine gönderilir, servis onu e-posta olarak iletir
+ *  - Gönderilemezse yazılanlar silinmez; mesajı e-posta uygulamasında açan bağlantı gösterilir
  */
 
 const DRAFT_STORAGE_KEY = "portfolio-contact-draft";
 const DRAFT_FIELDS = ["name", "email", "subject", "message"];
 const CONTACT_EMAIL = "akmuhammet.dev@gmail.com";
+const FORM_SERVICE_URL = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`; // hesap ya da gizli anahtar gerektirmez
 const ERROR_ANNOUNCE_DELAY_MS = 400;
 
 const contactForm = document.getElementById("contact-form");
 const messageField = document.getElementById("message");
 const charCounter = document.getElementById("char-counter");
+const submitButton = document.getElementById("submit-btn");
 const clearDraftButton = document.getElementById("clear-draft-btn");
 const draftNote = document.getElementById("draft-note");
 const formAlert = document.getElementById("form-alert");
@@ -220,15 +223,53 @@ function clearFormState() {
   updateCharCounter();
 }
 
-/* Site statik olduğu için sunucu yok: mesaj, konu ve metni doldurulmuş bir mailto bağlantısına çevrilir */
-function buildMailtoUrl() {
-  const { name, email, subject, message } = contactForm.elements;
-  const subjectText = `${subject.selectedOptions[0].textContent} (${name.value.trim()})`;
-  const bodyText = `${message.value.trim()}\n\n${name.value.trim()}\n${email.value.trim()}`;
-  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+/* ---------- Gönderme ---------- */
+function getMessageData() {
+  const { name, email, subject, message, _honey } = contactForm.elements;
+  return {
+    name: name.value.trim(),
+    email: email.value.trim(),
+    subject: subject.selectedOptions[0].textContent,
+    message: message.value.trim(),
+    honey: _honey.value,
+  };
 }
 
-function handleSubmit(event) {
+/* Alt çizgiyle başlayan alanlar servisin ayarlarıdır: e-postanın konusu, yanıt adresi, robot tuzağı */
+async function sendMessage({ name, email, subject, message, honey }) {
+  const result = await fetchJson(FORM_SERVICE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      _subject: `${subject} (${name})`,
+      _replyto: email,
+      _honey: honey,
+      _template: "table",
+      "Ad Soyad": name,
+      "E-posta": email,
+      Konu: subject,
+      Mesaj: message,
+    }),
+  });
+  // Servis hatayı da 200 koduyla bildirebilir; sonuç success alanındadır ("true" metin olarak gelir)
+  if (String(result.success) !== "true") throw new Error(result.message || "Servis mesajı kabul etmedi.");
+}
+
+/* Yedek yol: konu ve metni doldurulmuş e-posta bağlantısı */
+function createMailLink({ name, email, subject, message }) {
+  const subjectText = encodeURIComponent(`${subject} (${name})`);
+  const bodyText = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+  const link = createElement("a", "", "E-posta uygulamasında aç");
+  link.href = `mailto:${CONTACT_EMAIL}?subject=${subjectText}&body=${bodyText}`;
+  return link;
+}
+
+function setSending(isSending) {
+  submitButton.disabled = isSending;
+  submitButton.textContent = isSending ? "Gönderiliyor..." : "Mesajı gönder";
+}
+
+async function handleSubmit(event) {
   event.preventDefault();
   hideFormAlert();
 
@@ -237,16 +278,21 @@ function handleSubmit(event) {
     return;
   }
 
-  const senderName = contactForm.elements.name.value.trim();
-
-  window.location.href = buildMailtoUrl();
-
-  // Kullanıcının yazdığı isim textContent ile eklenir (innerHTML yok → XSS riski yok)
-  showFormAlert(
-    "success",
-    `Teşekkürler ${senderName}! Mesajınız e-posta uygulamanızda hazır, oradan gönderebilirsiniz. ` +
-      `Uygulama açılmadıysa ${CONTACT_EMAIL} adresine yazabilirsiniz.`
-  );
+  const data = getMessageData();
+  setSending(true);
+  try {
+    await sendMessage(data);
+    clearFormState();
+    // Kullanıcının yazdığı isim textContent ile eklenir (innerHTML yok → XSS riski yok)
+    showFormAlert("success", `Teşekkürler ${data.name}! Mesajınız gönderildi. Yanıtı ${data.email} adresine yazacağım.`);
+  } catch (error) {
+    console.warn("Mesaj gönderilemedi:", error);
+    showFormAlert("error", "Mesaj gönderilemedi. Yazdıklarınız duruyor; tekrar deneyebilir ya da kendi uygulamanızdan gönderebilirsiniz: ");
+    formAlert.append(createMailLink(data));
+  } finally {
+    setSending(false);
+    submitButton.focus({ preventScroll: true }); // devre dışı kalan buton odağı kaybeder
+  }
 }
 
 function setupContactForm() {
