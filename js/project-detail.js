@@ -46,12 +46,14 @@ function createGallery(gallery) {
   const section = createElement("section", "detail-wide");
   const list = createElement("div", "gallery");
 
-  gallery.forEach(({ src, alt, caption, width, height }) => {
+  gallery.forEach((picture) => {
+    const { src, alt, caption, width, height } = picture;
     const figure = createElement("figure", "gallery-item");
     figure.style.setProperty("--ratio", (width / height).toFixed(3));
 
     const link = createElement("a", "gallery-link");
     link.href = src;
+    attachLightbox(link, picture);
 
     const image = document.createElement("img");
     image.src = src;

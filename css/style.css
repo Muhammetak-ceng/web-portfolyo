@@ -1681,6 +1681,7 @@ html:not(.js) .terminal-section {
 
 .gallery-link {
   display: block;
+  cursor: zoom-in;
 }
 
 .gallery-item img {
@@ -1694,6 +1695,66 @@ html:not(.js) .terminal-section {
 .gallery-item figcaption {
   margin-top: var(--space-xs);
   color: var(--text-muted);
+}
+
+/* Büyütülen görüntü (js/lightbox.js): çevresindeki boşluğa tıklayınca kapanır */
+.lightbox {
+  width: fit-content;
+  max-width: min(100vw - 2rem, 1200px);
+  margin: auto;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: #ffffff;
+}
+
+.lightbox::backdrop {
+  background-color: rgb(12 20 19 / 0.94);
+}
+
+.lightbox[open] {
+  animation: appear 160ms ease;
+}
+
+.lightbox-image {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 8rem);
+  border-radius: 10px;
+  cursor: zoom-out;
+}
+
+/* Yazı satırı görüntüden geniş olamaz; dar telefon görüntüsünde alt satıra iner */
+.lightbox-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 0;
+  min-width: 100%;
+  margin-top: 0.75rem;
+}
+
+.lightbox-close {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: var(--radius);
+  background: none;
+}
+
+.lightbox-close:hover {
+  background-color: rgb(255 255 255 / 0.14);
+}
+
+.lightbox-close:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Görüntü açıkken arkadaki sayfa kaymaz */
+html:has(.lightbox[open]) {
+  overflow: hidden;
 }
 
 .detail-pager {
@@ -2155,6 +2216,12 @@ textarea.form-control {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 
