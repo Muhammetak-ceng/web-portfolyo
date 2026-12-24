@@ -279,7 +279,7 @@ window.PORTFOLIO_DATA = {
       ],
       "stop": {
         "name": "Bu site",
-        "commits": 62,
+        "commits": 68,
         "x": 34,
         "y": 10,
         "spread": 8.5,
