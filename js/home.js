@@ -1,47 +1,92 @@
 /*
  * home.js — Ana sayfa
- *  - Üzerinde çalışılan projeleri görüntüsüyle öne çıkarır (data.json'da "home" alanı olanlar)
- *  - Diğer projeleri liste olarak gösterir
+ *  - Proje adasını (js/island-map.js) kurar
+ *  - Seçilen durağın projesini haritanın yanındaki kartta gösterir
  */
 
-function createFeature(project) {
-  const feature = createElement("article", "feature");
+const FIRST_STOP_ID = "yerel-llm";
 
-  const image = createElement("img", "feature-image");
-  Object.assign(image, project.home.image, { loading: "lazy" });
+function createStopImage(project) {
+  const image = createElement("img", `stop-image project-color project-color--${project.id}`);
+  Object.assign(image, { src: project.image, alt: project.imageAlt, width: 640, height: 400 });
+  return image;
+}
 
-  const link = createElement("a", "feature-link", "İncele ve dene");
-  link.href = getProjectUrl(project.id);
-  link.setAttribute("aria-label", `İncele ve dene: ${project.title}`);
-  const linkRow = document.createElement("p");
-  linkRow.append(link);
+function createStepButton(text, label, onClick) {
+  const button = createElement("button", "btn btn-outline", text);
+  button.type = "button";
+  if (label) button.setAttribute("aria-label", label);
+  button.addEventListener("click", onClick);
+  return button;
+}
 
-  const text = document.createElement("div");
-  text.append(createElement("h3", "", project.title), createElement("p", "", project.home.text), linkRow);
-  feature.append(image, text);
-  return feature;
+/* Kartın yazısı ve görseli her seçimde yeniden oluşturulur */
+function renderStop(container, stop, index) {
+  const { project } = stop;
+  const title = createElement("h2", "stop-title");
+  title.append(createElement("span", "stop-number", String(index + 1)), project.title);
+
+  container.replaceChildren(
+    createStopImage(project),
+    createElement("p", "stop-meta", `${project.period}, ${stop.height} commit`),
+    title,
+    createElement("p", "", project.stop.text)
+  );
+}
+
+function setupIsland(data, container) {
+  const card = document.getElementById("stop-card");
+  const content = createElement("div", "stop-content");
+  content.setAttribute("aria-live", "polite");
+  const link = createElement("a", "btn btn-primary", "İncele ve dene");
+
+  const showStop = (stop, index) => {
+    renderStop(content, stop, index);
+    link.href = getProjectUrl(stop.id);
+    link.setAttribute("aria-label", `İncele ve dene: ${stop.project.title}`);
+  };
+
+  const map = createIslandMap({
+    projects: data.projects,
+    nextGoal: data.nextGoal,
+    activeId: FIRST_STOP_ID,
+    onSelect: showStop,
+  });
+
+  // Butonlar yerinde kalır; böylece klavyeyle art arda basılabilir
+  const actions = createElement("div", "stop-actions");
+  actions.append(
+    link,
+    createStepButton("←", "Önceki durak", () => map.selectNext(-1)),
+    createStepButton("→", "Sonraki durak", () => map.selectNext(1))
+  );
+  card.replaceChildren(content, actions);
+  card.hidden = false;
+
+  const controls = createElement("div", "island-controls");
+  controls.append(
+    createElement("p", "", "Sürükleyerek çevir, bir durağa dokun."),
+    createStepButton("Sola çevir", "", () => map.turn(-1)),
+    createStepButton("Sağa çevir", "", () => map.turn(1))
+  );
+
+  container.setAttribute("aria-busy", "false");
+  container.replaceChildren(map.element, controls);
+
+  const firstIndex = map.stops.findIndex((stop) => stop.id === FIRST_STOP_ID);
+  showStop(map.stops[firstIndex], firstIndex);
 }
 
 async function loadHomeContent() {
-  const features = document.getElementById("features");
-  const otherProjects = document.getElementById("other-projects");
-  if (!features || !otherProjects) return;
-  renderStatus(features, "loading", "Projeler yükleniyor...");
+  const container = document.getElementById("island");
+  if (!container) return;
+  renderStatus(container, "loading", "Ada yükleniyor...");
 
   try {
-    const { projects } = await loadPortfolioData();
-    const featured = projects
-      .filter((project) => project.home)
-      .sort((first, second) => first.home.order - second.home.order);
-
-    features.setAttribute("aria-busy", "false");
-    features.replaceChildren(...featured.map(createFeature));
-    otherProjects.replaceChildren(
-      ...projects.filter((project) => !project.home).map((project) => createProjectCard(project))
-    );
+    setupIsland(await loadPortfolioData(), container);
   } catch (error) {
     console.error("Ana sayfa verisi yüklenemedi:", error);
-    renderStatus(features, "error", DATA_ERROR_MESSAGE, loadHomeContent);
+    renderStatus(container, "error", DATA_ERROR_MESSAGE, loadHomeContent);
   }
 }
 

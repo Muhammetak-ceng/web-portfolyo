@@ -80,15 +80,13 @@ window.PORTFOLIO_DATA = {
           "height": 900
         }
       ],
-      "home": {
-        "order": 1,
-        "text": "C öğrenenler için Türkçe konuşan bir VS Code eklentisi. Hatayı düzeltmez; sorunu, nedenini ve nasıl kontrol edileceğini anlatır. TÜBİTAK 2209-A desteğiyle geliştiriyorum.",
-        "image": {
-          "src": "img/projects/kodmentor/vscode.webp",
-          "alt": "VS Code içinde solda bitmeyen döngülü bir C dosyası, sağda KodMentor eklentisinin başlangıç ekranı",
-          "width": 1440,
-          "height": 900
-        }
+      "stop": {
+        "name": "KodMentor",
+        "commits": 51,
+        "x": 1,
+        "y": 9,
+        "spread": 8.5,
+        "text": "C öğrenenler için Türkçe konuşan bir VS Code eklentisi. Hatayı düzeltmez, kendin bulmana yardım eder."
       }
     },
     {
@@ -221,21 +219,19 @@ window.PORTFOLIO_DATA = {
           "text": "Her adımda tek soruyu yanıtlar: Sıradaki kelime ne? Buradaki küçük model, 21 cümlede hangi iki kelimeden sonra hangisinin geldiğini saydı. Emin olduğu kelimeyi geniş ve kalın yazar. Asistanımın kullandığı büyük model de kelime kelime ilerler, yalnızca çok daha fazlasını görmüştür."
         }
       ],
-      "home": {
-        "order": 2,
-        "text": "Belgelerimi okuyan, internette kaynak göstererek araştıran ve tek cümleden sunum hazırlayan asistan. Modeller kendi bilgisayarımda çalışıyor; ders notlarım buluta gitmiyor.",
-        "image": {
-          "src": "img/projects/yerel-llm/sunum.webp",
-          "alt": "Asistanın hazırladığı Güneş Sistemi sunumundan dört slayt",
-          "width": 1204,
-          "height": 692
-        }
+      "stop": {
+        "name": "Yerel LLM",
+        "commits": 133,
+        "x": 18,
+        "y": -9,
+        "spread": 9.5,
+        "text": "Kendi bilgisayarımda çalışan yapay zekâ asistanı. Belgelerimi okur, kaynak göstererek araştırır, telefondan sesle de çalışır."
       }
     },
     {
       "id": "web-portfolyo",
       "title": "Kişisel Portfolyo",
-      "description": "Şu an gezdiğiniz site. Framework kullanmadan yazıldı; her projenin sayfasında, çalışan küçük bir denemesi var.",
+      "description": "Şu an gezdiğiniz site. Framework kullanmadan yazıldı; ana sayfasında projelerimden oluşan döndürülebilir bir ada, her projenin sayfasında çalışan küçük bir deneme var.",
       "category": "Web",
       "tags": [
         "HTML",
@@ -243,18 +239,18 @@ window.PORTFOLIO_DATA = {
         "JavaScript",
         "GitHub API"
       ],
-      "image": "img/projects/web-portfolyo.svg",
-      "imageAlt": "Renkli bölümlerden oluşan portfolyo sayfasının çizimi",
+      "image": "img/projects/web-portfolyo/ana-sayfa.webp",
+      "imageAlt": "Sitenin ana sayfası: solda tanıtım ve proje kartı, sağda projelerden oluşan ada",
       "demoUrl": "https://muhammetak-ceng.github.io/web-portfolyo/",
       "repoUrl": "https://github.com/Muhammetak-ceng/web-portfolyo",
       "year": 2026,
       "start": "2026-12",
       "period": "Aralık 2026",
       "problem": "Projelerim farklı depolara dağılmıştı ve çoğu herkese açık değil. Ne yaptığımı tek yerden gösterebileceğim bir sayfaya ihtiyacım vardı.",
-      "solution": "Bütün projeler tek bir JSON dosyasında duruyor. Kartlar, detay sayfaları, denemeler, dil matrisi, zaman çizelgesi ve terminal aynı veriden JavaScript ile oluşturuluyor; yeni proje eklemek için HTML yazmak gerekmiyor.",
+      "solution": "Bütün projeler tek bir JSON dosyasında duruyor. Ada, detay sayfaları, denemeler, dil matrisi, zaman çizelgesi ve terminal aynı veriden JavaScript ile oluşturuluyor; yeni proje eklemek için HTML yazmak gerekmiyor.",
       "highlights": [
+        "Tepeleri commit sayısından doğan, sürükleyerek döndürülen proje adası",
         "Beş projenin her biri için sayfada çalışan bir deneme",
-        "Kelime kelime cümle kuran, tarayıcıda çalışan küçük dil modeli",
         "Sayfanın etiketlerini, Grid ve Flexbox kutularını gösteren röntgen modu",
         "Klasörler arasında gezilen, geçmiş ve Tab tamamlama destekli terminal",
         "Türkçe harflere duyarlı arama, kategori filtresi ve favoriler",
@@ -280,7 +276,15 @@ window.PORTFOLIO_DATA = {
           "title": "Bu sitenin içini gör",
           "text": "Hazır kütüphane ya da şablon yok; yalnızca HTML, CSS ve JavaScript. Röntgeni aç, hangi kutunun hangi etiketle ve düzenle kurulduğunu sayfanın üstünde gör."
         }
-      ]
+      ],
+      "stop": {
+        "name": "Bu site",
+        "commits": 62,
+        "x": 34,
+        "y": 10,
+        "spread": 8.5,
+        "text": "Buradasın. Bu site hazır kütüphane kullanılmadan yazıldı; içini röntgen moduyla görebilirsin."
+      }
     },
     {
       "id": "sifre-yoneticisi",
@@ -328,7 +332,15 @@ window.PORTFOLIO_DATA = {
           "title": "Bir harf değişir, hepsi değişir",
           "text": "Parolaları AES-256 ile saklayan bir Java uygulaması. Buradaki yazının tek harfini değiştir: Her şifrelemede yeni rastgele değerler kullanıldığı için sonucun tamamı değişir."
         }
-      ]
+      ],
+      "stop": {
+        "name": "Şifre Yöneticisi",
+        "commits": 43,
+        "x": -16,
+        "y": -14,
+        "spread": 8.5,
+        "text": "Parolaları AES-256 ile şifreleyip saklayan bir Java uygulaması. Ekipçe geliştirdik."
+      }
     },
     {
       "id": "tarif-maliyet",
@@ -380,7 +392,15 @@ window.PORTFOLIO_DATA = {
           "title": "Dolan düğüm ikiye bölünür",
           "text": "Bu ders projesinde hazır koleksiyonlar yasaktı; B+ ağacı dahil bütün veri yapılarını ekipçe kendimiz yazdık. Bir fiyat ekle, ağacın kendini nasıl dengelediğini izle."
         }
-      ]
+      ],
+      "stop": {
+        "name": "Tarif Maliyet",
+        "commits": 56,
+        "x": -33,
+        "y": 9,
+        "spread": 9,
+        "text": "Tarif ve malzeme maliyetini hesaplayan uygulama. B+ ağacı dahil bütün veri yapılarını ekipçe kendimiz yazdık."
+      }
     }
   ],
   "sentences": [
@@ -405,5 +425,10 @@ window.PORTFOLIO_DATA = {
     "bu cümleyi birlikte kuruyoruz.",
     "bu cümleyi senin tarayıcın kuruyor.",
     "bu kelimeyi sen de seçebilirsin."
-  ]
+  ],
+  "nextGoal": {
+    "name": "Sırada: 2027 yazı, staj",
+    "x": 60,
+    "y": 21
+  }
 };

@@ -1,10 +1,11 @@
 /* =========================================================
    style.css — Sitenin tek stil dosyası
-   Sakin bir düzen: tek zemin, tek vurgu rengi (--accent), okunaklı boyda yazılar.
+   Fikir: site bir proje adasıdır. Ana sayfadaki harita, proje sayfalarındaki küçük ada ve
+   Hakkımda sayfasındaki yol aynı renkleri kullanır: deniz, kâğıt katmanlar, kırmızı patika.
    Her projenin yalnızca hafif bir tonu vardır (.project-color): kart görselinde ve denemede görünür.
 
    1. Yazı tipleri ve değişkenler   2. Temel stiller   3. Yardımcı sınıflar ve butonlar
-   4. Üst bilgi     5. Ana sayfa girişi   6. Proje tonları ve öne çıkanlar
+   4. Üst bilgi     5. Proje adası   6. Proje tonları
    7. Denemeler     8. Terminal ve çağrı    9. Kartlar ve araç çubuğu
    10. Durum kutuları ve GitHub   11. Proje detayı   12. Hakkımda
    13. İletişim     14. Alt bilgi   15. Röntgen modu
@@ -64,8 +65,17 @@
   --text-muted: #56625f;
   --line: #dde3e1;
 
-  /* Sitenin tek vurgu rengi: bağlantı, buton, seçili öğe */
-  --accent: #0b5c66;
+  /* Ada: deniz, kâğıt katmanlar (alçaktan yükseğe) ve patika */
+  --sea: #e6eff0;
+  --sea-line: #c3d5d7;
+  --land-low: #5f8f76;
+  --land-high: #f4efda;
+  --land-edge: #1f3a30;
+  --trail: #b8371f;
+  --on-trail: #ffffff;
+
+  /* Bağlantı, buton ve seçili öğe */
+  --accent: #24604a;
   --on-accent: #ffffff;
   --link: var(--accent);
 
@@ -75,7 +85,7 @@
   --panel-line: #344643;
   --panel-accent: #9ad9bd;
 
-  --color-success: #0b5c66;
+  --color-success: #24604a;
   --color-error: #b3261e;
 
   --font-body: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -90,7 +100,7 @@
   --space-xl: 4rem;
   --space-section: clamp(2.75rem, 6vw, 4.5rem);
 
-  --container-width: 1080px;
+  --container-width: 1180px;
   --header-height: 64px;
   --transition: 180ms ease;
 }
@@ -106,13 +116,21 @@ html.dark {
   --text-muted: #a3b1ae;
   --line: #30423f;
 
-  --accent: #8fd3c4;
+  --sea: #0f1d22;
+  --sea-line: #2a434a;
+  --land-low: #1f4a3c;
+  --land-high: #c4d8b4;
+  --land-edge: #06100d;
+  --trail: #ff8a6b;
+  --on-trail: #1d1210;
+
+  --accent: #93d3b4;
   --on-accent: #12211f;
 
   --panel: #0e1817;
   --panel-line: #2b3b39;
 
-  --color-success: #8fd3c4;
+  --color-success: #93d3b4;
   --color-error: #ffb0a3;
 }
 
@@ -248,8 +266,13 @@ button:disabled {
 }
 
 /* Projeler, Hakkımda ve İletişim sayfalarının girişi */
+.on-sea {
+  --page-top: var(--sea);
+}
+
 .page-intro {
-  padding-top: var(--space-section);
+  padding-block: var(--space-lg) var(--space-section);
+  background-color: var(--sea);
 }
 
 .page-intro p {
@@ -348,7 +371,7 @@ button:disabled {
   top: 0;
   z-index: 100;
   height: var(--header-height);
-  background-color: var(--bg);
+  background-color: var(--page-top, var(--bg));
   border-bottom: 1px solid transparent;
   transition: border-color var(--transition);
 }
@@ -498,68 +521,217 @@ button:disabled {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-/* ---------- 5. Ana sayfa girişi ---------- */
+/* ---------- 5. Ana sayfa girişi: proje adası (js/island-map.js) ---------- */
 .hero {
-  padding-block: clamp(2rem, 6vw, 5rem) var(--space-section);
+  overflow: clip;
+  padding-block: var(--space-md) var(--space-section);
+  background-color: var(--sea);
 }
 
 .hero-grid {
   display: grid;
-  gap: var(--space-lg) var(--space-xl);
-  align-items: center;
+  gap: var(--space-md) var(--space-lg);
 }
 
-.hero-lead {
-  max-width: 34rem;
-  margin-block: var(--space-sm);
+.hero-text {
+  max-width: 33rem;
+}
+
+.hero-text p {
+  margin-top: 0.75rem;
+}
+
+.hero-text .hero-lead {
   font-size: 1.2rem;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
-.hero-note {
-  max-width: 34rem;
+/* Dokunmatik ekranda dikey kaydırma sayfada, yatay sürükleme adada çalışır */
+.island {
+  position: relative;
+  margin-inline: -1.25rem;
+  aspect-ratio: 860 / 550;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.island.is-dragging {
+  cursor: grabbing;
+}
+
+/* Ada bu alana boyanır (js/island-map.js); renkleri :root'taki değişkenlerden gelir */
+.island-canvas {
+  position: absolute;
+  top: -8%;
+  left: -8%;
+  width: 116%;
+  height: 116%;
+}
+
+/* Duraklar: etiket, altındaki kısa çizgiyle tepeyi gösterir */
+.island-pin {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0.2rem 0.7rem 0.2rem 0.25rem;
+  border: 0;
+  border-radius: 16px;
+  background-color: var(--surface);
+  box-shadow: 0 1px 4px rgb(10 30 24 / 0.28);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 12px));
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.island-pin::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: 12px;
+  background-color: var(--text);
+}
+
+/* Dokunma alanını 44 piksele tamamlar */
+.island-pin::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.island-pin-number {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--trail);
+  color: var(--on-trail);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.island-pin:hover {
+  background-color: var(--text);
+  color: var(--bg);
+}
+
+.island-pin.is-active {
+  background-color: var(--trail);
+  color: var(--on-trail);
+}
+
+.island-pin.is-active .island-pin-number {
+  background-color: var(--on-trail);
+  color: var(--trail);
+}
+
+.island-goal {
+  position: absolute;
+  font-size: 0.9rem;
+  white-space: nowrap;
   color: var(--text-muted);
+  transform: translate(-85%, 6px);
 }
 
-.hero-actions {
+.island-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.5rem;
   margin-top: var(--space-md);
 }
 
-/* Gerçek ekran görüntüleri: bilgisayar arkada, telefon önünde */
-.hero-figure {
-  position: relative;
-  padding: 0 4% 9% 0;
+.island-controls p {
+  flex: 1 1 100%;
+  color: var(--text-muted);
 }
 
-.hero-desktop,
-.hero-phone,
-.feature-image {
-  border: 1px solid var(--line);
-  box-shadow: 0 10px 30px rgb(20 32 31 / 0.1);
+/* Seçilen durağın kartı */
+.stop-card {
+  padding: var(--space-sm);
+  border-radius: 14px;
+  background-color: var(--surface);
 }
 
-.hero-desktop,
-.feature-image {
+.stop-card[hidden] {
+  display: none;
+}
+
+.stop-image {
   width: 100%;
-  border-radius: 10px;
+  margin-bottom: 0.75rem;
+  aspect-ratio: 9 / 4;
+  border-radius: var(--radius);
+  object-fit: cover;
+  object-position: top;
 }
 
-.hero-phone {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 22%;
-  border-radius: clamp(8px, 1.2vw, 14px);
+.stop-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.15rem 0.35rem;
 }
 
-.hero-figure figcaption {
-  max-width: 72%;
-  margin-top: 0.6rem;
+.stop-number {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--trail);
+  color: var(--on-trail);
+  font-size: 0.95rem;
+}
+
+.stop-meta {
   font-size: 0.95rem;
   color: var(--text-muted);
+}
+
+.stop-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: var(--space-sm);
+}
+
+.stop-actions .btn-primary {
+  margin-right: auto;
+}
+
+/* Yer darsa etiketlerde yalnızca numara, seçili durakta ad da görünür */
+.island--small .island-pin:not(.is-active) {
+  padding: 0.2rem;
+}
+
+.island--small .island-pin:not(.is-active) .island-pin-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 639px) {
+  .island .island-pin:not(.is-active) {
+    padding: 0.2rem;
+  }
+
+  .island .island-pin:not(.is-active) .island-pin-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 /* Cümle kuran dil modeli (js/demos/writer.js) */
@@ -652,7 +824,7 @@ button:disabled {
   flex: 1 1 11rem;
 }
 
-/* ---------- 6. Proje tonları ve öne çıkan projeler ---------- */
+/* ---------- 6. Proje tonları ---------- */
 /* Zemin çok açık bir tondur; vurgu rengi yalnızca buton ve dolu karelerde görünür */
 .project-color {
   background-color: var(--field);
@@ -709,38 +881,13 @@ html.dark .project-color--web-portfolyo {
   --accent: #8fd3c4;
 }
 
-.feature {
-  display: grid;
-  gap: var(--space-md) var(--space-xl);
-  align-items: center;
-}
-
-.feature + .feature {
-  margin-top: var(--space-xl);
-}
-
-.feature h3 {
-  font-size: 1.2rem;
-}
-
-.feature p {
-  max-width: 34rem;
-  margin-top: 0.6rem;
-  color: var(--text-muted);
-}
-
-.feature .feature-link {
-  font-weight: 600;
-  color: var(--link);
-}
-
 /* Izgara öğelerinin içeriği yüzünden taşmasını önler */
 .hero-grid > *,
-.feature > *,
 .terminal-grid > *,
 .about-topic > *,
 .contact-grid > *,
 .detail-body > *,
+.detail-top-grid > *,
 .demo > * {
   min-width: 0;
 }
@@ -1540,8 +1687,20 @@ html:not(.js) .terminal-section {
 }
 
 /* ---------- 11. Proje detay sayfası ---------- */
-.detail {
-  padding-block: var(--space-md) var(--space-section);
+.detail-top {
+  overflow: clip;
+  padding-block: var(--space-md) var(--space-lg);
+  background-color: var(--sea);
+}
+
+.detail-top-grid {
+  display: grid;
+  gap: var(--space-md) var(--space-lg);
+  align-items: center;
+}
+
+.detail-content {
+  padding-bottom: var(--space-section);
 }
 
 .back-link {
@@ -1793,6 +1952,12 @@ html:has(.lightbox[open]) {
   gap: var(--space-lg);
 }
 
+.about-facts {
+  padding: var(--space-md) var(--space-md) 0.75rem;
+  border-radius: 14px;
+  background-color: var(--surface);
+}
+
 .about-facts dt {
   font-size: 0.95rem;
   color: var(--text-muted);
@@ -1920,11 +2085,63 @@ html:has(.lightbox[open]) {
   margin-top: var(--space-sm);
 }
 
+/* Zaman çizelgesi haritadaki yolun aynısıdır: numaralı duraklar, sonda kesik çizgiyle hedef */
+.timeline {
+  counter-reset: stop;
+}
+
 .timeline-item {
+  position: relative;
   display: grid;
-  gap: 0.25rem var(--space-lg);
-  padding-block: var(--space-md);
-  border-top: 1px solid var(--line);
+  gap: 0.15rem var(--space-lg);
+  padding: 0 0 var(--space-lg) 3rem;
+  counter-increment: stop;
+}
+
+.timeline-item::before {
+  content: counter(stop);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--trail);
+  color: var(--on-trail);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12.5px;
+  width: 3px;
+  background-color: var(--trail);
+}
+
+.timeline-item:nth-last-child(2)::after {
+  background: repeating-linear-gradient(var(--trail) 0 4px, transparent 4px 10px);
+}
+
+.timeline-goal {
+  padding-bottom: 0;
+  color: var(--text-muted);
+}
+
+.timeline-goal::before {
+  content: "";
+  border: 3px solid var(--trail);
+  background-color: var(--tint);
+}
+
+.timeline-goal::after {
+  content: none;
 }
 
 .timeline-date {
@@ -2294,14 +2511,13 @@ textarea.form-control {
     padding: 0.5rem 0;
   }
 
-  .feature,
   .about-columns {
     grid-template-columns: 1fr 1fr;
   }
 
-  /* İkinci projede görüntü ile yazı yer değiştirir */
-  .feature:nth-child(even) .feature-image {
-    order: 1;
+  /* Adanın gerçek eş yükselti eğrileri; yazının altına girmeyecek kadar sağda */
+  .page-intro {
+    background: var(--sea) url("../img/contours.svg") no-repeat right -5rem center / 38rem auto;
   }
 
   .info-row,
@@ -2336,10 +2552,67 @@ textarea.form-control {
   }
 }
 
+/* Tablette kartın görseli yazının yanında durur */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .stop-content {
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-md);
+  }
+
+  .stop-image {
+    grid-row: 1 / 4;
+    margin-bottom: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Dar masaüstünde durak adları birbirine değmesin */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .island-pin {
+    font-size: 0.85rem;
+  }
+}
+
 /* Masaüstü: 1024px ve üzeri */
 @media (min-width: 1024px) {
+  /* Yazı üstte, kart solda; ada ikisinin sağında ve arkasında */
   .hero-grid {
-    grid-template-columns: 1fr 1.05fr;
+    grid-template-columns: 21.5rem 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .hero-text {
+    z-index: 1;
+    grid-column: 1 / 3;
+    grid-row: 1;
+    justify-self: start;
+    max-width: 30rem;
+  }
+
+  .hero-map {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+  }
+
+  .stop-card {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .island {
+    margin-inline: 0;
+  }
+
+  .island-controls p {
+    flex: 1;
+  }
+
+  .detail-top-grid {
+    grid-template-columns: 1fr 1fr;
   }
 
   .project-card {

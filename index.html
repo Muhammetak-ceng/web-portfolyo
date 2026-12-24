@@ -6,17 +6,19 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Muhammet AK: yapay zekâya meraklı bilgisayar mühendisliği öğrencisinin projeleri.">
   <title>Muhammet AK | Bilgisayar mühendisliği öğrencisi</title>
-  <link rel="icon" href="img/favicon.svg?v=4" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.svg?v=5" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <!-- Tema tercihini sayfa çizilmeden önce uygular (yanıp sönmeyi önler) -->
   <script src="js/theme.js"></script>
   <script src="data/data.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/xray.js" defer></script>
+  <script src="js/terrain.js" defer></script>
+  <script src="js/island-map.js" defer></script>
   <script src="js/home.js" defer></script>
   <script src="js/terminal.js" defer></script>
 </head>
-<body>
+<body class="on-sea">
   <a class="skip-link" href="#main">İçeriğe geç</a>
 
   <header class="site-header" id="site-header">
@@ -42,54 +44,32 @@
   </header>
 
   <main id="main" tabindex="-1">
+    <!-- Proje adası: data/data.json'daki projelerden js/terrain.js ve js/island-map.js ile çizilir -->
     <section class="hero" aria-labelledby="intro-title">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-text">
           <h1 id="intro-title">Merhaba, ben Muhammet.</h1>
           <p class="hero-lead">
-            Kendi bilgisayarımda çalışan bir yapay zekâ asistanı ve C öğrenenler için
-            Türkçe konuşan bir VS Code eklentisi geliştiriyorum.
+            Yapay zekâ ve yazılım projeleri geliştiren bir bilgisayar mühendisliği öğrencisiyim.
           </p>
-          <p class="hero-note">Recep Tayyip Erdoğan Üniversitesi'nde bilgisayar mühendisliği üçüncü sınıf öğrencisiyim.</p>
-          <div class="hero-actions">
-            <a href="projects.html" class="btn btn-primary">Projelerim</a>
-            <a href="about.html" class="btn btn-outline">Hakkımda</a>
-          </div>
+          <p>
+            Bu ada projelerimden oluşuyor. Her tepe bir proje ve commit sayısı kadar yüksek;
+            aralarındaki yol, hangisini ne zaman yaptığımı gösteriyor.
+          </p>
+          <p><a href="projects.html">Projeleri liste olarak gör</a></p>
         </div>
-
-        <figure class="hero-figure">
-          <img class="hero-desktop" src="img/projects/yerel-llm/arastirma.webp" alt="Yerel LLM Asistanı'nın bilgisayar ekranı: James Webb teleskobu sorusuna kaynaklı bir cevap" width="1264" height="800" fetchpriority="high">
-          <img class="hero-phone" src="img/projects/yerel-llm/canli.webp" alt="Aynı asistanın telefondaki sesli konuşma ekranı" width="384" height="820">
-          <figcaption>Yerel LLM Asistanı, bilgisayarda ve telefonda.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Projeler: data/data.json'dan js/home.js ile oluşturulur -->
-    <section class="section section--tint" aria-labelledby="features-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="features-title">Şu sıralar üzerinde çalıştıklarım</h2>
-        </header>
-        <div id="features"></div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="others-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="others-title">Diğer projelerim</h2>
-          <a href="projects.html">Bütün projeler</a>
-        </header>
-        <div class="card-grid" id="other-projects"></div>
+        <div class="hero-map" id="island">
+          <noscript><p>Ada JavaScript ile çizilir. Projeler sayfasına menüden ulaşabilirsiniz.</p></noscript>
+        </div>
+        <section class="stop-card" id="stop-card" aria-label="Seçili durak" hidden></section>
       </div>
     </section>
 
     <!-- Terminal: komutlar js/terminal.js içinde tanımlıdır -->
-    <section class="section section--tint terminal-section" aria-labelledby="terminal-title">
+    <section class="section terminal-section" aria-labelledby="terminal-title">
       <div class="container terminal-grid">
         <div>
-          <h2 id="terminal-title">Siteyi terminalden gez</h2>
+          <h2 id="terminal-title">Harita yerine komut mu?</h2>
           <p class="terminal-help">Bir komuta tıkla ya da kendin yaz. Tab tamamlar, yukarı ok önceki komutu getirir.</p>
           <ul class="command-list" id="command-list">
             <li><button type="button" data-command="ls">ls</button> <span>klasörde ne var, göster</span></li>

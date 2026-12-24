@@ -1,6 +1,6 @@
 /*
  * about.js — Hakkımda sayfası
- *  - Zaman çizelgesini data/data.json'daki projelerden, yeniden eskiye doğru oluşturur
+ *  - Zaman çizelgesini data/data.json'daki projelerden, adadaki yolla aynı sırada oluşturur
  */
 
 function createTimelineItem(project) {
@@ -26,10 +26,12 @@ async function loadTimeline() {
   try {
     const data = await loadPortfolioData();
     // "2026-10" biçimindeki tarihler metin olarak karşılaştırıldığında da doğru sıralanır
-    const projects = [...data.projects].sort((first, second) => second.start.localeCompare(first.start));
+    const projects = [...data.projects].sort((first, second) => first.start.localeCompare(second.start));
 
     const list = createElement("ol", "timeline");
     list.append(...projects.map(createTimelineItem));
+    // Yolun sonu: haritadaki gibi, henüz ulaşılmayan hedef
+    if (data.nextGoal) list.append(createElement("li", "timeline-item timeline-goal", data.nextGoal.name));
     container.setAttribute("aria-busy", "false");
     container.replaceChildren(list);
   } catch (error) {

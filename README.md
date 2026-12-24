@@ -8,18 +8,27 @@ Yazı tipleri Google Fonts'taki açık lisanslı `Commissioner` (sitenin tamamı
 
 ## Sitenin amacı
 
-Bilgisayar mühendisliği öğrencisi **Muhammet AK**'ın projelerini tek yerden tanıtmak. Site projeleri yalnızca anlatmaz, **ziyaretçinin denemesine açar**: beş projenin her birinin sayfada çalışan küçük bir denemesi vardır. Ziyaretçi ayrıca projeleri arayıp filtreleyebilir, favorilere ekleyebilir, siteyi terminalden komutla gezebilir ve iletişim formuyla mesaj hazırlayabilir.
+Bilgisayar mühendisliği öğrencisi **Muhammet AK**'ın projelerini tek yerden tanıtmak. Ana sayfada projelerden oluşan, döndürülebilen bir **ada** vardır: her tepe bir proje, tepenin yüksekliği projenin commit sayısıdır. Site projeleri yalnızca anlatmaz, **ziyaretçinin denemesine açar**: beş projenin her birinin sayfada çalışan küçük bir denemesi vardır. Ziyaretçi ayrıca projeleri arayıp filtreleyebilir, favorilere ekleyebilir, siteyi terminalden komutla gezebilir ve iletişim formuyla mesaj hazırlayabilir.
 
 ## Sayfalar
 
 | Sayfa | Dosya | İçerik |
 |---|---|---|
-| Ana sayfa | `index.html` | Gerçek ekran görüntülü tanıtım, üzerinde çalışılan iki proje, diğer projeler ve komutla gezilen terminal |
+| Ana sayfa | `index.html` | Projelerden oluşan etkileşimli ada, seçilen durağın kartı ve komutla gezilen terminal |
 | Projeler | `projects.html` | Arama, kategori ve favori filtresi; GitHub API'den canlı depo listesi ve dil dağılımı |
-| Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sayfa: sorun, çözüm, özellikler, projenin denemesi ve varsa büyütülebilen ekran görüntüleri; önceki / sonraki proje |
-| Hakkımda | `about.html` | Eğitim bilgileri, çalışılan konular, projelerde kullanılan dilleri gösteren matris, yetkinlikler, eğitimler, hedefler ve verilerden oluşturulan proje zaman çizelgesi |
+| Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sayfa: projenin adadaki yeri, sorun, çözüm, özellikler, projenin denemesi ve varsa büyütülebilen ekran görüntüleri; önceki / sonraki durak |
+| Hakkımda | `about.html` | Eğitim bilgileri, çalışılan konular, projelerde kullanılan dilleri gösteren matris, yetkinlikler, eğitimler, hedefler ve adadaki yolla aynı sırada, verilerden oluşturulan zaman çizelgesi |
 | İletişim | `contact.html` | Doğrulanan, taslağı saklanan ve mesajı e-posta uygulamasında hazır açan form |
 | Hata sayfası | `404.html` | Olmayan bir adrese gidilince GitHub Pages'in gösterdiği sayfa |
+
+### Proje adası
+
+Ada hazır bir resim değildir, `data/data.json` içindeki verilerden tarayıcıda çizilir (`js/terrain.js`, `js/island-map.js`).
+
+1. Her proje, zaman sırasına göre soldan sağa yerleştirilmiş bir tepedir. Tepenin yüksekliği commit sayısına eşittir. KodMentor ve Yerel LLM'in sayısı otomatik güncellendiği için bu tepeler yeni commit atıldıkça büyür.
+2. Arazinin yüksekliği bir ızgara üzerinde hesaplanır ve her 10 commit'te bir yatay kesilir. Kesimlerin sınırları (eş yükselti eğrileri) "marching squares" yöntemiyle bulunur.
+3. Kesimler alttan üste, kâğıt katmanlar gibi `<canvas>` üzerine boyanır. Katmanlar yatay olduğu için adayı döndürürken eğriler yeniden hesaplanmaz, yalnızca çizim matrisi değişir.
+4. Duraklar gerçek HTML butonlarıdır. Ada fareyle ya da parmakla sürüklenerek, butonlarla ve klavyeyle kullanılabilir; aynı projelere liste olarak da ulaşılır.
 
 ### Denemeler
 
@@ -62,17 +71,19 @@ web-portfolyo/
 │   ├── main.js              # Ortak: menü, tema, veri çekme, durum kutuları, proje kartı, favoriler
 │   ├── xray.js              # Röntgen modu
 │   ├── word-model.js        # Küçük dil modeli: sayma ve olasılık hesabı
-│   ├── home.js              # Ana sayfa: öne çıkan projeler ve diğer projelerin listesi
+│   ├── terrain.js           # Proje adasının arazisi: yükseklik ve eş yükselti hesabı
+│   ├── island-map.js        # Adanın çizimi, döndürülmesi ve duraklar
+│   ├── home.js              # Ana sayfa: ada ve seçilen durağın kartı
 │   ├── demos/               # Proje denemeleri: memory, writer, debugger, tree, cipher ve listesi (index.js)
 │   ├── terminal.js          # Ana sayfadaki terminal
 │   ├── projects.js          # Arama, filtreleme ve GitHub API
 │   ├── project-detail.js    # Proje detay sayfası
 │   ├── lightbox.js          # Ekran görüntüsünü sayfada büyütür; boşluğa tıklayınca kapanır
-│   ├── about.js             # Zaman çizelgesi
+│   ├── about.js             # Zaman çizelgesi (adadaki yol)
 │   ├── matrix.js            # Proje / dil matrisi
 │   └── contact.js           # Form doğrulama ve taslak
 ├── data/
-│   ├── data.json            # Projeler, diller ve dil modelinin cümleleri (fetch ile okunur)
+│   ├── data.json            # Projeler, adadaki yerleri, diller ve dil modelinin cümleleri (fetch ile okunur)
 │   └── data.js              # data.json'ın kopyası; site sunucusuz açıldığında yedek olarak kullanılır
 ├── fonts/                   # Anybody ve Commissioner yazı tipleri ile lisansları (SIL Open Font License)
 ├── img/                     # Favicon, proje çizimleri ve gerçek ekran görüntüleri; screenshots/ bu README içindir
@@ -95,7 +106,7 @@ flowchart LR
 
 1. Tarayıcı `muhammetak-ceng.github.io` adını DNS ile GitHub Pages sunucularının IP adresine çevirir.
 2. HTTPS ile `index.html` istenir; ardından içindeki CSS, JavaScript ve görseller ayrı isteklerle gelir.
-3. `js/main.js`, `data/data.json` dosyasını `fetch` ile ister ve gelen JSON'dan proje bölümlerini ve kartlarını oluşturur. Yanıt başarısızsa (`response.ok`) `data/data.js` içindeki yedek veri kullanılır; o da yoksa hata kutusu ve "Tekrar dene" butonu gösterilir.
+3. `js/main.js`, `data/data.json` dosyasını `fetch` ile ister ve gelen JSON'dan adayı, proje kartlarını ve sayfalarını oluşturur. Yanıt başarısızsa (`response.ok`) `data/data.js` içindeki yedek veri kullanılır; o da yoksa hata kutusu ve "Tekrar dene" butonu gösterilir.
 4. Projeler sayfası ayrıca GitHub REST API'ye istek atar. Bu, sitenin sunucusundan bağımsız ikinci bir sunucudur.
 
 Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır ve kullanıcı hesabı gerektirmez. Kişisel tercihler (tema, favoriler, form taslağı) sunucuya gönderilmez, ziyaretçinin tarayıcısında kalır.
@@ -106,22 +117,22 @@ Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır v
 | Gereksinim | Konum |
 |---|---|
 | En az 3 ayrı sayfa | 5 sayfa ve hata sayfası `404.html` (yukarıdaki tablo) |
-| Ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (`index.html` 26) |
-| Anlamsal etiketler | `header` (`index.html` 22), `nav` (26), `main` (44), `section` (45), `footer` (125); `article` (`about.html` 74); `search` (`projects.html` 56) |
+| Ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (`index.html` 28) |
+| Anlamsal etiketler | `header` (`index.html` 24), `nav` (28), `main` (46), `section` (48), `footer` (105); `article` (`about.html` 74); `search` (`projects.html` 56) |
 | `meta viewport` | Her sayfada 5. satır |
 | Doğrulama nitelikli form | `contact.html` 64: `required`, `type="email"`, `minlength`, `maxlength` |
-| Anlamlı `alt` metni | `index.html` 61–62, `about.html` 75; proje görselleri için `data/data.json` içindeki `imageAlt` ve `alt` |
+| Anlamlı `alt` metni | `about.html` 75; proje görselleri için `data/data.json` içindeki `imageAlt` ve `alt` |
 
 ### CSS (`css/style.css`)
 | Gereksinim | Satır |
 |---|---|
-| CSS değişkenleri | `:root` 57, koyu tema `html.dark` 99, proje tonları `.project-color` 657 |
-| Flexbox | `.header-inner` 360, `.candidates` 607, `.toolbar` 1393 |
-| CSS Grid | `.hero-grid` 506, `.feature` 712, `.project-card` 1295, `.memory-cells` 903, `.contact-grid` 1944 |
-| Mobilde açılıp kapanan menü | `.main-nav` 386, `.main-nav.is-open` 398 |
-| Medya sorguları | `640px` 2253, `768px` 2273, `1024px` 2340 |
-| Geçiş ve animasyon | `transition` 299, `@view-transition` 2204, `@keyframes settle` 2209, `@keyframes spin` 2216, `@keyframes appear` 2222, `@keyframes pop` 2228; hareket azaltma tercihi `prefers-reduced-motion` 2235 |
-| `:hover` ve `:focus` | `:focus-visible` 221, `.btn-primary:hover` 308, `.form-control:focus` 2004 |
+| CSS değişkenleri | `:root` 58, koyu tema `html.dark` 109, proje tonları `.project-color` 829 |
+| Flexbox | `.header-inner` 383, `.stop-actions` 700, `.candidates` 779, `.toolbar` 1540 |
+| CSS Grid | `.hero-grid` 531, `.detail-top-grid` 1696, `.project-card` 1442, `.memory-cells` 1050, `.contact-grid` 2161 |
+| Mobilde açılıp kapanan menü | `.main-nav` 409, `.main-nav.is-open` 421 |
+| Medya sorguları | `640px` 2470, `768px` 2490, `1024px` 2579 |
+| Geçiş ve animasyon | `transition` 322, `@view-transition` 2421, `@keyframes settle` 2426, `@keyframes spin` 2433, `@keyframes appear` 2439, `@keyframes pop` 2445; hareket azaltma tercihi `prefers-reduced-motion` 2452 |
+| `:hover` ve `:focus` | `:focus-visible` 239, `.btn-primary:hover` 331, `.form-control:focus` 2221 |
 
 ### Duyarlı düzen
 
@@ -129,25 +140,25 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 
 | Genişlik | Düzen |
 |---|---|
-| 640 px altı | Tek sütun, hamburger menü; geniş B+ ağacı kendi alanında yana kaydırılır |
-| 640 px ve üzeri | Proje listesinde görsel ve yazı yan yana; form ve şifreleme alanları iki sütun |
-| 768 px ve üzeri | Yatay menü; öne çıkan projelerde görüntü ve yazı, denemelerde ayarlar ve sonuç yan yana |
-| 1024 px ve üzeri | Ana sayfa girişi, terminal, proje detayı ve iletişim iki sütun |
+| 640 px altı | Tek sütun, hamburger menü; adada etiketler numaraya küçülür, B+ ağacı kendi alanında yana kaydırılır |
+| 640 px ve üzeri | Proje listesinde ve durak kartında görsel ile yazı yan yana; form ve şifreleme alanları iki sütun |
+| 768 px ve üzeri | Yatay menü; denemelerde ayarlar ve sonuç yan yana |
+| 1024 px ve üzeri | Ana sayfada kart solda, ada sağda; terminal, proje detayı ve iletişim iki sütun |
 
 ### Erişilebilirlik
 
 - **Yapı:** `lang="tr"`, her sayfada tek `h1`, sıralı başlıklar, etiketli bölgeler (`aria-labelledby`); kısa hata sayfası dışında her sayfada "İçeriğe geç" bağlantısı.
-- **Klavye:** Bütün işlemler klavyeyle yapılır, odak her zaman görünür (`:focus-visible`). Menü ve büyütülen ekran görüntüsü Escape ile kapanır, odak açıldığı yere döner. Hatalı formda odak ilk hatalı alana gider.
+- **Klavye:** Adadaki duraklar dahil bütün işlemler klavyeyle yapılır, odak her zaman görünür (`:focus-visible`). Menü ve büyütülen ekran görüntüsü Escape ile kapanır, odak açıldığı yere döner. Hatalı formda odak ilk hatalı alana gider.
 - **Ekran okuyucu:** Menü `aria-expanded`, filtreler ve favoriler `aria-pressed`, form hataları `aria-invalid` ve `aria-describedby`, denemelerin sonucu `role="status"` ile bildirilir.
-- **Renk ve hareket:** Metin renklerinin sayfa zeminleriyle kontrastı iki temada da en az 5,5:1'dir. Hareket azaltma tercihi olan kullanıcıda animasyonlar kapanır.
+- **Renk ve hareket:** Metin renklerinin sayfa zeminleriyle kontrastı iki temada da en az 5,4:1'dir. Hareket azaltma tercihi olan kullanıcıda animasyonlar kapanır, ada dönmeden doğrudan yeni açısına geçer.
 - **Test:** axe-core 4.10 ile bütün sayfalar açık (1280 px) ve koyu (390 px) temada tarandı; ihlal kalmadı.
 
 ### JavaScript: DOM ve olaylar
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
-| 3+ farklı olay | `click` (`js/main.js` 299), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 344) |
-| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createFeature` (`js/home.js` 7), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 141), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
+| 3+ farklı olay | `click` (`js/main.js` 299), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 344), `pointermove` (`js/island-map.js` 277) |
+| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `renderStop` (`js/home.js` 24), `createIslandMap` (`js/island-map.js` 68), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 154), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
 | `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 258), `setupMobileNav` (`js/main.js` 288), `setActiveFilterButton` (`js/projects.js` 145), `toggleXray` (`js/xray.js` 87) |
 
@@ -229,15 +240,15 @@ Yerelde VS Code **Live Server** ile ya da `python -m http.server 5500` komutuyla
 
 ## Yapay zekâ / kaynak kullanım beyanı
 
-- **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımlarının HTML, CSS ve JavaScript kodu, proje denemeleri, dil modeli, terminal, proje / dil matrisi, proje detay sayfası, projelerin otomatik güncellenmesi, proje çizimleri, metin taslakları, hata sayfası, testler ve bu README. Son tasarımda `frontend-design` ve `modern-web-guidance` rehberlerinden yararlanıldı.
+- **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımlarının HTML, CSS ve JavaScript kodu, proje adası, proje denemeleri, dil modeli, terminal, proje / dil matrisi, proje detay sayfası, projelerin otomatik güncellenmesi, proje çizimleri, metin taslakları, hata sayfası, testler ve bu README. Tasarımda `frontend-design`, `frontend-ui-engineering` ve `modern-web-guidance` rehberlerinden yararlanıldı.
 - **Google Antigravity:** ilk sürümün kod incelemesi, erişilebilirlik ve duyarlı düzen düzeltmeleri; sonraki bir sürümde hata taraması.
-- **İncelenen siteler:** Son tasarımda yazı boyutları ve sadelik için bilinen kişisel siteler incelendi (leerob.com, brittanychiang.com, emilkowal.ski, taniarascia.com). Bu sitelerden kod, metin ya da görsel alınmadı.
+- **İncelenen siteler:** Yazı boyutları ve sadelik için bilinen kişisel siteler incelendi (leerob.com, brittanychiang.com, emilkowal.ski, taniarascia.com). Bu sitelerden kod, metin ya da görsel alınmadı.
 - **Yazı tipleri:** Google Fonts'taki `Commissioner` ve `Anybody` (SIL Open Font License; lisans metinleri `fonts/` klasöründe).
 
 **Benim yaptıklarım ve kararlarım:**
 
 - Konuyu ve sitenin terminal komutlarıyla (`cd`, `ls`, `cat`) gezilmesi fikrini ben belirledim.
-- Hazır bir portfolyoya benzemesini istemedim; tasarımı bu nedenle iki kez baştan yaptırdım. Son denemede girişi kalabalık, yazıları ve renkleri baskın buldum; sadeleştirttim ve gerçek ekran görüntüleri koydurdum. Büyütülen görüntünün boşluğa tıklayınca kapanmasını da ben istedim.
+- Hazır bir portfolyoya benzemesini istemedim; tasarımı bu nedenle birkaç kez baştan yaptırdım. Bir denemede girişi kalabalık, yazıları ve renkleri baskın buldum; sadeleştirttim ve gerçek ekran görüntüleri koydurdum. Sonra belli kalıplara benzemeyen, etkileşimli ama göz yormayan bir site istedim; proje adası bunun üzerine tasarlandı. Büyütülen görüntünün boşluğa tıklayınca kapanmasını da ben istedim.
 - Projeler sayfasının GitHub hesabıma bağlanmasını istedim: herkese açık depolarım ve kullanılan diller GitHub API'den canlı gelir. Commit listesi gibi gereksiz bulduğum kısımları çıkarttım.
 - Tanıtılan projeleri, eğitim bilgilerimi ve Hakkımda sayfasının içeriğini ben sağladım.
 - Ara sürümleri deneyip beğenmediğim yerleri (ilk terminal komutları, Hakkımda metni, logo) değiştirttim; telefonda fark ettiğim terminal kaydırma sorununu düzelttirdim.

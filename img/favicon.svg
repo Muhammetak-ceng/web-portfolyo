@@ -1,16 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-  <!-- Hakkımda sayfasındaki proje / dil matrisinin karelerinden oluşan M harfi -->
-  <rect x="0.5" y="0.5" width="2.8" height="2.8" fill="#2a8a8f"/>
-  <rect x="12.5" y="0.5" width="2.8" height="2.8" fill="#2a8a8f"/>
-  <rect x="0.5" y="3.5" width="2.8" height="2.8" fill="#2a8a8f"/>
-  <rect x="3.5" y="3.5" width="2.8" height="2.8" fill="#2a8a8f"/>
-  <rect x="9.5" y="3.5" width="2.8" height="2.8" fill="#2a8a8f"/>
-  <rect x="12.5" y="3.5" width="2.8" height="2.8" fill="#2a8a8f"/>
-  <rect x="0.5" y="6.5" width="2.8" height="2.8" fill="#2a8a8f"/>
-  <rect x="6.5" y="6.5" width="2.8" height="2.8" fill="#e2a93b"/>
-  <rect x="12.5" y="6.5" width="2.8" height="2.8" fill="#2a8a8f"/>
-  <rect x="0.5" y="9.5" width="2.8" height="2.8" fill="#2a8a8f"/>
-  <rect x="12.5" y="9.5" width="2.8" height="2.8" fill="#2a8a8f"/>
-  <rect x="0.5" y="12.5" width="2.8" height="2.8" fill="#2a8a8f"/>
-  <rect x="12.5" y="12.5" width="2.8" height="2.8" fill="#2a8a8f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Proje adasının iki tepesinden oluşan M harfi; açık çizgiler kâğıt katmanların kenarları -->
+  <path d="M1 28 8 5h5l3 9 3-9h5l7 23h-7L20.500 16 17.500 24h-3L11.500 16 8 28Z" fill="#3f8064"/>
+  <path d="M4.600 16.200h6.700M20.700 16.200h6.700M6.900 9.800h7.400M17.700 9.800h7.400M2.800 22.400h6.600M22.600 22.400h6.600" stroke="#f4efda" stroke-width="1.300"/>
 </svg>
