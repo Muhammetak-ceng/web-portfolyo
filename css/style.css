@@ -1,67 +1,103 @@
 /* =========================================================
-   Muhammet AK portfolyo — tek harici stil dosyası
-   Renkler makine öğrenmesindeki ısı haritalarından gelir: koyu orta nokta, soğuk uç mavi, sıcak uç turuncu.
-   İçindekiler:
-   1. CSS değişkenleri (açık / koyu tema)
-   2. Sıfırlama ve temel stiller
-   3. Yardımcı sınıflar ve butonlar
-   4. Üst bilgi (header) ve gezinme menüsü
-   5. Ana sayfa: giriş ve proje / dil matrisi
-   6. Ana sayfa: terminal ve çağrı
-   7. Proje kartları ve araç çubuğu
-   8. Durum kutuları (yükleniyor / hata / boş)
-   9. GitHub bölümü
-   10. Proje detay sayfası
-   11. Hakkımda sayfası
-   12. İletişim sayfası ve form
-   13. Alt bilgi (footer)
-   14. Animasyonlar ve sayfa geçişleri
-   15. Medya sorguları (tablet / masaüstü)
+   style.css — Sitenin tek stil dosyası
+   Fikir: projeler anlatılmaz, denenir. Her projenin bir rengi vardır (.project-color);
+   ana sayfadaki bölüm, proje kartı ve detay sayfası aynı rengi kullanır.
+   Yazı tipi Anybody'nin genişliği ve kalınlığı ayrı ayrı değişir; girişte bir kelimenin
+   ne kadar geniş olduğu, dil modelinin o kelimeden ne kadar emin olduğunu gösterir.
+
+   1. Yazı tipleri ve değişkenler   2. Temel stiller   3. Yardımcı sınıflar ve butonlar
+   4. Üst bilgi     5. Giriş (dil modeli)   6. Denenebilir projeler
+   7. Denemeler     8. Terminal ve çağrı    9. Kartlar ve araç çubuğu
+   10. Durum kutuları ve GitHub   11. Proje detayı   12. Hakkımda
+   13. İletişim     14. Alt bilgi   15. Röntgen modu
+   16. Animasyonlar 17. Medya sorguları
    ========================================================= */
 
-/* ---------- 1. CSS değişkenleri ---------- */
+/* ---------- 1. Yazı tipleri ve CSS değişkenleri ---------- */
+/* Fontlar projenin içindedir; site internet olmadan da aynı görünür. latin-ext: ğ, ş, ı, İ */
+@font-face {
+  font-family: "Anybody";
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+  src: url("../fonts/anybody-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Anybody";
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+  src: url("../fonts/anybody-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Commissioner";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/commissioner-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Commissioner";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/commissioner-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Bellek karelerinin dolma oranı; tanımlı olduğu için geçişle değişebilir */
+@property --fill {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 :root {
   color-scheme: light;
 
-  --bg: #eceef1;
-  --tint: #dfe3e8;
-  --surface: #f8f9fa;
-  --text: #1b1b1f;
-  --text-muted: #51565f;
-  --line: #c0c6ce;
+  --bg: #ffffff;
+  --tint: #edf2f1;
+  --surface: #ffffff;
+  --text: #14201f;
+  --text-muted: #4b5957;
+  --line: #c3cecc;
+  --link: #0b5c66;
 
-  --cold: #1f5f8b;
-  --hot: #b23a1e;
+  /* Bir renk alanının zemini, üstündeki yazı ve vurgu (buton, dolu kare) */
+  --field: #ffd12f;
+  --on-field: #14201f;
+  --accent: #14201f;
   --on-accent: #ffffff;
-  --focus: #b23a1e;
 
-  /* Isı haritası kareleri: kullanılmadı, yardımcı dil, ana dil */
-  --heat-0: #d3d8df;
-  --heat-1: #6fb1d2;
-  --heat-2: #e0592f;
+  --ink: #14201f;
+  --yellow: #ffd12f;
+  --coral: #ff7a59;
+  --mint: #8fe0b6;
 
-  /* Terminal her iki temada da koyu kalır */
-  --terminal-bg: #1b1b1f;
-  --terminal-text: #eceef1;
-  --terminal-line: #3a3b42;
-  --terminal-cold: #8ccbe8;
-  --terminal-hot: #ffa477;
+  --heat-0: #d7dfdd;
+  --heat-1: #1f4bd8;
+  --heat-2: #f4532e;
 
-  --color-success: #1f5f8b;
+  --color-success: #0b5c66;
   --color-error: #b3261e;
 
   --font-body: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-heading: "Martian Mono", Consolas, monospace;
-  --font-mono: "Martian Mono", Consolas, Menlo, monospace;
+  --font-display: "Anybody", "Arial Black", system-ui, sans-serif;
+  --font-code: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
 
-  --radius: 3px;
+  --radius: 10px;
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 1.5rem;
   --space-lg: 2.5rem;
   --space-xl: 4rem;
+  --space-band: clamp(3.5rem, 8vw, 6.5rem);
 
-  --container-width: 1180px;
+  --container-width: 1240px;
   --header-height: 68px;
   --transition: 200ms ease;
 }
@@ -70,26 +106,25 @@
 html.dark {
   color-scheme: dark;
 
-  --bg: #1b1b1f;
-  --tint: #232429;
-  --surface: #26272d;
-  --text: #eceef1;
-  --text-muted: #a9afb9;
-  --line: #3d3f47;
+  --bg: #0c2529;
+  --tint: #11323a;
+  --surface: #163b44;
+  --text: #eef6f3;
+  --text-muted: #a9c1bf;
+  --line: #2f5760;
+  --link: #8fe0b6;
 
-  --cold: #8ccbe8;
-  --hot: #ff9566;
-  --on-accent: #1b1b1f;
-  --focus: #ffd9b8;
+  --field: #0c2529;
+  --on-field: #ffd12f;
+  --accent: #ffd12f;
+  --on-accent: #14201f;
 
-  --heat-0: #2c2d34;
-  --heat-1: #3d86ad;
-  --heat-2: #f0774a;
+  --heat-0: #1d4750;
+  --heat-1: #7f9dff;
+  --heat-2: #ff7a59;
 
-  --terminal-bg: #131316;
-
-  --color-success: #8ccbe8;
-  --color-error: #ff9c8f;
+  --color-success: #8fe0b6;
+  --color-error: #ffb0a3;
 }
 
 /* ---------- 2. Sıfırlama ve temel stiller ---------- */
@@ -125,27 +160,27 @@ main:focus {
 }
 
 h1,
-h2,
-h3 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-stretch: 87.5%;
-  line-height: 1.25;
+h2 {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 h1 {
-  font-size: clamp(1.75rem, 5vw, 2.9rem);
-  letter-spacing: -0.04em;
+  font-size: clamp(2.3rem, 7vw, 4.8rem);
 }
 
 h2 {
-  font-size: clamp(1.2rem, 2.8vw, 1.6rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
 }
 
 h3 {
-  font-size: 1.05rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
 }
 
 p {
@@ -159,19 +194,23 @@ img {
 }
 
 a {
-  color: var(--cold);
+  color: var(--link);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
 
 a:hover {
-  color: var(--hot);
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
 }
 
 ul,
 ol {
   list-style: none;
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
 }
 
 button,
@@ -186,9 +225,14 @@ button {
   cursor: pointer;
 }
 
-/* Klavye kullanıcıları için belirgin odak halkası */
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Klavye kullanıcıları için belirgin odak halkası; rengi bulunduğu alanın yazı rengidir */
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid currentColor;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -200,11 +244,7 @@ button {
 }
 
 .section {
-  padding-block: var(--space-xl);
-}
-
-.section--first {
-  padding-top: 0;
+  padding-block: var(--space-band);
 }
 
 .section--tint {
@@ -220,15 +260,17 @@ button {
   margin-bottom: var(--space-lg);
 }
 
+/* Projeler, Hakkımda ve İletişim sayfalarının renkli girişi */
 .page-intro {
-  padding-block: var(--space-xl) var(--space-lg);
+  padding-block: var(--space-lg) var(--space-xl);
+  background-color: var(--field);
+  color: var(--on-field);
 }
 
 .page-intro p {
-  max-width: 38rem;
-  margin-top: var(--space-sm);
-  font-size: 1.15rem;
-  color: var(--text-muted);
+  max-width: 40rem;
+  margin-top: var(--space-md);
+  font-size: 1.2rem;
 }
 
 .visually-hidden {
@@ -248,8 +290,8 @@ button {
   z-index: 200;
   padding: 0.65rem 1.1rem;
   border-radius: var(--radius);
-  background-color: var(--hot);
-  color: var(--on-accent);
+  background-color: var(--ink);
+  color: #ffffff;
   font-weight: 600;
 }
 
@@ -262,45 +304,66 @@ button {
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0.6rem 1.4rem;
-  border: 2px solid transparent;
+  padding: 0.6rem 1.3rem;
+  border: 2px solid var(--accent);
   border-radius: var(--radius);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.96);
 }
 
-.btn-primary {
-  background-color: var(--hot);
+.btn-primary,
+.btn-solid {
+  background-color: var(--accent);
   color: var(--on-accent);
 }
 
 .btn-primary:hover,
-.btn-primary:focus-visible {
-  background-color: var(--text);
-  color: var(--bg);
+.btn-solid:hover:not(:disabled) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
-.btn-outline {
-  border-color: var(--cold);
+.btn-outline,
+.btn-line {
+  border-color: currentColor;
   background-color: transparent;
-  color: var(--cold);
+  color: inherit;
 }
 
 .btn-outline:hover,
-.btn-outline:focus-visible {
-  background-color: var(--cold);
-  color: var(--bg);
+.btn-line:hover:not(:disabled) {
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 .btn-sm {
   min-height: 44px;
   padding: 0.4rem 1rem;
+}
+
+.btn-large {
+  min-height: 72px;
+  padding: 0.8rem 2rem;
+  font-size: 1.3rem;
+}
+
+/* Bağlantı gibi görünen buton */
+.link-button {
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.link-button:hover {
+  text-decoration-thickness: 3px;
 }
 
 /* ---------- 4. Üst bilgi ve gezinme ---------- */
@@ -309,13 +372,14 @@ button {
   top: 0;
   z-index: 100;
   height: var(--header-height);
-  background-color: var(--bg);
-  border-bottom: 1px solid transparent;
+  background-color: var(--field);
+  color: var(--on-field);
+  border-bottom: 2px solid transparent;
   transition: border-color var(--transition);
 }
 
 .site-header.is-scrolled {
-  border-bottom-color: var(--line);
+  border-bottom-color: currentColor;
 }
 
 .header-inner {
@@ -331,18 +395,17 @@ button {
   align-items: center;
   flex-shrink: 0;
   gap: clamp(0.3rem, 2vw, 0.6rem);
-  font-family: var(--font-heading);
-  font-size: clamp(0.78rem, 4vw, 1.05rem);
-  font-weight: 700;
-  font-stretch: 87.5%;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 4.2vw, 1.2rem);
+  font-weight: 800;
+  font-stretch: 100%;
   white-space: nowrap;
-  color: var(--text);
+  color: inherit;
   text-decoration: none;
 }
 
 .logo img {
-  width: clamp(18px, 6vw, 28px);
+  width: clamp(20px, 6vw, 28px);
   height: auto;
 }
 
@@ -355,14 +418,14 @@ button {
   max-height: 0;
   overflow: hidden;
   visibility: hidden;
-  background-color: var(--surface);
+  background-color: var(--field);
   transition: max-height 300ms ease, visibility 300ms;
 }
 
 .main-nav.is-open {
   max-height: 360px;
   visibility: visible;
-  border-bottom: 1px solid var(--line);
+  border-block: 2px solid currentColor;
 }
 
 .nav-list {
@@ -374,18 +437,21 @@ button {
 .nav-link {
   display: block;
   padding: 0.75rem 0;
-  font-weight: 500;
-  color: var(--text);
+  font-weight: 600;
+  color: inherit;
   text-decoration: none;
 }
 
 .nav-link:hover {
-  color: var(--hot);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 .nav-link[aria-current="page"] {
   font-weight: 700;
-  color: var(--hot);
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.35em;
 }
 
 .header-actions {
@@ -397,15 +463,16 @@ button {
 .theme-toggle,
 .nav-toggle {
   min-height: 44px;
-  border: 1px solid var(--line);
+  border: 2px solid currentColor;
   border-radius: var(--radius);
   background-color: transparent;
-  transition: border-color var(--transition);
+  transition: background-color var(--transition);
 }
 
 .theme-toggle {
   padding-inline: clamp(0.4rem, 3vw, 0.9rem);
   font-size: clamp(0.85rem, 4vw, 0.95rem);
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -417,7 +484,7 @@ button {
 
 .theme-toggle:hover,
 .nav-toggle:hover {
-  border-color: var(--text);
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 /* Hamburger simgesi: tek span + iki sözde öğe */
@@ -427,8 +494,8 @@ button {
   display: block;
   width: 20px;
   height: 2px;
-  background-color: var(--text);
-  transition: transform var(--transition), background-color var(--transition);
+  background-color: currentColor;
+  transition: transform var(--transition);
 }
 
 .hamburger {
@@ -462,118 +529,682 @@ button {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-/* ---------- 5. Ana sayfa: giriş ve proje / dil matrisi ---------- */
-.intro {
-  padding-block: var(--space-xl);
+/* ---------- 5. Giriş: cümleyi yazan dil modeli ---------- */
+.hero {
+  padding-block: clamp(1rem, 3vw, 2.5rem) var(--space-xl);
+  background-color: var(--field);
+  color: var(--on-field);
 }
 
-.intro-grid,
+/* Başlık ve modelin cümlesi tek bir paragraf gibi akar */
+.writer {
+  min-height: 5.4em;
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 5.5vw, 4.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.writer h1,
+.writer p {
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-wrap: wrap;
+}
+
+.writer h1 {
+  font-stretch: 125%;
+  font-weight: 900;
+}
+
+/* Olasılık js/home.js'ten gelir: emin olunan kelime geniş ve kalın, olunmayan dar ve ince */
+.writer-word,
+.candidate-word {
+  font-stretch: var(--word-width);
+  font-weight: var(--word-weight);
+}
+
+/* Küçük boyda okunabilsin diye seçenekler cümledeki kadar incelmez */
+.candidate-word {
+  font-stretch: max(var(--word-width), 80%);
+  font-weight: max(var(--word-weight), 560);
+}
+
+.writer-word {
+  animation: settle 380ms ease-out;
+}
+
+/* Yazım imleci */
+#writer-text::after {
+  content: "";
+  display: inline-block;
+  width: 0.09em;
+  height: 0.8em;
+  margin-left: 0.12em;
+  vertical-align: -0.06em;
+  background-color: currentColor;
+}
+
+.writer-panel {
+  display: grid;
+  gap: var(--space-md) var(--space-lg);
+  padding-block: var(--space-md);
+}
+
+.writer-panel[hidden] {
+  display: none;
+}
+
+.writer-question {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.candidates {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.5rem;
+  min-height: 7.2rem;
+}
+
+/* Arka plandaki dolgu, kelimenin olasılığı kadardır */
+.candidate {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, currentColor 20%, transparent) var(--share, 0%),
+    transparent var(--share, 0%)
+  );
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  transition: transform var(--transition);
+}
+
+.candidate:hover {
+  transform: translateY(-3px);
+}
+
+.candidate-percent {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.writer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.writer-controls .demo-field {
+  flex: 1 1 11rem;
+}
+
+.hero-foot {
+  display: grid;
+  gap: var(--space-sm) var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: 2px solid currentColor;
+}
+
+.hero-foot p {
+  max-width: 44rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.hero-foot .hero-note {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.hero-foot a {
+  color: inherit;
+}
+
+/* ---------- 6. Denenebilir projeler ---------- */
+/* Her projenin rengi: ana sayfa bölümü, kart ve detay sayfası bu sınıfı kullanır */
+.project-color {
+  background-color: var(--field);
+  color: var(--on-field);
+}
+
+.project-color a:not(.btn) {
+  color: inherit;
+}
+
+.project-color--yerel-llm {
+  --field: #1f4bd8;
+  --on-field: #ffffff;
+  --accent: #ffd12f;
+  --on-accent: #14201f;
+}
+
+.project-color--kodmentor {
+  --field: #ff7a59;
+  --on-field: #14201f;
+  --accent: #14201f;
+  --on-accent: #ffffff;
+}
+
+.project-color--tarif-maliyet {
+  --field: #8fe0b6;
+  --on-field: #14201f;
+  --accent: #14201f;
+  --on-accent: #ffffff;
+}
+
+.project-color--sifre-yoneticisi {
+  --field: #ffb3d4;
+  --on-field: #14201f;
+  --accent: #14201f;
+  --on-accent: #ffffff;
+}
+
+.project-color--web-portfolyo {
+  --field: #0b3d45;
+  --on-field: #ffffff;
+  --accent: #ffd12f;
+  --on-accent: #14201f;
+}
+
+/* Koyu temada aynı renklerin gece tonu */
+html.dark .project-color--yerel-llm {
+  --field: #15308a;
+  --on-field: #e6ecff;
+}
+
+html.dark .project-color--kodmentor {
+  --field: #64230f;
+  --on-field: #ffdccf;
+  --accent: #ff7a59;
+  --on-accent: #14201f;
+}
+
+html.dark .project-color--tarif-maliyet {
+  --field: #0f4c36;
+  --on-field: #cbf6df;
+  --accent: #8fe0b6;
+  --on-accent: #14201f;
+}
+
+html.dark .project-color--sifre-yoneticisi {
+  --field: #611d40;
+  --on-field: #ffdeeb;
+  --accent: #ffb3d4;
+  --on-accent: #14201f;
+}
+
+html.dark .project-color--web-portfolyo {
+  --field: #06181b;
+  --on-field: #e7f4f1;
+}
+
+.exhibit {
+  padding-block: var(--space-band);
+}
+
+.exhibit-inner {
+  display: grid;
+  gap: var(--space-lg) var(--space-xl);
+}
+
+/* Izgara öğelerinin içeriği yüzünden taşmasını önler */
+.exhibit-inner > *,
+.terminal-grid > *,
+.about-topic > *,
+.contact-grid > *,
+.detail-body > *,
+.demo > * {
+  min-width: 0;
+}
+
+.exhibit-header h2 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+}
+
+.exhibit-text {
+  max-width: 38rem;
+  margin-block: var(--space-sm);
+  font-size: 1.15rem;
+}
+
+.exhibit-link {
+  font-weight: 700;
+}
+
+/* ---------- 7. Denemeler (js/demos/) ---------- */
+.demo {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.demo-controls {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.demo-field label,
+.demo-field legend,
+.tree-form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+.demo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.demo-message {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.demo-note {
+  max-width: 46rem;
+  font-size: 0.95rem;
+}
+
+.demo .form-control {
+  border: 2px solid currentColor;
+  background-color: transparent;
+}
+
+/* Kaydırma çubuğu: --progress değerini JavaScript günceller */
+.range {
+  width: 100%;
+  height: 44px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  background: linear-gradient(to right, currentColor var(--progress, 0%), transparent var(--progress, 0%));
+}
+
+.range::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  appearance: none;
+  border: 4px solid var(--field);
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--on-field);
+}
+
+.range::-moz-range-track {
+  height: 6px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+}
+
+.range::-moz-range-progress {
+  height: 10px;
+  border-radius: 5px;
+  background-color: currentColor;
+}
+
+.range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--field);
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--on-field);
+}
+
+.range-value {
+  font-weight: 700;
+}
+
+/* Bellek: her kare 1 GB, sütun sütun dolar */
+.choice-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.choice span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice input:checked + span {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid currentColor;
+  outline-color: var(--on-field);
+  outline-offset: 3px;
+}
+
+.memory-total {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 9vw, 6.4rem);
+  font-stretch: 130%;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.memory-result .demo-message {
+  min-height: 3.2em;
+  margin-top: 0.6rem;
+}
+
+.memory-banks {
+  --cell-gap: clamp(3px, 0.6vw, 8px);
+  --bank-gap: clamp(12px, 2.4vw, 32px);
+  display: grid;
+  grid-template-columns: calc((100% - var(--bank-gap) - 8 * var(--cell-gap)) / 5 + var(--cell-gap)) 1fr;
+  gap: var(--bank-gap);
+  align-items: end;
+}
+
+.memory-title {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.memory-cells {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  grid-template-rows: repeat(4, 1fr);
+  gap: var(--cell-gap);
+}
+
+.memory-cell {
+  --fill: 0;
+  aspect-ratio: 3 / 2;
+  border-radius: clamp(2px, 0.6vw, 8px);
+  background:
+    linear-gradient(to top, var(--accent) calc(var(--fill) * 100%), transparent calc(var(--fill) * 100%)),
+    color-mix(in srgb, var(--on-field) 18%, transparent);
+  transition: --fill 260ms ease calc(var(--order) * 9ms);
+}
+
+.demo-memory.is-over {
+  --accent: #ffc4b5;
+}
+
+/* KodMentor: satır satır çalışan program */
+.editor {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--ink);
+  color: #ffffff;
+}
+
+.code-lines {
+  min-height: 17.5rem;
+  padding-block: var(--space-sm);
+  font-family: var(--font-code);
+  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  counter-reset: line;
+}
+
+.code-line {
+  display: flex;
+  gap: var(--space-sm);
+  padding: 0.28rem var(--space-sm);
+  counter-increment: line;
+}
+
+.code-line::before {
+  content: counter(line);
+  width: 1.2em;
+  text-align: right;
+  opacity: 0.65;
+}
+
+.code-line code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+.code-line.is-new {
+  color: var(--mint);
+}
+
+.code-line.is-current {
+  background-color: var(--yellow);
+  color: var(--ink);
+}
+
+.code-line.is-wrong {
+  background-color: #ffffff;
+  color: #b3261e;
+  font-weight: 700;
+}
+
+.editor .demo-buttons {
+  --accent: #ffd12f;
+  --on-accent: #14201f;
+  padding: 0 var(--space-sm) var(--space-sm);
+}
+
+.debugger-side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+}
+
+.variables {
+  display: grid;
+  grid-template-columns: repeat(3, auto) 1fr;
+  gap: var(--space-xs) var(--space-md);
+}
+
+.variable dt {
+  font-size: 0.95rem;
+}
+
+.variable dd {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.mentor {
+  min-height: 5.5rem;
+  padding-top: var(--space-sm);
+  border-top: 2px solid currentColor;
+  font-size: 1.1rem;
+}
+
+.mentor dt {
+  font-weight: 700;
+}
+
+.mentor dd {
+  margin-bottom: 0.6rem;
+}
+
+.fix-box p {
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+/* B+ ağacı */
+.tree-form .form-control {
+  width: 7rem;
+}
+
+.tree-canvas {
+  min-height: 17rem;
+  overflow-x: auto;
+  padding-bottom: var(--space-xs);
+  scrollbar-color: currentColor transparent;
+}
+
+.tree-canvas svg {
+  display: block;
+  margin-inline: auto;
+}
+
+.demo-tree .demo-message {
+  min-height: 3.2em;
+}
+
+.tree-node rect {
+  fill: var(--accent);
+}
+
+.tree-node text {
+  fill: var(--on-accent);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tree-node--leaf rect {
+  fill: #ffffff;
+}
+
+.tree-node--leaf text {
+  fill: var(--ink);
+}
+
+.tree-node.is-on-path > rect:first-child {
+  stroke: var(--on-field);
+  stroke-width: 4;
+}
+
+.tree-node .tree-active {
+  fill: var(--yellow);
+}
+
+.tree-link {
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0.55;
+}
+
+.tree-link--leaf {
+  stroke-dasharray: 3 4;
+}
+
+.tree-link.is-on-path {
+  stroke-width: 5;
+  opacity: 1;
+}
+
+/* Şifreleme: her kutu bir bayt, dolgu baytın değeri */
+.bytes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.7rem, 1fr));
+  align-content: start;
+  gap: 4px;
+  min-height: 11.4rem;
+}
+
+.byte {
+  display: grid;
+  place-items: center;
+  height: 3.4rem;
+  border-radius: 5px;
+  background:
+    linear-gradient(
+      to top,
+      color-mix(in srgb, currentColor 26%, transparent) calc(var(--value) * 100%),
+      transparent calc(var(--value) * 100%)
+    ),
+    color-mix(in srgb, currentColor 7%, transparent);
+  font-family: var(--font-code);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.cipher-output .demo-message {
+  margin-top: 0.6rem;
+}
+
+.cipher-open .demo-buttons {
+  flex-wrap: nowrap;
+}
+
+.cipher-result {
+  min-height: 2.4em;
+  margin-top: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Röntgen denemesi */
+.demo-xray {
+  justify-items: start;
+}
+
+.xray-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-xl);
+}
+
+.xray-count {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.xray-count dd {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* ---------- 8. Ana sayfa: terminal ve çağrı ---------- */
+/* JavaScript kapalıysa terminal çalışmaz, gösterilmez */
+html:not(.js) .terminal-section {
+  display: none;
+}
+
 .terminal-grid {
   display: grid;
   gap: var(--space-lg);
   align-items: center;
-}
-
-/* Izgara öğelerinin içeriği yüzünden taşmasını önler */
-.intro-grid > *,
-.terminal-grid > *,
-.about-topic > *,
-.contact-grid > *,
-.detail-top > *,
-.detail-body > * {
-  min-width: 0;
-}
-
-.intro-text {
-  max-width: 34rem;
-  margin-block: var(--space-md);
-  font-size: 1.2rem;
-}
-
-.intro-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-}
-
-.matrix-table {
-  width: 100%;
-  table-layout: fixed;
-  border-spacing: 3px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-stretch: 75%;
-}
-
-.matrix-table thead td {
-  width: 8.2rem;
-}
-
-.matrix-language {
-  height: 6.4rem;
-  vertical-align: bottom;
-  font-weight: 400;
-  color: var(--text-muted);
-}
-
-/* Dil adları dar sütunlara sığsın diye dikey yazılır */
-.matrix-language span {
-  display: inline-block;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-
-.matrix-language.is-active {
-  color: var(--text);
-}
-
-.matrix-project {
-  padding-right: 0.5rem;
-  font-weight: 400;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.matrix-project a {
-  display: block;
-  padding-block: 0.35rem;
-}
-
-.matrix-cell {
-  position: relative;
-  height: 2.6rem;
-  background-color: var(--heat-0);
-  animation: heat-in 450ms ease backwards;
-  animation-delay: calc(var(--order) * 45ms);
-}
-
-.matrix-cell--1 {
-  background-color: var(--heat-1);
-}
-
-.matrix-cell--2 {
-  background-color: var(--heat-2);
-}
-
-.matrix-cell.is-active,
-.matrix-table tbody tr:hover .matrix-cell {
-  box-shadow: inset 0 0 0 2px var(--text-muted);
-}
-
-.matrix-table tbody tr .matrix-cell:hover {
-  box-shadow: inset 0 0 0 3px var(--text);
-}
-
-.matrix-description {
-  min-height: 3.2em;
-  margin-top: var(--space-xs);
-  color: var(--text-muted);
-}
-
-/* ---------- 6. Ana sayfa: terminal ve çağrı ---------- */
-/* JavaScript kapalıysa terminal çalışmaz, gösterilmez */
-html:not(.js) .terminal-section {
-  display: none;
 }
 
 .terminal-help {
@@ -593,11 +1224,11 @@ html:not(.js) .terminal-section {
   min-height: 40px;
   border: 0;
   background: none;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-stretch: 87.5%;
+  font-family: var(--font-code);
+  font-size: 1rem;
+  font-weight: 700;
   text-align: left;
-  color: var(--hot);
+  color: var(--link);
 }
 
 .command-list button:hover {
@@ -606,13 +1237,16 @@ html:not(.js) .terminal-section {
 }
 
 .terminal {
-  --focus: var(--terminal-hot);
+  --terminal-line: #3d4d4b;
   border-radius: var(--radius);
-  background-color: var(--terminal-bg);
-  color: var(--terminal-text);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-stretch: 87.5%;
+  background-color: var(--ink);
+  color: #ffffff;
+  font-family: var(--font-code);
+  font-size: 1rem;
+}
+
+html.dark .terminal {
+  background-color: #06181b;
 }
 
 .terminal-output {
@@ -630,7 +1264,7 @@ html:not(.js) .terminal-section {
 
 .terminal-echo {
   margin-top: 0.8rem;
-  color: var(--terminal-hot);
+  color: var(--yellow);
 }
 
 .terminal-echo:first-child {
@@ -653,7 +1287,7 @@ html:not(.js) .terminal-section {
 
 .terminal-folder {
   font-weight: 700;
-  color: var(--terminal-cold);
+  color: var(--mint);
 }
 
 .terminal-folder:hover,
@@ -663,7 +1297,7 @@ html:not(.js) .terminal-section {
 }
 
 .terminal-error {
-  color: #ff9c8f;
+  color: #ffb0a3;
 }
 
 .terminal-form {
@@ -671,15 +1305,15 @@ html:not(.js) .terminal-section {
   align-items: center;
   gap: 0.6rem;
   padding: 0 var(--space-sm);
-  border-top: 1px solid var(--terminal-line);
+  border-top: 2px solid var(--terminal-line);
 }
 
 .terminal-form:focus-within {
-  border-top-color: var(--terminal-hot);
+  border-top-color: var(--yellow);
 }
 
 .terminal-prompt {
-  color: var(--terminal-hot);
+  color: var(--yellow);
 }
 
 .terminal-form input {
@@ -689,11 +1323,16 @@ html:not(.js) .terminal-section {
   border: 0;
   background: none;
   font-size: 1rem;
-  caret-color: var(--terminal-hot);
+  caret-color: var(--yellow);
 }
 
 .terminal-form input:focus {
   outline: none;
+}
+
+.cta-section {
+  background-color: var(--field);
+  color: var(--on-field);
 }
 
 .cta {
@@ -704,11 +1343,15 @@ html:not(.js) .terminal-section {
   gap: var(--space-md);
 }
 
-/* ---------- 7. Proje kartları ve araç çubuğu ---------- */
-.card-grid,
-.featured-grid {
+.cta h2 {
+  max-width: 20ch;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+}
+
+/* ---------- 9. Proje kartları ve araç çubuğu ---------- */
+.card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
   gap: var(--space-md);
 }
 
@@ -717,15 +1360,14 @@ html:not(.js) .terminal-section {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background-color: var(--surface);
-  transition: border-color var(--transition);
+  border-radius: calc(var(--radius) * 1.6);
+  outline: 0 solid var(--text);
+  transition: outline-width var(--transition);
 }
 
 .project-card:hover,
 .project-card:focus-within {
-  border-color: var(--hot);
+  outline-width: 4px;
 }
 
 .project-image {
@@ -739,12 +1381,7 @@ html:not(.js) .terminal-section {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  padding: var(--space-md);
-}
-
-.project-meta,
-.project-description {
-  color: var(--text-muted);
+  padding: 0 var(--space-md) var(--space-md);
 }
 
 .project-meta,
@@ -753,15 +1390,17 @@ html:not(.js) .terminal-section {
 }
 
 .project-update {
-  color: var(--cold);
+  font-weight: 600;
 }
 
 .project-title {
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 .project-link {
-  color: var(--text);
   text-decoration: none;
 }
 
@@ -770,10 +1409,6 @@ html:not(.js) .terminal-section {
   content: "";
   position: absolute;
   inset: 0;
-}
-
-.project-card:hover .project-link {
-  color: var(--hot);
 }
 
 .project-footer {
@@ -790,8 +1425,7 @@ html:not(.js) .terminal-section {
   flex-wrap: wrap;
   gap: 0.15rem 0.9rem;
   font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--cold);
+  font-weight: 700;
 }
 
 /* z-index: buton, kartı kaplayan bağlantının üstünde kalır */
@@ -801,21 +1435,21 @@ html:not(.js) .terminal-section {
   flex-shrink: 0;
   min-height: 44px;
   padding: 0.3rem 0.9rem;
-  border: 1px solid var(--line);
+  border: 2px solid currentColor;
   border-radius: var(--radius);
-  background-color: var(--surface);
-  font-weight: 600;
-  transition: background-color var(--transition), border-color var(--transition);
+  background-color: transparent;
+  font-weight: 700;
+  transition: background-color var(--transition);
 }
 
 .fav-btn:hover {
-  border-color: var(--text);
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 .fav-btn.is-favorite {
-  border-color: var(--cold);
-  background-color: var(--cold);
-  color: var(--bg);
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--on-accent);
   animation: pop 250ms ease;
 }
 
@@ -830,7 +1464,7 @@ html:not(.js) .terminal-section {
 .search-field label {
   display: block;
   margin-bottom: 0.3rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .filter-group {
@@ -842,7 +1476,7 @@ html:not(.js) .terminal-section {
 .filter-btn {
   min-height: 48px;
   padding: 0.4rem 1rem;
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: var(--radius);
   background-color: transparent;
   font-weight: 600;
@@ -854,8 +1488,8 @@ html:not(.js) .terminal-section {
 }
 
 .filter-btn.is-active {
-  border-color: var(--cold);
-  background-color: var(--cold);
+  border-color: var(--text);
+  background-color: var(--text);
   color: var(--bg);
 }
 
@@ -868,9 +1502,9 @@ html:not(.js) .terminal-section {
 
 .checkbox-field input[type="checkbox"] {
   flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  accent-color: var(--cold);
+  width: 22px;
+  height: 22px;
+  accent-color: var(--link);
 }
 
 .checkbox-label {
@@ -882,7 +1516,7 @@ html:not(.js) .terminal-section {
   color: var(--text-muted);
 }
 
-/* ---------- 8. Durum kutuları ---------- */
+/* ---------- 10. Durum kutuları ve GitHub bölümü ---------- */
 .status-box,
 .empty-state {
   grid-column: 1 / -1;
@@ -900,21 +1534,25 @@ html:not(.js) .terminal-section {
 
 .status-box--error {
   padding-inline: var(--space-md);
-  border: 1px solid var(--color-error);
+  border: 2px solid var(--color-error);
   border-radius: var(--radius);
   color: var(--color-error);
+}
+
+#exhibits > .status-box {
+  width: min(100% - 2.5rem, var(--container-width));
+  margin: var(--space-xl) auto;
 }
 
 .spinner {
   width: 32px;
   height: 32px;
-  border: 3px solid var(--line);
-  border-top-color: var(--hot);
+  border: 4px solid var(--line);
+  border-top-color: var(--text);
   border-radius: 50%;
   animation: spin 800ms linear infinite;
 }
 
-/* ---------- 9. GitHub bölümü ---------- */
 .activity-grid {
   display: grid;
   gap: var(--space-lg);
@@ -928,7 +1566,7 @@ html:not(.js) .terminal-section {
   display: grid;
   gap: 0.1rem var(--space-md);
   padding-block: 0.8rem;
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--line);
 }
 
 .repo-meta,
@@ -946,10 +1584,10 @@ html:not(.js) .terminal-section {
 
 .language-bar {
   flex-shrink: 0;
-  height: 10px;
+  height: 18px;
   margin-top: 0.3rem;
-  border-radius: 2px;
-  background-color: var(--cold);
+  border-radius: 4px;
+  background-color: var(--heat-1);
 }
 
 /* Çubuğu kendi satırına iter */
@@ -964,40 +1602,31 @@ html:not(.js) .terminal-section {
 }
 
 .language-item:nth-child(2) .language-bar {
-  background-color: var(--hot);
+  background-color: var(--heat-2);
 }
 
 .language-item:nth-child(3) .language-bar {
   background-color: var(--text-muted);
 }
 
-/* ---------- 10. Proje detay sayfası ---------- */
-.detail-page {
-  padding-block: var(--space-lg) var(--space-xl);
+/* ---------- 11. Proje detay sayfası ---------- */
+.detail-top {
+  padding-block: var(--space-md) var(--space-band);
 }
 
 .back-link {
   margin-bottom: var(--space-md);
 }
 
-.detail-top,
-.detail-body {
-  display: grid;
-  gap: var(--space-lg);
-}
-
-.detail-top {
-  align-items: center;
-}
-
 .detail-meta {
   margin-bottom: var(--space-xs);
-  color: var(--text-muted);
+  font-weight: 600;
 }
 
 .detail-lead {
+  max-width: 44rem;
   margin-block: var(--space-sm) var(--space-md);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .detail-actions {
@@ -1011,23 +1640,33 @@ html:not(.js) .terminal-section {
   min-height: 48px;
 }
 
-.detail-note {
+.detail-demo {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 2px solid currentColor;
+}
+
+.detail-demo h2 {
+  margin-bottom: var(--space-lg);
+}
+
+.detail-content {
+  padding-block: var(--space-band);
+}
+
+.detail-content .detail-note {
   color: var(--text-muted);
 }
 
-.detail-cover {
-  width: 100%;
-  border-radius: var(--radius);
-}
-
 .detail-body {
-  margin-top: var(--space-xl);
+  display: grid;
+  gap: var(--space-lg);
 }
 
 .detail-story {
   display: grid;
   gap: var(--space-lg);
-  max-width: 42rem;
+  max-width: 44rem;
 }
 
 .detail-section h2 {
@@ -1035,8 +1674,8 @@ html:not(.js) .terminal-section {
 }
 
 .detail-list li {
-  padding-left: 1.4rem;
   position: relative;
+  padding-left: 1.6rem;
 }
 
 .detail-list li + li {
@@ -1047,11 +1686,11 @@ html:not(.js) .terminal-section {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.55em;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 2px;
-  background-color: var(--hot);
+  top: 0.45em;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+  background-color: var(--heat-1);
 }
 
 .detail-facts {
@@ -1069,41 +1708,12 @@ html:not(.js) .terminal-section {
 .detail-facts dd,
 .contact-info dd {
   margin-bottom: var(--space-sm);
-  font-weight: 600;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-.detail-pager {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-md);
-  margin-top: var(--space-xl);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--line);
-}
-
-.pager-link {
-  display: grid;
-  text-decoration: none;
-}
-
-.pager-link:last-child {
-  text-align: right;
-}
-
-.pager-label {
-  color: var(--text-muted);
-}
-
-.pager-title {
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-/* Tam genişlikteki bölümler: yetenekler ve ekran görüntüleri */
 .detail-wide {
-  margin-top: var(--space-xl);
+  margin-top: var(--space-band);
 }
 
 .detail-wide h2 {
@@ -1123,7 +1733,6 @@ html:not(.js) .terminal-section {
 
 .capability h3 {
   margin-bottom: 0.35rem;
-  font-size: 1rem;
 }
 
 .capability p {
@@ -1160,19 +1769,51 @@ html:not(.js) .terminal-section {
   color: var(--text-muted);
 }
 
-/* ---------- 11. Hakkımda sayfası ---------- */
+.detail-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-top: var(--space-band);
+  padding-top: var(--space-md);
+  border-top: 2px solid var(--line);
+}
+
+.pager-link {
+  display: grid;
+  text-decoration: none;
+}
+
+.pager-link:last-child {
+  text-align: right;
+}
+
+.pager-label {
+  color: var(--text-muted);
+}
+
+.pager-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.pager-link:hover .pager-title {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- 12. Hakkımda sayfası ---------- */
 .about-intro {
   display: grid;
   gap: var(--space-lg);
 }
 
-.about-facts dt {
-  color: var(--text-muted);
-}
-
 .about-facts dd {
   margin-bottom: var(--space-sm);
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 .about-topic {
@@ -1187,31 +1828,104 @@ html:not(.js) .terminal-section {
 
 .about-topic img {
   width: 100%;
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) * 1.6);
 }
 
 .about-topic h3 {
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
 }
 
 .about-topic p {
-  max-width: 40rem;
+  max-width: 42rem;
   margin-top: 0.75rem;
+}
+
+/* Proje / dil matrisi */
+.matrix {
+  margin-bottom: var(--space-lg);
+}
+
+.matrix-table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: clamp(2px, 0.5vw, 5px);
+  font-size: 0.95rem;
+}
+
+.matrix-table thead td {
+  width: clamp(6.6rem, 24vw, 14rem);
+}
+
+.matrix-language {
+  height: 6.4rem;
+  vertical-align: bottom;
+  font-weight: 600;
+}
+
+/* Dil adları dar sütunlara sığsın diye dikey yazılır */
+.matrix-language span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.matrix-project {
+  padding-right: 0.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.matrix-project a {
+  display: block;
+  padding-block: 0.35rem;
+}
+
+.matrix-cell {
+  height: 3.2rem;
+  border-radius: 5px;
+  background-color: var(--heat-0);
+}
+
+.matrix-cell--1 {
+  background-color: var(--heat-1);
+}
+
+.matrix-cell--2 {
+  background-color: var(--heat-2);
+}
+
+.matrix-cell.is-active,
+.matrix-table tbody tr:hover .matrix-cell {
+  box-shadow: inset 0 0 0 2px var(--text-muted);
+}
+
+.matrix-table tbody tr .matrix-cell:hover {
+  box-shadow: inset 0 0 0 4px var(--text);
+}
+
+.matrix-description {
+  min-height: 3.2em;
+  margin-top: var(--space-xs);
+  color: var(--text-muted);
 }
 
 .info-row {
   display: grid;
   gap: 0.25rem;
   padding-block: var(--space-sm);
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--line);
 }
 
 .info-row dt {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .info-row dd {
-  max-width: 42rem;
+  max-width: 44rem;
 }
 
 .about-columns {
@@ -1227,12 +1941,11 @@ html:not(.js) .terminal-section {
   display: grid;
   gap: 0.25rem var(--space-lg);
   padding-block: var(--space-md);
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--line);
 }
 
 .timeline-date {
-  font-weight: 600;
-  color: var(--hot);
+  font-weight: 700;
 }
 
 .timeline-title {
@@ -1240,25 +1953,25 @@ html:not(.js) .terminal-section {
 }
 
 .timeline-content p {
-  max-width: 40rem;
+  max-width: 42rem;
   color: var(--text-muted);
 }
 
-/* ---------- 12. İletişim sayfası ve form ---------- */
+/* ---------- 13. İletişim sayfası ve form ---------- */
 .contact-grid {
   display: grid;
   gap: var(--space-lg);
 }
 
-.contact-info h2 {
+.contact-info h2,
+.form-heading {
   margin-bottom: var(--space-sm);
 }
 
 .contact-form {
-  padding: var(--space-md);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background-color: var(--surface);
+  padding: clamp(1.1rem, 4vw, 2.5rem);
+  border-radius: calc(var(--radius) * 1.6);
+  background-color: var(--tint);
 }
 
 .form-intro {
@@ -1293,7 +2006,7 @@ html:not(.js) .terminal-section {
   width: 100%;
   min-height: 48px;
   padding: 0.65rem 0.9rem;
-  border: 1px solid var(--text-muted);
+  border: 2px solid var(--text-muted);
   border-radius: var(--radius);
   background-color: var(--surface);
   font-size: 1rem;
@@ -1306,8 +2019,8 @@ html:not(.js) .terminal-section {
 
 .form-control:focus {
   outline: 2px solid transparent;
-  border-color: var(--cold);
-  box-shadow: 0 0 0 3px var(--cold);
+  border-color: var(--link);
+  box-shadow: 0 0 0 3px var(--link);
 }
 
 .form-control::placeholder {
@@ -1380,40 +2093,148 @@ textarea.form-control {
   color: var(--color-error);
 }
 
-/* ---------- 13. Alt bilgi ---------- */
+/* ---------- 14. Alt bilgi ---------- */
 .site-footer {
-  padding-block: var(--space-md);
-  border-top: 1px solid var(--line);
-  color: var(--text-muted);
+  padding-block: var(--space-lg);
+  background-color: var(--ink);
+  color: #ffffff;
+}
+
+html.dark .site-footer {
+  background-color: #06181b;
+}
+
+.site-footer a {
+  color: inherit;
 }
 
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-xs) var(--space-md);
+  gap: var(--space-sm) var(--space-lg);
 }
 
 .footer-links {
   display: flex;
-  gap: var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
 }
 
-/* ---------- 14. Animasyonlar ve sayfa geçişleri ---------- */
+/* ---------- 15. Röntgen modu (js/xray.js) ---------- */
+.xray-layer {
+  --xray-tag: #00c2e0;
+  --xray-grid: #ff3d9a;
+  --xray-flex: #ffb000;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 150;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xray-box {
+  position: absolute;
+  border: 2px solid var(--xray-color);
+}
+
+.xray-box.is-fixed {
+  position: fixed;
+}
+
+.xray-box--tag {
+  --xray-color: var(--xray-tag);
+}
+
+.xray-box--grid {
+  --xray-color: var(--xray-grid);
+}
+
+.xray-box--flex {
+  --xray-color: var(--xray-flex);
+  border-style: dashed;
+}
+
+.xray-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 0.35rem;
+  background-color: var(--xray-color);
+  color: #000000;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.xray-box--grid > .xray-label {
+  right: 0;
+  left: auto;
+}
+
+.xray-bar {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 160;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem var(--space-md);
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 0.75rem var(--space-sm);
+  border-radius: var(--radius);
+  background-color: #000000;
+  color: #ffffff;
+  --accent: #ffffff;
+  --on-accent: #000000;
+}
+
+.xray-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem var(--space-sm);
+}
+
+.xray-key::before {
+  content: "";
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.4rem;
+  vertical-align: -0.1em;
+  background-color: #00c2e0;
+}
+
+.xray-key--grid::before {
+  background-color: #ff3d9a;
+}
+
+.xray-key--flex::before {
+  background-color: #ffb000;
+}
+
+/* ---------- 16. Animasyonlar ve sayfa geçişleri ---------- */
 /* Destekleyen tarayıcılarda sayfalar arası yumuşak geçiş */
 @view-transition {
   navigation: auto;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+/* Yeni kelime dar ve ince başlar, olasılığının gösterdiği genişliğe açılır */
+@keyframes settle {
+  from {
+    font-stretch: 50%;
+    font-weight: 200;
   }
 }
 
-@keyframes heat-in {
-  from {
-    background-color: var(--heat-0);
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -1435,23 +2256,28 @@ textarea.form-control {
     animation-delay: 0s !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* ---------- 15. Medya sorguları ---------- */
+/* ---------- 17. Medya sorguları ---------- */
 /* Tablet: 640px ve üzeri */
 @media (min-width: 640px) {
   .form-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .contact-form {
-    padding: var(--space-lg);
-  }
-
   .timeline-item {
     grid-template-columns: 13rem 1fr;
+  }
+
+  .demo-cipher .demo-controls {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .choice-row {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -1470,6 +2296,27 @@ textarea.form-control {
   .about-topic {
     grid-template-columns: 2fr 3fr;
     gap: var(--space-lg);
+  }
+
+  .hero-foot,
+  .demo-memory {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-lg);
+  }
+
+  .demo-memory > .memory-banks,
+  .demo-memory > .demo-note,
+  .demo-debugger > .demo-note {
+    grid-column: 1 / -1;
+  }
+
+  .demo-debugger {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+
+  .mentor {
+    min-height: 11rem;
   }
 
   .nav-toggle {
@@ -1493,55 +2340,72 @@ textarea.form-control {
 
   .nav-link {
     padding: 0.5rem 0;
-    border-bottom: 2px solid transparent;
-  }
-
-  .nav-link[aria-current="page"] {
-    border-bottom-color: var(--hot);
-  }
-
-  /* Ana sayfada ilk proje geniş, diğer ikisi yan yana */
-  .featured-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .project-card--lead {
-    grid-column: 1 / -1;
-    flex-direction: row;
-  }
-
-  .project-card--lead .project-image {
-    width: 55%;
-  }
-
-  .project-card--lead .project-title {
-    font-size: 1.6rem;
   }
 }
 
 /* Masaüstü: 1024px ve üzeri */
 @media (min-width: 1024px) {
   .about-intro {
-    grid-template-columns: 1fr 20rem;
+    grid-template-columns: 1fr 21rem;
     gap: var(--space-xl);
   }
 
-  .section {
-    padding-block: 5.5rem;
+  .writer-panel {
+    grid-template-columns: 1fr 22rem;
   }
 
-  .section--first {
-    padding-top: 0;
+  .candidates {
+    min-height: 3.6rem;
   }
 
-  .intro {
-    padding-block: 5.5rem;
-  }
-
-  .intro-grid,
-  .detail-top {
+  /* Başlık solda, açıklama sağda */
+  .exhibit-header {
+    display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--space-xl);
+    grid-template-rows: auto 1fr;
+    gap: 0 var(--space-xl);
+    align-items: start;
+  }
+
+  .exhibit-header h2 {
+    grid-row: 1 / 3;
+  }
+
+  /* Denemenin sütunları, üstündeki başlık ve açıklamayla aynı hizadadır */
+  .demo-memory,
+  .demo-debugger,
+  .demo-tree {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-xl);
+  }
+
+  .demo-tree {
+    align-items: end;
+  }
+
+  .demo-tree > .tree-canvas {
+    grid-column: 1 / -1;
+  }
+
+  .exhibit-text {
+    margin-top: 0;
+  }
+
+  /* Şifreleme ve röntgen denemelerinde açıklama ile deneme yan yana durur */
+  .exhibit.project-color--sifre-yoneticisi .exhibit-inner,
+  .exhibit.project-color--web-portfolyo .exhibit-inner {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+
+  .exhibit.project-color--sifre-yoneticisi .exhibit-header,
+  .exhibit.project-color--web-portfolyo .exhibit-header {
+    display: block;
+  }
+
+  .exhibit.project-color--sifre-yoneticisi .exhibit-text,
+  .exhibit.project-color--web-portfolyo .exhibit-text {
+    margin-top: var(--space-sm);
   }
 
   .terminal-grid {
@@ -1559,6 +2423,19 @@ textarea.form-control {
     flex: 1;
   }
 
+  /* Beş proje görünürken üstte iki geniş, altta üç kart; satırda boşluk kalmaz */
+  .card-grid:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .card-grid:has(> :nth-child(5):last-child) > * {
+    grid-column: span 2;
+  }
+
+  .card-grid:has(> :nth-child(5):last-child) > :nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
   .activity-grid {
     grid-template-columns: 1.6fr 1fr;
     gap: var(--space-xl);
@@ -1566,6 +2443,7 @@ textarea.form-control {
 
   .detail-body {
     grid-template-columns: 1fr 20rem;
+    gap: var(--space-xl);
   }
 
   .contact-grid {

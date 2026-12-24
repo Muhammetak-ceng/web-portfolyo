@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-  <!-- Ana sayfadaki proje / dil matrisinin karelerinden oluşan M harfi -->
-  <rect x="0.5" y="0.5" width="2.8" height="2.8" fill="#f0703f"/>
-  <rect x="12.5" y="0.5" width="2.8" height="2.8" fill="#f0703f"/>
-  <rect x="0.5" y="3.5" width="2.8" height="2.8" fill="#f0703f"/>
-  <rect x="3.5" y="3.5" width="2.8" height="2.8" fill="#f0703f"/>
-  <rect x="9.5" y="3.5" width="2.8" height="2.8" fill="#f0703f"/>
-  <rect x="12.5" y="3.5" width="2.8" height="2.8" fill="#f0703f"/>
-  <rect x="0.5" y="6.5" width="2.8" height="2.8" fill="#f0703f"/>
-  <rect x="6.5" y="6.5" width="2.8" height="2.8" fill="#4a9cc7"/>
-  <rect x="12.5" y="6.5" width="2.8" height="2.8" fill="#f0703f"/>
-  <rect x="0.5" y="9.5" width="2.8" height="2.8" fill="#f0703f"/>
-  <rect x="12.5" y="9.5" width="2.8" height="2.8" fill="#f0703f"/>
-  <rect x="0.5" y="12.5" width="2.8" height="2.8" fill="#f0703f"/>
-  <rect x="12.5" y="12.5" width="2.8" height="2.8" fill="#f0703f"/>
+  <!-- Hakkımda sayfasındaki proje / dil matrisinin karelerinden oluşan M harfi -->
+  <rect x="0.5" y="0.5" width="2.8" height="2.8" fill="#ff5a36"/>
+  <rect x="12.5" y="0.5" width="2.8" height="2.8" fill="#ff5a36"/>
+  <rect x="0.5" y="3.5" width="2.8" height="2.8" fill="#ff5a36"/>
+  <rect x="3.5" y="3.5" width="2.8" height="2.8" fill="#ff5a36"/>
+  <rect x="9.5" y="3.5" width="2.8" height="2.8" fill="#ff5a36"/>
+  <rect x="12.5" y="3.5" width="2.8" height="2.8" fill="#ff5a36"/>
+  <rect x="0.5" y="6.5" width="2.8" height="2.8" fill="#ff5a36"/>
+  <rect x="6.5" y="6.5" width="2.8" height="2.8" fill="#1f4bd8"/>
+  <rect x="12.5" y="6.5" width="2.8" height="2.8" fill="#ff5a36"/>
+  <rect x="0.5" y="9.5" width="2.8" height="2.8" fill="#ff5a36"/>
+  <rect x="12.5" y="9.5" width="2.8" height="2.8" fill="#ff5a36"/>
+  <rect x="0.5" y="12.5" width="2.8" height="2.8" fill="#ff5a36"/>
+  <rect x="12.5" y="12.5" width="2.8" height="2.8" fill="#ff5a36"/>
 </svg>

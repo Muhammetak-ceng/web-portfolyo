@@ -1,16 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
-<rect width="640" height="400" fill="#ffb27d"/>
-<rect x="48" y="56" width="372" height="288" rx="10" fill="#1b1b1f"/>
-<rect x="48" y="150" width="372" height="42" fill="#c4432a"/>
-<text x="72" y="106" font-family="Consolas, Menlo, monospace" font-size="20" fill="#f3f4f6" text-anchor="start" font-weight="400">int i = 0;</text>
-<text x="72" y="142" font-family="Consolas, Menlo, monospace" font-size="20" fill="#f3f4f6" text-anchor="start" font-weight="400">int n = 5;</text>
-<text x="72" y="178" font-family="Consolas, Menlo, monospace" font-size="20" fill="#f3f4f6" text-anchor="start" font-weight="700">while (i &lt; n) {</text>
-<text x="96" y="214" font-family="Consolas, Menlo, monospace" font-size="20" fill="#f3f4f6" text-anchor="start" font-weight="400">printf("%d", i);</text>
-<text x="72" y="250" font-family="Consolas, Menlo, monospace" font-size="20" fill="#f3f4f6" text-anchor="start" font-weight="400">}</text>
+<rect x="48" y="56" width="372" height="288" rx="10" fill="#14201f"/>
+<rect x="48" y="150" width="372" height="42" fill="#ffd12f"/>
+<text x="72" y="106" font-family="Consolas, Menlo, monospace" font-size="20" fill="#ffffff" text-anchor="start" font-weight="400">int i = 0;</text>
+<text x="72" y="142" font-family="Consolas, Menlo, monospace" font-size="20" fill="#ffffff" text-anchor="start" font-weight="400">int n = 5;</text>
+<text x="72" y="178" font-family="Consolas, Menlo, monospace" font-size="20" fill="#14201f" text-anchor="start" font-weight="700">while (i &lt; n) {</text>
+<text x="96" y="214" font-family="Consolas, Menlo, monospace" font-size="20" fill="#ffffff" text-anchor="start" font-weight="400">printf("%d", i);</text>
+<text x="72" y="250" font-family="Consolas, Menlo, monospace" font-size="20" fill="#ffffff" text-anchor="start" font-weight="400">}</text>
 <text x="72" y="286" font-family="Consolas, Menlo, monospace" font-size="20" fill="#9aa1ab" text-anchor="start" font-weight="400">return 0;</text>
-<path d="M420 171h52" stroke="#1b1b1f" stroke-width="4"/>
-<path d="M472 108h128v126H472z" fill="#f3f4f6"/>
-<text x="488" y="140" font-family="Consolas, Menlo, monospace" font-size="18" fill="#1b1b1f" text-anchor="start" font-weight="700">Sorun</text>
-<text x="488" y="172" font-family="Consolas, Menlo, monospace" font-size="18" fill="#1b1b1f" text-anchor="start" font-weight="700">Nedeni</text>
-<text x="488" y="204" font-family="Consolas, Menlo, monospace" font-size="18" fill="#1b1b1f" text-anchor="start" font-weight="700">Kontrol</text>
+<path d="M420 171h52" stroke="#14201f" stroke-width="4"/>
+<path d="M472 108h128v126H472z" fill="#ffffff"/>
+<text x="488" y="140" font-family="Consolas, Menlo, monospace" font-size="18" fill="#14201f" text-anchor="start" font-weight="700">Sorun</text>
+<text x="488" y="172" font-family="Consolas, Menlo, monospace" font-size="18" fill="#14201f" text-anchor="start" font-weight="700">Nedeni</text>
+<text x="488" y="204" font-family="Consolas, Menlo, monospace" font-size="18" fill="#14201f" text-anchor="start" font-weight="700">Kontrol</text>
 </svg>

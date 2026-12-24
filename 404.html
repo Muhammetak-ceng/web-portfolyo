@@ -9,14 +9,12 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Aranan sayfa bulunamadı.">
   <title>Sayfa bulunamadı | Muhammet AK</title>
-  <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..700&family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <!-- Tema tercihini sayfa çizilmeden önce uygular (yanıp sönmeyi önler) -->
   <script src="js/theme.js"></script>
   <script src="js/main.js" defer></script>
+  <script src="js/xray.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="site-header">
@@ -53,10 +51,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span class="current-year">2026</span> Muhammet AK · Tüm hakları saklıdır.</p>
+      <p>&copy; <span class="current-year">2026</span> Muhammet AK. Tüm hakları saklıdır.</p>
       <ul class="footer-links">
         <li><a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer" aria-label="GitHub (yeni sekmede açılır)">GitHub</a></li>
         <li><a href="mailto:akmuhammet.dev@gmail.com">E-posta</a></li>
+        <li><button type="button" class="link-button" data-xray-toggle aria-pressed="false">Sayfanın röntgeni</button></li>
       </ul>
     </div>
   </footer>
