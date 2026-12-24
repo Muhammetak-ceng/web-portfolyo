@@ -2476,6 +2476,11 @@ textarea.form-control {
   display: block;
 }
 
+/* Bekleme ve sonucu bilinmeyen gönderim: ne başarı ne hata rengi */
+.form-alert--info {
+  border-color: var(--text-muted);
+}
+
 .form-alert--success {
   color: var(--color-success);
 }

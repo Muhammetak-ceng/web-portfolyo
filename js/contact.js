@@ -258,9 +258,17 @@ async function sendMessage({ name, email, subject, message, honey }) {
   if (String(result.success) !== "true") throw new Error(result.message || "Servis mesajı kabul etmedi.");
 }
 
+/*
+ * İstek servise gitti ama sonucu gelmedi: süre doldu, sunucu hata verdi ya da bağlantı uzun bekleyişten sonra koptu.
+ * Servis e-postayı bu durumda da iletmiş olabilir, bu yüzden "gönderilemedi" denmez.
+ */
+function isResultUnknown(error, waitedMs) {
+  const isLateDisconnect = error instanceof TypeError && waitedMs > SLOW_NOTICE_MS;
+  return error.name === "AbortError" || error.status >= 500 || error instanceof SyntaxError || isLateDisconnect;
+}
+
 /* Gönderilememe nedenini ziyaretçinin anlayacağı biçimde yazar */
 function getSendErrorMessage(error) {
-  if (error.name === "AbortError") return "Servis bir dakika içinde yanıt vermedi; mesajınız ulaşmamış olabilir.";
   if (error.status === 429) return "Kısa sürede çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.";
   if (/activat/i.test(error.message)) return "Form henüz açık değil, site sahibinin onayı bekleniyor.";
   return "Mesaj gönderilemedi.";
@@ -290,9 +298,10 @@ async function handleSubmit(event) {
   }
 
   const data = getMessageData();
+  const startTime = Date.now();
   setSending(true);
   const noticeId = setTimeout(() => {
-    showFormAlert("success", "Mesajınız gönderiliyor. Bu bir dakikayı bulabilir, sayfayı kapatmayın.");
+    showFormAlert("info", "Mesajınız gönderiliyor. Bu bir dakikayı bulabilir, sayfayı kapatmayın.");
   }, SLOW_NOTICE_MS);
   try {
     await sendMessage(data);
@@ -300,8 +309,12 @@ async function handleSubmit(event) {
     // Kullanıcının yazdığı isim textContent ile eklenir (innerHTML yok → XSS riski yok)
     showFormAlert("success", `Teşekkürler ${data.name}! Mesajınız gönderildi. Yanıtı ${data.email} adresine yazacağım.`);
   } catch (error) {
-    console.warn("Mesaj gönderilemedi:", error);
-    showFormAlert("error", `${getSendErrorMessage(error)} Yazdıklarınız duruyor. Kendi uygulamanızdan da gönderebilirsiniz: `);
+    console.warn("Mesaj servisi sonuç bildirmedi:", error);
+    if (isResultUnknown(error, Date.now() - startTime)) {
+      showFormAlert("info", "Mesajınız yola çıktı ama servisten onay gelmedi. Büyük olasılıkla ulaştı, tekrar göndermenize gerek yok. Birkaç gün içinde yanıt almazsanız: ");
+    } else {
+      showFormAlert("error", `${getSendErrorMessage(error)} Yazdıklarınız duruyor. Kendi uygulamanızdan da gönderebilirsiniz: `);
+    }
     formAlert.append(createMailLink(data));
   } finally {
     clearTimeout(noticeId);

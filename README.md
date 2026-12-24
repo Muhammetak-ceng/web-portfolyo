@@ -170,8 +170,8 @@ Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır v
 | Flexbox | `.header-inner` 376, `.stop-actions` 693, `.candidates` 772, `.toolbar` 1663 |
 | CSS Grid | `.hero-grid` 524, `.detail-top-grid` 1819, `.project-card` 1565, `.model-map` 1942, `.contact-grid` 2351 |
 | Mobilde açılıp kapanan menü | `.main-nav` 402, `.main-nav.is-open` 414 |
-| Medya sorguları | `640px` 2675, `768px` 2695, `1024px` 2778 |
-| Geçiş ve animasyon | `transition` 315, `@view-transition` 2611, `@keyframes settle` 2616, `@keyframes spin` 2623, `@keyframes appear` 2629, `@keyframes pop` 2650, `@keyframes settle-in` 2636, `@keyframes walk` 2644; hareket azaltma tercihi `prefers-reduced-motion` 2657 |
+| Medya sorguları | `640px` 2680, `768px` 2700, `1024px` 2783 |
+| Geçiş ve animasyon | `transition` 315, `@view-transition` 2616, `@keyframes settle` 2621, `@keyframes spin` 2628, `@keyframes appear` 2634, `@keyframes pop` 2655, `@keyframes settle-in` 2641, `@keyframes walk` 2649; hareket azaltma tercihi `prefers-reduced-motion` 2662 |
 | `:hover` ve `:focus` | `:focus-visible` 232, `.btn-primary:hover` 324, `.form-control:focus` 2411 |
 
 ### Duyarlı düzen
@@ -197,7 +197,7 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
-| 3+ farklı olay | `click` (`js/main.js` 336), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 319, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 333), `pagehide` (`js/demos/mentor.js` 67), `scroll` (`js/main.js` 381), `pointermove` (`js/island-map.js` 277) |
+| 3+ farklı olay | `click` (`js/main.js` 336), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 332, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 346), `pagehide` (`js/demos/mentor.js` 67), `scroll` (`js/main.js` 381), `pointermove` (`js/island-map.js` 277) |
 | JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 46), `renderStop` (`js/home.js` 24), `createIslandMap` (`js/island-map.js` 68), `createProjectCard` (`js/main.js` 245), `renderProject` (`js/project-detail.js` 144), `createModelMap` (`js/model-map.js` 7), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
 | `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 295), `setupMobileNav` (`js/main.js` 325), `setActiveFilterButton` (`js/projects.js` 145), `toggleXray` (`js/xray.js` 87) |
@@ -212,11 +212,11 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 ### JavaScript: form (`js/contact.js`)
 | Gereksinim | Satır |
 |---|---|
-| `preventDefault` ile doğrulama | `handleSubmit` 283–284 |
+| `preventDefault` ile doğrulama | `handleSubmit` 291–292 |
 | Hatanın alanın yanında gösterilmesi | `validateField` 110 |
-| Başarılı gönderimde geri bildirim | `showFormAlert` çağrısı 301 |
+| Başarılı gönderimde geri bildirim | `showFormAlert` çağrısı 310 |
 
-Sitenin kendi sunucusu olmadığı için doğrulanan mesaj `sendMessage` (241) ile FormSubmit servisine gönderilir, servis onu e-posta olarak iletir. Gönderim sırasında buton kapanır, başarıda form temizlenir. Servis yavaşsa bir dakikaya kadar beklenir ve bu yazılır. Hata olursa nedeni söylenir (`getSendErrorMessage` 262), yazılanlar korunur ve mesajı ziyaretçinin e-posta uygulamasında hazır açan bağlantı çıkar (`createMailLink` 270). Görünmeyen `_honey` alanı otomatik form dolduran robotları yakalar.
+Sitenin kendi sunucusu olmadığı için doğrulanan mesaj `sendMessage` (241) ile FormSubmit servisine gönderilir, servis onu e-posta olarak iletir. Gönderim sırasında buton kapanır, başarıda form temizlenir. Servis yavaşsa bir dakikaya kadar beklenir ve bu yazılır. Servis sonucu bildirmeden bağlantı koparsa mesajın büyük olasılıkla ulaştığı yazılır (`isResultUnknown` 265). Hata olursa nedeni söylenir (`getSendErrorMessage` 271), yazılanlar korunur ve mesajı ziyaretçinin e-posta uygulamasında hazır açan bağlantı çıkar (`createMailLink` 278). Görünmeyen `_honey` alanı otomatik form dolduran robotları yakalar.
 
 ### Güvenli kodlama
 - Kullanıcı girdisi ve API verisi `textContent` ile yazılır; projede `innerHTML` kullanılmaz (`js/main.js` 46). Örneğin iletişim formunda ada yazılan `<b>` etiketi çalışmaz, düz metin olarak görünür.
@@ -272,7 +272,7 @@ Site statik dosyalardan oluşur ve **GitHub Pages** ile yayınlanır. Yayına al
 | Alan adı | `muhammetak-ceng.github.io`: GitHub'ın hesaba verdiği ücretsiz alt alan adı. Site, depo adından gelen `/web-portfolyo/` yolunda durur |
 | Göreli yollar | Dosyalar `css/style.css` gibi göreli adreslerle çağrılır; site alt yolda, yerel sunucuda ve zip'ten aynı şekilde açılır |
 | HTTPS | Zorunlu (`Enforce HTTPS`): `http://` istekleri `301` ile `https://` adresine yönlenir |
-| Önbellek | Sunucu dosyaları 10 dakika önbellekletir (`max-age=600`). `data.json` `no-cache` ile istendiği için her açılışta güncelliği sorulur. CSS ve JavaScript dosyaları sürüm numarasıyla çağrılır (`js/main.js?v=3`); bu dosyalar değişince numara artırılır ve tarayıcı eski kopyayı kullanmaz. Yine de uyumsuz bir dosya kalırsa `showDataError` (`js/main.js` 148) dosyaları tazeleyip sayfayı yeniler (`loadPortfolioData`, `js/main.js` 106) |
+| Önbellek | Sunucu dosyaları 10 dakika önbellekletir (`max-age=600`). `data.json` `no-cache` ile istendiği için her açılışta güncelliği sorulur. CSS ve JavaScript dosyaları sürüm numarasıyla çağrılır (`js/main.js?v=4`); bu dosyalar değişince numara artırılır ve tarayıcı eski kopyayı kullanmaz. Yine de uyumsuz bir dosya kalırsa `showDataError` (`js/main.js` 148) dosyaları tazeleyip sayfayı yeniler (`loadPortfolioData`, `js/main.js` 106) |
 | Hata sayfası | Olmayan adreslerde `404` durum koduyla `404.html` gösterilir |
 | Paylaşım önizlemesi | Bağlantı bir sohbette ya da sosyal medyada paylaşılınca başlık, açıklama ve ada görseli çıkar (Open Graph etiketleri, `img/onizleme.jpg`) |
 
