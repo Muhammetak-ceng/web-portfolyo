@@ -3,15 +3,15 @@
  *  - Gönderimde preventDefault ile JavaScript doğrulaması
  *  - Hata mesajları ilgili alanın hemen altında gösterilir ve aria-describedby ile bağlanır
  *  - Form taslağı localStorage'da saklanır, sayfa yenilense de kaybolmaz
- *  - Doğrulanan mesaj fetch ile FormSubmit servisine gönderilir, servis onu e-posta olarak iletir
+ *  - Doğrulanan mesaj fetch ile Formspree servisine gönderilir, servis onu e-posta olarak iletir
  *  - Gönderilemezse yazılanlar silinmez; mesajı e-posta uygulamasında açan bağlantı gösterilir
  */
 
 const DRAFT_STORAGE_KEY = "portfolio-contact-draft";
 const DRAFT_FIELDS = ["name", "email", "subject", "message"];
 const CONTACT_EMAIL = "akmuhammet.dev@gmail.com";
-const FORM_SERVICE_URL = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`; // hesap ya da gizli anahtar gerektirmez
-const FORM_TIMEOUT_MS = 60000; // servis e-postayı gönderene kadar yanıt vermediği için uzun beklenir
+const FORM_SERVICE_URL = "https://formspree.io/f/moewyaag"; // herkese açık form adresi, gizli anahtar değildir
+const FORM_TIMEOUT_MS = 30000;
 const SLOW_NOTICE_MS = 5000;
 const ERROR_ANNOUNCE_DELAY_MS = 400;
 
@@ -227,35 +227,31 @@ function clearFormState() {
 
 /* ---------- Gönderme ---------- */
 function getMessageData() {
-  const { name, email, subject, message, _honey } = contactForm.elements;
+  const { name, email, subject, message, _gotcha } = contactForm.elements;
   return {
     name: name.value.trim(),
     email: email.value.trim(),
     subject: subject.selectedOptions[0].textContent,
     message: message.value.trim(),
-    honey: _honey.value,
+    honey: _gotcha.value,
   };
 }
 
-/* Alt çizgili alanlar servisin ayarlarıdır. Düz form biçimi, JSON'un gerektirdiği CORS ön isteğini önler */
+/* subject e-postanın konusu, email yanıt adresidir. Düz form biçimi, JSON'un gerektirdiği CORS ön isteğini önler */
 async function sendMessage({ name, email, subject, message, honey }) {
-  const result = await fetchJson(FORM_SERVICE_URL, {
+  await fetchJson(FORM_SERVICE_URL, {
     method: "POST",
     timeoutMs: FORM_TIMEOUT_MS,
     headers: { Accept: "application/json" },
     body: new URLSearchParams({
-      _subject: `${subject} (${name})`,
-      _replyto: email,
-      _honey: honey,
-      _template: "table",
+      subject: `${subject} (${name})`,
+      email,
       "Ad Soyad": name,
-      "E-posta": email,
       Konu: subject,
       Mesaj: message,
+      _gotcha: honey,
     }),
   });
-  // Servis hatayı da 200 koduyla bildirebilir; sonuç success alanındadır ("true" metin olarak gelir)
-  if (String(result.success) !== "true") throw new Error(result.message || "Servis mesajı kabul etmedi.");
 }
 
 /*
@@ -270,7 +266,6 @@ function isResultUnknown(error, waitedMs) {
 /* Gönderilememe nedenini ziyaretçinin anlayacağı biçimde yazar */
 function getSendErrorMessage(error) {
   if (error.status === 429) return "Kısa sürede çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.";
-  if (/activat/i.test(error.message)) return "Form henüz açık değil, site sahibinin onayı bekleniyor.";
   return "Mesaj gönderilemedi.";
 }
 

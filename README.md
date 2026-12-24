@@ -88,7 +88,7 @@ Hazır framework, kütüphane ya da şablon yok; site tarayıcının kendi özel
 | **Web Speech** | KodMentor denemesinde açıklamanın tarayıcının Türkçe sesiyle okunması |
 | **SVG** | Model haritasındaki patikalar ve B+ ağacı |
 | **localStorage** | Tema, favoriler, form taslağı ve GitHub yanıtlarının saklanması |
-| **Herkese açık API'ler** | GitHub (depolar ve dil dağılımı), Open-Meteo (hava), Frankfurter (döviz), Vikipedi (özet), FormSubmit (iletişim formunu e-postaya iletme) |
+| **Herkese açık API'ler** | GitHub (depolar ve dil dağılımı), Open-Meteo (hava), Frankfurter (döviz), Vikipedi (özet), Formspree (iletişim formunu e-postaya iletme) |
 | **GitHub Actions** | Proje sürümlerinin ve commit sayılarının her gün güncellenmesi |
 | **GitHub Pages** | Ücretsiz yayın |
 | **Yazı tipleri** | Google Fonts'taki açık lisanslı `Commissioner` (sitenin tamamı) ve `Anybody` (yalnızca dil modeli denemesi). Dosyaları `fonts/` klasöründedir; site internet olmadan da aynı görünür |
@@ -140,7 +140,7 @@ flowchart LR
   T["Tarayıcı (istemci)"] -->|"HTTPS GET: HTML, CSS, JS, data.json"| P["GitHub Pages (statik sunucu)"]
   T -->|"fetch: depolar ve diller (JSON)"| A["GitHub REST API"]
   T -->|"fetch: yalnızca istek yazılınca"| O["Open-Meteo, Frankfurter, Vikipedi"]
-  T -->|"POST: iletişim formu gönderilince"| F["FormSubmit → e-posta"]
+  T -->|"POST: iletişim formu gönderilince"| F["Formspree → e-posta"]
   G["GitHub Actions (günde bir)"] -->|"data.json güncellemesi"| P
 ```
 
@@ -197,7 +197,7 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
-| 3+ farklı olay | `click` (`js/main.js` 336), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 332, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 346), `pagehide` (`js/demos/mentor.js` 67), `scroll` (`js/main.js` 381), `pointermove` (`js/island-map.js` 277) |
+| 3+ farklı olay | `click` (`js/main.js` 336), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 327, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 341), `pagehide` (`js/demos/mentor.js` 67), `scroll` (`js/main.js` 381), `pointermove` (`js/island-map.js` 277) |
 | JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 46), `renderStop` (`js/home.js` 24), `createIslandMap` (`js/island-map.js` 68), `createProjectCard` (`js/main.js` 245), `renderProject` (`js/project-detail.js` 144), `createModelMap` (`js/model-map.js` 7), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
 | `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 295), `setupMobileNav` (`js/main.js` 325), `setActiveFilterButton` (`js/projects.js` 145), `toggleXray` (`js/xray.js` 87) |
@@ -212,11 +212,11 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 ### JavaScript: form (`js/contact.js`)
 | Gereksinim | Satır |
 |---|---|
-| `preventDefault` ile doğrulama | `handleSubmit` 291–292 |
+| `preventDefault` ile doğrulama | `handleSubmit` 286–287 |
 | Hatanın alanın yanında gösterilmesi | `validateField` 110 |
-| Başarılı gönderimde geri bildirim | `showFormAlert` çağrısı 310 |
+| Başarılı gönderimde geri bildirim | `showFormAlert` çağrısı 305 |
 
-Sitenin kendi sunucusu olmadığı için doğrulanan mesaj `sendMessage` (241) ile FormSubmit servisine gönderilir, servis onu e-posta olarak iletir. Gönderim sırasında buton kapanır, başarıda form temizlenir. Servis yavaşsa bir dakikaya kadar beklenir ve bu yazılır. Servis sonucu bildirmeden bağlantı koparsa mesajın büyük olasılıkla ulaştığı yazılır (`isResultUnknown` 265). Hata olursa nedeni söylenir (`getSendErrorMessage` 271), yazılanlar korunur ve mesajı ziyaretçinin e-posta uygulamasında hazır açan bağlantı çıkar (`createMailLink` 278). Görünmeyen `_honey` alanı otomatik form dolduran robotları yakalar.
+Sitenin kendi sunucusu olmadığı için doğrulanan mesaj `sendMessage` (241) ile Formspree servisine gönderilir, servis onu e-posta olarak iletir. Gönderim sırasında buton kapanır, başarıda form temizlenir. Yanıt gecikirse bu yazılır. Servis sonucu bildirmeden bağlantı koparsa mesajın büyük olasılıkla ulaştığı yazılır (`isResultUnknown` 261). Hata olursa nedeni söylenir (`getSendErrorMessage` 267), yazılanlar korunur ve mesajı ziyaretçinin e-posta uygulamasında hazır açan bağlantı çıkar (`createMailLink` 273). Görünmeyen `_gotcha` alanı otomatik form dolduran robotları yakalar.
 
 ### Güvenli kodlama
 - Kullanıcı girdisi ve API verisi `textContent` ile yazılır; projede `innerHTML` kullanılmaz (`js/main.js` 46). Örneğin iletişim formunda ada yazılan `<b>` etiketi çalışmaz, düz metin olarak görünür.
@@ -246,7 +246,7 @@ Asistan denemesi üç anahtarsız servis daha kullanır (`js/assistant-tools.js`
 | Frankfurter | Avrupa Merkez Bankası döviz kuru | Para birimi | `answerCurrency` 91 |
 | Vikipedi | Maddenin ilk iki cümlesi ve bağlantısı | Arama ifadesi | `answerFromWikipedia` 116 |
 
-**FormSubmit** iletişim formundaki mesajı e-postaya iletir (`js/contact.js` 241). Hesap ya da anahtar gerektirmez, bu yüzden depoda gizli bilgi bulunmaz. Yalnızca ziyaretçinin yazdığı ad, e-posta, konu ve mesaj gider; kullanıldığı formda yazar.
+**Formspree** iletişim formundaki mesajı e-postaya iletir (`js/contact.js` 241). Kodda yalnızca formun herkese açık adresi bulunur, gizli anahtar kullanılmaz. Yalnızca ziyaretçinin yazdığı ad, e-posta, konu ve mesaj gider; kullanıldığı formda yazar.
 
 ## Projelerin otomatik güncellenmesi
 
@@ -272,7 +272,7 @@ Site statik dosyalardan oluşur ve **GitHub Pages** ile yayınlanır. Yayına al
 | Alan adı | `muhammetak-ceng.github.io`: GitHub'ın hesaba verdiği ücretsiz alt alan adı. Site, depo adından gelen `/web-portfolyo/` yolunda durur |
 | Göreli yollar | Dosyalar `css/style.css` gibi göreli adreslerle çağrılır; site alt yolda, yerel sunucuda ve zip'ten aynı şekilde açılır |
 | HTTPS | Zorunlu (`Enforce HTTPS`): `http://` istekleri `301` ile `https://` adresine yönlenir |
-| Önbellek | Sunucu dosyaları 10 dakika önbellekletir (`max-age=600`). `data.json` `no-cache` ile istendiği için her açılışta güncelliği sorulur. CSS ve JavaScript dosyaları sürüm numarasıyla çağrılır (`js/main.js?v=4`); bu dosyalar değişince numara artırılır ve tarayıcı eski kopyayı kullanmaz. Yine de uyumsuz bir dosya kalırsa `showDataError` (`js/main.js` 148) dosyaları tazeleyip sayfayı yeniler (`loadPortfolioData`, `js/main.js` 106) |
+| Önbellek | Sunucu dosyaları 10 dakika önbellekletir (`max-age=600`). `data.json` `no-cache` ile istendiği için her açılışta güncelliği sorulur. CSS ve JavaScript dosyaları sürüm numarasıyla çağrılır (`js/main.js?v=5`); bu dosyalar değişince numara artırılır ve tarayıcı eski kopyayı kullanmaz. Yine de uyumsuz bir dosya kalırsa `showDataError` (`js/main.js` 148) dosyaları tazeleyip sayfayı yeniler (`loadPortfolioData`, `js/main.js` 106) |
 | Hata sayfası | Olmayan adreslerde `404` durum koduyla `404.html` gösterilir |
 | Paylaşım önizlemesi | Bağlantı bir sohbette ya da sosyal medyada paylaşılınca başlık, açıklama ve ada görseli çıkar (Open Graph etiketleri, `img/onizleme.jpg`) |
 
