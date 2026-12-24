@@ -197,7 +197,7 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
-| 3+ farklı olay | `click` (`js/main.js` 336), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 304, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 318), `pagehide` (`js/demos/mentor.js` 67), `scroll` (`js/main.js` 381), `pointermove` (`js/island-map.js` 277) |
+| 3+ farklı olay | `click` (`js/main.js` 336), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 319, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 333), `pagehide` (`js/demos/mentor.js` 67), `scroll` (`js/main.js` 381), `pointermove` (`js/island-map.js` 277) |
 | JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 46), `renderStop` (`js/home.js` 24), `createIslandMap` (`js/island-map.js` 68), `createProjectCard` (`js/main.js` 245), `renderProject` (`js/project-detail.js` 144), `createModelMap` (`js/model-map.js` 7), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
 | `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 295), `setupMobileNav` (`js/main.js` 325), `setActiveFilterButton` (`js/projects.js` 145), `toggleXray` (`js/xray.js` 87) |
@@ -207,16 +207,16 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 |---|---|
 | `fetch` ve `async/await` | `fetchJson` (`js/main.js` 80), `loadPortfolioData` (`js/main.js` 104), `ask` (`js/demos/assistant.js` 181), `answerWeather` (`js/assistant-tools.js` 44), `loadGithubRepos` (`js/projects.js` 280), `loadSiteLanguages` (`js/projects.js` 323) |
 | Yükleniyor ve hata durumları | `renderStatus` (`js/main.js` 117), "Tekrar dene" butonuyla birlikte; `showDataError` (`js/main.js` 148); asistan denemesinde `ask` (`js/demos/assistant.js` 181) |
-| `localStorage` | Tema (`js/main.js` 299), favoriler (`toggleFavorite`, `js/main.js` 181), form taslağı (`saveDraft`, `js/contact.js` 175), GitHub yanıtları (`writeGithubCache`, `js/projects.js` 229) |
+| `localStorage` | Tema (`js/main.js` 299), favoriler (`toggleFavorite`, `js/main.js` 181), form taslağı (`saveDraft`, `js/contact.js` 177), GitHub yanıtları (`writeGithubCache`, `js/projects.js` 229) |
 
 ### JavaScript: form (`js/contact.js`)
 | Gereksinim | Satır |
 |---|---|
-| `preventDefault` ile doğrulama | `handleSubmit` 272–273 |
-| Hatanın alanın yanında gösterilmesi | `validateField` 108 |
-| Başarılı gönderimde geri bildirim | `showFormAlert` çağrısı 287 |
+| `preventDefault` ile doğrulama | `handleSubmit` 283–284 |
+| Hatanın alanın yanında gösterilmesi | `validateField` 110 |
+| Başarılı gönderimde geri bildirim | `showFormAlert` çağrısı 301 |
 
-Sitenin kendi sunucusu olmadığı için doğrulanan mesaj `sendMessage` (239) ile FormSubmit servisine gönderilir, servis onu e-posta olarak iletir. Gönderim sırasında buton kapanır, başarıda form temizlenir. Hata olursa yazılanlar korunur ve mesajı ziyaretçinin e-posta uygulamasında hazır açan bağlantı çıkar (`createMailLink` 259). Görünmeyen `_honey` alanı otomatik form dolduran robotları yakalar.
+Sitenin kendi sunucusu olmadığı için doğrulanan mesaj `sendMessage` (241) ile FormSubmit servisine gönderilir, servis onu e-posta olarak iletir. Gönderim sırasında buton kapanır, başarıda form temizlenir. Servis yavaşsa bir dakikaya kadar beklenir ve bu yazılır. Hata olursa nedeni söylenir (`getSendErrorMessage` 262), yazılanlar korunur ve mesajı ziyaretçinin e-posta uygulamasında hazır açan bağlantı çıkar (`createMailLink` 270). Görünmeyen `_honey` alanı otomatik form dolduran robotları yakalar.
 
 ### Güvenli kodlama
 - Kullanıcı girdisi ve API verisi `textContent` ile yazılır; projede `innerHTML` kullanılmaz (`js/main.js` 46). Örneğin iletişim formunda ada yazılan `<b>` etiketi çalışmaz, düz metin olarak görünür.
@@ -246,7 +246,7 @@ Asistan denemesi üç anahtarsız servis daha kullanır (`js/assistant-tools.js`
 | Frankfurter | Avrupa Merkez Bankası döviz kuru | Para birimi | `answerCurrency` 91 |
 | Vikipedi | Maddenin ilk iki cümlesi ve bağlantısı | Arama ifadesi | `answerFromWikipedia` 116 |
 
-**FormSubmit** iletişim formundaki mesajı e-postaya iletir (`js/contact.js` 239). Hesap ya da anahtar gerektirmez, bu yüzden depoda gizli bilgi bulunmaz. Yalnızca ziyaretçinin yazdığı ad, e-posta, konu ve mesaj gider; kullanıldığı formda yazar.
+**FormSubmit** iletişim formundaki mesajı e-postaya iletir (`js/contact.js` 241). Hesap ya da anahtar gerektirmez, bu yüzden depoda gizli bilgi bulunmaz. Yalnızca ziyaretçinin yazdığı ad, e-posta, konu ve mesaj gider; kullanıldığı formda yazar.
 
 ## Projelerin otomatik güncellenmesi
 

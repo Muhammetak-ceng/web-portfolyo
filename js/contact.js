@@ -11,6 +11,8 @@ const DRAFT_STORAGE_KEY = "portfolio-contact-draft";
 const DRAFT_FIELDS = ["name", "email", "subject", "message"];
 const CONTACT_EMAIL = "akmuhammet.dev@gmail.com";
 const FORM_SERVICE_URL = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`; // hesap ya da gizli anahtar gerektirmez
+const FORM_TIMEOUT_MS = 60000; // servis e-postayı gönderene kadar yanıt vermediği için uzun beklenir
+const SLOW_NOTICE_MS = 5000;
 const ERROR_ANNOUNCE_DELAY_MS = 400;
 
 const contactForm = document.getElementById("contact-form");
@@ -235,12 +237,13 @@ function getMessageData() {
   };
 }
 
-/* Alt çizgiyle başlayan alanlar servisin ayarlarıdır: e-postanın konusu, yanıt adresi, robot tuzağı */
+/* Alt çizgili alanlar servisin ayarlarıdır. Düz form biçimi, JSON'un gerektirdiği CORS ön isteğini önler */
 async function sendMessage({ name, email, subject, message, honey }) {
   const result = await fetchJson(FORM_SERVICE_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
+    timeoutMs: FORM_TIMEOUT_MS,
+    headers: { Accept: "application/json" },
+    body: new URLSearchParams({
       _subject: `${subject} (${name})`,
       _replyto: email,
       _honey: honey,
@@ -253,6 +256,14 @@ async function sendMessage({ name, email, subject, message, honey }) {
   });
   // Servis hatayı da 200 koduyla bildirebilir; sonuç success alanındadır ("true" metin olarak gelir)
   if (String(result.success) !== "true") throw new Error(result.message || "Servis mesajı kabul etmedi.");
+}
+
+/* Gönderilememe nedenini ziyaretçinin anlayacağı biçimde yazar */
+function getSendErrorMessage(error) {
+  if (error.name === "AbortError") return "Servis bir dakika içinde yanıt vermedi; mesajınız ulaşmamış olabilir.";
+  if (error.status === 429) return "Kısa sürede çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.";
+  if (/activat/i.test(error.message)) return "Form henüz açık değil, site sahibinin onayı bekleniyor.";
+  return "Mesaj gönderilemedi.";
 }
 
 /* Yedek yol: konu ve metni doldurulmuş e-posta bağlantısı */
@@ -280,6 +291,9 @@ async function handleSubmit(event) {
 
   const data = getMessageData();
   setSending(true);
+  const noticeId = setTimeout(() => {
+    showFormAlert("success", "Mesajınız gönderiliyor. Bu bir dakikayı bulabilir, sayfayı kapatmayın.");
+  }, SLOW_NOTICE_MS);
   try {
     await sendMessage(data);
     clearFormState();
@@ -287,9 +301,10 @@ async function handleSubmit(event) {
     showFormAlert("success", `Teşekkürler ${data.name}! Mesajınız gönderildi. Yanıtı ${data.email} adresine yazacağım.`);
   } catch (error) {
     console.warn("Mesaj gönderilemedi:", error);
-    showFormAlert("error", "Mesaj gönderilemedi. Yazdıklarınız duruyor; tekrar deneyebilir ya da kendi uygulamanızdan gönderebilirsiniz: ");
+    showFormAlert("error", `${getSendErrorMessage(error)} Yazdıklarınız duruyor. Kendi uygulamanızdan da gönderebilirsiniz: `);
     formAlert.append(createMailLink(data));
   } finally {
+    clearTimeout(noticeId);
     setSending(false);
     submitButton.focus({ preventScroll: true }); // devre dışı kalan buton odağı kaybeder
   }

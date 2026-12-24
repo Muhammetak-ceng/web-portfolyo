@@ -77,9 +77,9 @@ function isSafeUrl(url) {
 }
 
 /* ---------- Veri çekme: fetch + async/await + zaman aşımı ---------- */
-async function fetchJson(url, options = {}) {
+async function fetchJson(url, { timeoutMs = FETCH_TIMEOUT_MS, ...options } = {}) {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const response = await fetch(url, { ...options, signal: controller.signal });
