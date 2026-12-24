@@ -28,7 +28,6 @@
       "year": 2026,
       "start": "2026-10",
       "period": "Ekim 2026 – devam ediyor",
-      "featured": true,
       "problem": "C öğrenirken hazır çözümü kopyalamak kolay, hatanın nedenini anlamak zordur. Yapay zekâ araçları da çoğu zaman doğrudan düzeltilmiş kodu verir.",
       "solution": "KodMentor en önemli sorunu “Sorun, Nedeni, Kontrol adımı” biçiminde açıklar ve tam çözüm kodu vermez. Kodu çalıştırmaz, derlemez, değiştirmez. Öğrenci yazarak ya da konuşarak soru sorabilir.",
       "highlights": [
@@ -59,6 +58,11 @@
           "Klavye kısayolları",
           "Deney kaydı"
         ]
+      },
+      "demo": {
+        "order": 2,
+        "title": "Bu döngü neden bitmiyor?",
+        "text": "KodMentor, C öğrenenler için Türkçe konuşan bir VS Code eklentisi. Hatayı düzeltmez; sorunu, nedenini ve nasıl kontrol edileceğini söyler. Programı çalıştır, aynı biçimde cevap versin."
       }
     },
     {
@@ -80,7 +84,6 @@
       "year": 2026,
       "start": "2026-11",
       "period": "Kasım 2026 – devam ediyor",
-      "featured": true,
       "problem": "Bulut tabanlı asistanlara ders notu, e-posta veya proje dosyası yüklemek, kişisel veriyi başka bir sunucuya göndermek demektir.",
       "solution": "Modeller Ollama ve llama.cpp ile dizüstü bilgisayarda çalışır; belgeler ve notlar yerel modelle işlenir. Tarayıcıdaki arayüzde sohbet, araştırma ve kod bölümleri bulunur. Kodlama ajanı yalnızca seçilen klasörde çalışır ve riskli adımlardan önce onay ister. Telefondaki Android uygulaması Mira, adıyla çağrılınca soruyu şifreli bağlantıyla bilgisayara iletir ve cevabı sesli okur. Bilgisayar kapalıysa telefondaki küçük model devreye girer.",
       "highlights": [
@@ -179,12 +182,17 @@
         "version": "Mira 0.39.3",
         "date": "2026-12-24",
         "commits": 130
+      },
+      "demo": {
+        "order": 1,
+        "title": "35 milyar parametre bir dizüstüne sığar mı?",
+        "text": "Asistanım internetteki bir sunucuda değil, 8 GB ekran kartlı kendi bilgisayarımda çalışıyor. Bunu mümkün kılan şey sayıları daha az bitle saklamak. Kendin dene."
       }
     },
     {
       "id": "web-portfolyo",
       "title": "Kişisel Portfolyo",
-      "description": "Şu an gezdiğiniz site. Framework kullanmadan yazıldı; ana sayfasındaki terminalde ls, cd ve cat gibi komutlarla da gezilebiliyor.",
+      "description": "Şu an gezdiğiniz site. Framework kullanmadan yazıldı; projeleri yalnızca anlatmaz, her birinin küçük bir denemesini sayfada çalıştırır.",
       "category": "Web",
       "tags": [
         "HTML",
@@ -193,20 +201,21 @@
         "GitHub API"
       ],
       "image": "img/projects/web-portfolyo.svg",
-      "imageAlt": "Terminal penceresi ve renkli matris bulunan portfolyo sayfasının çizimi",
+      "imageAlt": "Renkli bölümlerden oluşan portfolyo sayfasının çizimi",
       "demoUrl": "https://muhammetak-ceng.github.io/web-portfolyo/",
       "repoUrl": "https://github.com/Muhammetak-ceng/web-portfolyo",
       "year": 2026,
       "start": "2026-12",
       "period": "Aralık 2026",
-      "featured": true,
       "problem": "Projelerim farklı depolara dağılmıştı ve çoğu herkese açık değil. Ne yaptığımı tek yerden gösterebileceğim bir sayfaya ihtiyacım vardı.",
-      "solution": "Bütün projeler tek bir JSON dosyasında duruyor. Kartlar, detay sayfaları, dil matrisi, zaman çizelgesi ve terminal aynı veriden JavaScript ile oluşturuluyor; yeni proje eklemek için HTML yazmak gerekmiyor.",
+      "solution": "Bütün projeler tek bir JSON dosyasında duruyor. Kartlar, detay sayfaları, denemeler, dil matrisi, zaman çizelgesi ve terminal aynı veriden JavaScript ile oluşturuluyor; yeni proje eklemek için HTML yazmak gerekmiyor.",
       "highlights": [
+        "Tarayıcıda çalışan ve cümleyi kelime kelime tamamlayan küçük dil modeli",
+        "Beş projenin her biri için sayfada çalışan bir deneme",
+        "Sayfanın etiketlerini, Grid ve Flexbox kutularını gösteren röntgen modu",
         "Klasörler arasında gezilen, geçmiş ve Tab tamamlama destekli terminal",
         "Türkçe harflere duyarlı arama, kategori filtresi ve favoriler",
-        "Açık ve koyu tema, klavye ile tam kullanım",
-        "GitHub API'den canlı depo ve dil bilgisi"
+        "Açık ve koyu tema, klavye ile tam kullanım, GitHub API'den canlı bilgi"
       ],
       "facts": [
         {
@@ -221,6 +230,11 @@
       "languages": {
         "JavaScript": 2,
         "HTML/CSS": 2
+      },
+      "demo": {
+        "order": 5,
+        "title": "Bu sitenin içini gör",
+        "text": "Hazır kütüphane ya da şablon yok; yalnızca HTML, CSS ve JavaScript. Röntgeni aç, hangi kutunun hangi etiketle ve düzenle kurulduğunu sayfanın üstünde gör."
       }
     },
     {
@@ -241,7 +255,6 @@
       "year": 2026,
       "start": "2026-03",
       "period": "Mart 2026",
-      "featured": false,
       "problem": "Uygulamanın, saklama yöntemi değiştiğinde iş kurallarına dokunmadan üç farklı depoyla çalışabilmesi gerekiyordu.",
       "solution": "Depolama tek bir arayüzün arkasına alındı. Hangi deponun kullanılacağı yapılandırma dosyasından seçiliyor; giriş, kasa ve şifreleme kodu bu seçimden etkilenmiyor.",
       "highlights": [
@@ -263,6 +276,11 @@
       "languages": {
         "Java": 2,
         "SQL": 1
+      },
+      "demo": {
+        "order": 4,
+        "title": "Bir harf değişir, hepsi değişir",
+        "text": "Parolaları AES-256 ile saklayan bir Java uygulaması. Buradaki yazının tek harfini değiştir: Her şifrelemede yeni rastgele değerler kullanıldığı için sonucun tamamı değişir."
       }
     },
     {
@@ -283,7 +301,6 @@
       "year": 2025,
       "start": "2025-12",
       "period": "Aralık 2025 – Ocak 2026",
-      "featured": false,
       "problem": "Java'nın hazır ArrayList veya HashMap sınıflarını kullanmak yasaktı; gereken her yapının sıfırdan yazılması ve gerçek bir işe yaraması gerekiyordu.",
       "solution": "B+ ağacı, graf, min-heap, hash tablosu, yığın, kuyruk ve seyrek matris ayrı sınıflar olarak yazıldı ve her biri kendi testleriyle denendi. Uygulamanın bir de C sürümü var.",
       "highlights": [
@@ -309,7 +326,62 @@
       "languages": {
         "Java": 2,
         "C": 2
+      },
+      "demo": {
+        "order": 3,
+        "title": "Dolan düğüm ikiye bölünür",
+        "text": "Bu ders projesinde hazır koleksiyonlar yasaktı; B+ ağacı dahil bütün veri yapılarını ekipçe kendimiz yazdık. Bir fiyat ekle, ağacın kendini nasıl dengelediğini izle."
       }
     }
+  ],
+  "sentences": [
+    "yapay zekâ ile öğrenciler için araçlar geliştiriyorum.",
+    "yapay zekâ ile kendi asistanımı geliştiriyorum.",
+    "yapay zekâ üzerine çalışıyorum ve öğrendiklerimi projeye çeviriyorum.",
+    "yapay zekâ modellerini kendi bilgisayarımda çalıştırıyorum.",
+    "yapay zekâ modellerini kendi görevlerimle ölçüyorum.",
+    "bilgisayar mühendisliği okuyorum ve üçüncü sınıftayım.",
+    "bilgisayar mühendisliği okuyorum ve yapay zekâ üzerine çalışıyorum.",
+    "kendi bilgisayarımda çalışan bir asistan geliştiriyorum.",
+    "kendi bilgisayarımda büyük modeller çalıştırıyorum.",
+    "kendi asistanımı telefondan da kullanıyorum.",
+    "kendi görevlerimle modelleri ölçüyorum.",
+    "C öğrenen öğrenciler için bir eklenti geliştiriyorum.",
+    "C öğrenen öğrenciler hatanın nedenini anlasın istiyorum.",
+    "C ile veri yapıları yazdık.",
+    "C ve Java ile bir ağaç yazdık.",
+    "Java ile parolaları şifreleyen bir uygulama yazdık.",
+    "Java ile veri yapıları yazdık ve hazır sınıf kullanmadık.",
+    "KodMentor hatanın nedenini anlatıyor ama hazır çözümü vermiyor.",
+    "KodMentor koda bakıyor ama hazır çözümü vermiyor.",
+    "KodMentor Türkçe konuşuyor ve sesli soru alıyor.",
+    "KodMentor TÜBİTAK desteği aldı.",
+    "Mira adını söyleyince dinliyor ve sesli cevap veriyor.",
+    "Mira telefonda çalışıyor ve sesli cevap veriyor.",
+    "asistanım belgelerimi okuyor ve sorularımı yanıtlıyor.",
+    "asistanım kaynak göstererek araştırma yapıyor.",
+    "asistanım riskli adımlardan önce onayımı istiyor.",
+    "bir konuyu en iyi onunla bir şey yaparken öğreniyorum.",
+    "bir uygulama yazarken yeni bir konu öğreniyorum.",
+    "bir yarışmaya katılmak istiyorum.",
+    "bir web ürünü yayınlamak istiyorum.",
+    "merak ettiğim konuları çalışan bir projeye çeviriyorum.",
+    "derste gördüğüm konuları çalışan bir projeye çeviriyorum.",
+    "siber güvenlik eğitimi aldım ve ağ güvenliğinin temellerini öğrendim.",
+    "siber savunma topluluğunun yönetim ekibindeyim.",
+    "bu site kütüphane kullanmadan yazıldı.",
+    "bu site kendi röntgenini çekebiliyor.",
+    "bu cümleyi küçük bir dil modeli yazıyor.",
+    "bu cümleyi sen de tamamlayabilirsin.",
+    "bu modeli senin tarayıcın çalıştırıyor.",
+    "küçük bir dil modeli sıradaki kelimeyi tahmin ediyor.",
+    "küçük modeller telefonda çalışıyor.",
+    "büyük modeller de sıradaki kelimeyi tahmin ediyor.",
+    "büyük modeller kendi bilgisayarımda çalışıyor.",
+    "staj için bana yazabilirsin.",
+    "proje için bana yazabilirsin.",
+    "öğrenciler için bir eklenti geliştiriyorum ve adını KodMentor koydum.",
+    "telefonum için bir uygulama geliştiriyorum ve adını Mira koydum.",
+    "öğrenciler hazır çözümü kopyalamasın istiyorum."
   ]
 }

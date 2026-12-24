@@ -125,15 +125,33 @@ function createPager(projects, currentIndex) {
   return nav;
 }
 
+/* Projenin denemesi varsa başlığıyla birlikte üst bölüme eklenir */
+function createDemoSection(project) {
+  const demo = createProjectDemo(project);
+  if (!demo) return null;
+
+  const section = createElement("section", "detail-demo");
+  section.setAttribute("aria-labelledby", "demo-title");
+  const title = createElement("h2", "", project.demo.title);
+  title.id = "demo-title";
+  section.append(title, demo);
+  return section;
+}
+
 function renderProject(projects, currentIndex) {
   const project = projects[currentIndex];
   document.title = `${project.title} | Muhammet AK`;
 
-  const cover = createElement("img", "detail-cover");
-  cover.src = project.image;
-  cover.alt = project.imageAlt;
-  cover.width = 640;
-  cover.height = 400;
+  // Üst bölüm: projenin renginde başlık ve deneme
+  const backLink = createElement("p", "back-link");
+  const allProjects = createElement("a", "", "Bütün projeler");
+  allProjects.href = "projects.html";
+  backLink.append(allProjects);
+
+  const topInner = createElement("div", "container");
+  topInner.append(...[backLink, createDetailHeader(project), createDemoSection(project)].filter(Boolean));
+  const top = createElement("div", `detail-top project-color project-color--${project.id}`);
+  top.append(topInner);
 
   const story = createElement("div", "detail-story");
   story.append(
@@ -143,20 +161,20 @@ function renderProject(projects, currentIndex) {
   );
   if (project.latest) story.append(createLatestSection(project.latest));
 
-  const top = createElement("div", "detail-top");
-  top.append(createDetailHeader(project), cover);
-
   const body = createElement("div", "detail-body");
   body.append(story, createFacts(project));
 
-  const article = createElement("article", "detail");
-  article.append(top);
-  if (project.capabilities) article.append(createCapabilities(project.capabilities));
-  if (project.gallery) article.append(createGallery(project.gallery));
-  article.append(body);
+  const content = createElement("div", "container detail-content");
+  content.append(body);
+  if (project.capabilities) content.append(createCapabilities(project.capabilities));
+  if (project.gallery) content.append(createGallery(project.gallery));
+  content.append(createPager(projects, currentIndex));
 
+  const article = createElement("article", "detail");
+  article.append(top, content);
+  projectContainer.className = "";
   projectContainer.setAttribute("aria-busy", "false");
-  projectContainer.replaceChildren(article, createPager(projects, currentIndex));
+  projectContainer.replaceChildren(article);
 }
 
 function renderNotFound() {
@@ -175,6 +193,7 @@ function renderNotFound() {
 
 async function loadProjectDetail() {
   if (!projectContainer) return;
+  projectContainer.className = "container section";
   renderStatus(projectContainer, "loading", "Proje yükleniyor...");
 
   const projectId = new URLSearchParams(window.location.search).get("id");

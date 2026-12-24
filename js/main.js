@@ -206,7 +206,7 @@ function createExternalLink(url, text, className, projectTitle) {
 }
 
 function createProjectCard(project, onFavoriteChange) {
-  const card = createElement("article", "project-card");
+  const card = createElement("article", `project-card project-color project-color--${project.id}`);
 
   const image = createElement("img", "project-image");
   image.src = project.image;

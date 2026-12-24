@@ -6,16 +6,15 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Muhammet AK hakkında: eğitimi, çalıştığı yapay zekâ konuları ve projelerinin zaman çizelgesi.">
   <title>Hakkımda | Muhammet AK</title>
-  <link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..700&family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg?v=3" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <!-- Tema tercihini sayfa çizilmeden önce uygular (yanıp sönmeyi önler) -->
   <script src="js/theme.js"></script>
   <script src="data/data.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/xray.js" defer></script>
   <script src="js/about.js" defer></script>
+  <script src="js/matrix.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -66,14 +65,14 @@
       </div>
     </section>
 
-    <section class="section section--first" aria-labelledby="topics-title">
+    <section class="section" aria-labelledby="topics-title">
       <div class="container">
         <header class="section-header">
           <h2 id="topics-title">Üzerinde çalıştığım konular</h2>
         </header>
 
         <article class="about-topic">
-          <img src="img/projects/kodmentor.svg" alt="Hatalı bir C döngüsünü işaretleyip sorunu, nedenini ve kontrol adımını gösteren KodMentor çizimi" width="640" height="400">
+          <img class="project-color project-color--kodmentor" src="img/projects/kodmentor.svg" alt="Hatalı bir C döngüsünü işaretleyip sorunu, nedenini ve kontrol adımını gösteren KodMentor çizimi" width="640" height="400">
           <div>
             <h3>Yapay zekâ ile öğrenmek</h3>
             <p>KodMentor, C öğrenen öğrenciler için geliştirdiğim bir VS Code eklentisi. 2026 yılında TÜBİTAK 2209-A desteği aldı. Koda bakıyor ama hazır çözümü vermiyor.</p>
@@ -83,7 +82,7 @@
         </article>
 
         <article class="about-topic">
-          <img src="img/projects/yerel-llm.svg" alt="Dizüstü bilgisayarın içinde dönen planla, kodla, test et döngüsü" width="640" height="400">
+          <img class="project-color project-color--yerel-llm" src="img/projects/yerel-llm.svg" alt="Dizüstü bilgisayarın içinde dönen planla, kodla, test et döngüsü" width="640" height="400">
           <div>
             <h3>Kendi bilgisayarımda çalışan yapay zekâ</h3>
             <p>Ders notlarımı ve dosyalarımı buluta yüklemek istemediğim için kendi asistanımı geliştiriyorum. PDF'lerim hakkındaki sorularımı yanıtlıyor, kaynak göstererek araştırma yapıyor, sunum ve rapor hazırlıyor. Kod yazarken riskli adımlardan önce onayımı istiyor.</p>
@@ -94,7 +93,7 @@
         </article>
 
         <article class="about-topic">
-          <img src="img/projects/tarif-maliyet.svg" alt="Tarif fiyatlarını tutan üç seviyeli bir B+ ağacı" width="640" height="400">
+          <img class="project-color project-color--tarif-maliyet" src="img/projects/tarif-maliyet.svg" alt="Tarif fiyatlarını tutan üç seviyeli bir B+ ağacı" width="640" height="400">
           <div>
             <h3>Veri yapıları ve yazılım tasarımı</h3>
             <p>Derslerde iki takım projesinde yer aldım. Tarif Maliyet Hesaplayıcı'da B+ ağacı, graf ve hash tablosu gibi yapıları hazır sınıflara başvurmadan Java ve C ile yazdık.</p>
@@ -110,10 +109,12 @@
         <header class="section-header">
           <h2 id="skills-title">Neler biliyorum?</h2>
         </header>
+        <!-- Proje / dil matrisi: data/data.json'dan js/matrix.js ile oluşturulur -->
+        <div class="matrix" id="language-matrix"></div>
         <dl class="info-list">
           <div class="info-row">
             <dt>Projelerimde kullandığım diller</dt>
-            <dd>C, Java, Python, TypeScript, JavaScript, SQL, HTML/CSS</dd>
+            <dd>C, Java, Kotlin, Python, TypeScript, JavaScript, SQL, HTML/CSS</dd>
           </div>
           <div class="info-row">
             <dt>Çalıştığım diğer diller</dt>
@@ -192,10 +193,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span class="current-year">2026</span> Muhammet AK · Tüm hakları saklıdır.</p>
+      <p>&copy; <span class="current-year">2026</span> Muhammet AK. Tüm hakları saklıdır.</p>
       <ul class="footer-links">
         <li><a href="https://github.com/Muhammetak-ceng" target="_blank" rel="noopener noreferrer" aria-label="GitHub (yeni sekmede açılır)">GitHub</a></li>
         <li><a href="mailto:akmuhammet.dev@gmail.com">E-posta</a></li>
+        <li><button type="button" class="link-button" data-xray-toggle aria-pressed="false">Sayfanın röntgeni</button></li>
       </ul>
     </div>
   </footer>

@@ -53,7 +53,7 @@ function buildFileSystem(projects) {
       "yetenekler.txt": {
         url: "about.html",
         lines: [
-          "Diller:         C, Java, Python, TypeScript, JavaScript, SQL, HTML/CSS",
+          "Diller:         C, Java, Kotlin, Python, TypeScript, JavaScript, SQL, HTML/CSS",
           "Yapay zekâ:     Ollama, llama-server, RAG",
           "Siber güvenlik: OWASP Top 10, LLM güvenliği, OSINT",
         ],
