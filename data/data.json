@@ -59,11 +59,24 @@
           "Deney kaydı"
         ]
       },
-      "demo": {
-        "order": 2,
-        "title": "Bu döngü neden bitmiyor?",
-        "text": "KodMentor, C öğrenenler için Türkçe konuşan bir VS Code eklentisi. Hatayı düzeltmez; sorunu, nedenini ve nasıl kontrol edileceğini söyler. Programı çalıştır, aynı biçimde cevap versin."
-      }
+      "demos": [
+        {
+          "type": "debugger",
+          "title": "Bu döngü neden bitmiyor?",
+          "text": "KodMentor, C öğrenenler için Türkçe konuşan bir VS Code eklentisi. Hatayı düzeltmez; sorunu, nedenini ve nasıl kontrol edileceğini söyler. Programı çalıştır, hatayı sen bul."
+        }
+      ],
+      "homeOrder": 2,
+      "gallery": [
+        {
+          "src": "img/projects/kodmentor/vscode.webp",
+          "alt": "VS Code içinde solda bitmeyen döngülü bir C dosyası, sağda KodMentor eklentisinin başlangıç ekranı",
+          "caption": "KodMentor, VS Code içinde: solda C dosyası, sağda eklentinin başlangıç ekranı.",
+          "width": 1440,
+          "height": 900,
+          "onHome": true
+        }
+      ]
     },
     {
       "id": "yerel-llm",
@@ -183,11 +196,19 @@
         "date": "2026-12-24",
         "commits": 130
       },
-      "demo": {
-        "order": 1,
-        "title": "35 milyar parametre bir dizüstüne sığar mı?",
-        "text": "Asistanım internetteki bir sunucuda değil, 8 GB ekran kartlı kendi bilgisayarımda çalışıyor. Bunu mümkün kılan şey sayıları daha az bitle saklamak. Kendin dene."
-      }
+      "demos": [
+        {
+          "type": "memory",
+          "title": "35 milyar parametre bir dizüstüne sığar mı?",
+          "text": "Asistanım internetteki bir sunucuda değil, 8 GB ekran kartlı kendi bilgisayarımda çalışıyor. Bunu mümkün kılan, modelin sayılarını daha az bitle saklamak. Farklı boyutları kendin dene."
+        },
+        {
+          "type": "writer",
+          "title": "Bir dil modeli cümleyi nasıl kurar?",
+          "text": "Her adımda tek soruyu yanıtlar: Sıradaki kelime ne? Buradaki küçük model, 21 cümlede hangi iki kelimeden sonra hangisinin geldiğini saydı. Emin olduğu kelimeyi geniş ve kalın yazar. Asistanımın kullandığı büyük model de kelime kelime ilerler, yalnızca çok daha fazlasını görmüştür."
+        }
+      ],
+      "homeOrder": 1
     },
     {
       "id": "web-portfolyo",
@@ -210,8 +231,8 @@
       "problem": "Projelerim farklı depolara dağılmıştı ve çoğu herkese açık değil. Ne yaptığımı tek yerden gösterebileceğim bir sayfaya ihtiyacım vardı.",
       "solution": "Bütün projeler tek bir JSON dosyasında duruyor. Kartlar, detay sayfaları, denemeler, dil matrisi, zaman çizelgesi ve terminal aynı veriden JavaScript ile oluşturuluyor; yeni proje eklemek için HTML yazmak gerekmiyor.",
       "highlights": [
-        "Tarayıcıda çalışan ve cümleyi kelime kelime tamamlayan küçük dil modeli",
         "Beş projenin her biri için sayfada çalışan bir deneme",
+        "Kelime kelime cümle kuran, tarayıcıda çalışan küçük dil modeli",
         "Sayfanın etiketlerini, Grid ve Flexbox kutularını gösteren röntgen modu",
         "Klasörler arasında gezilen, geçmiş ve Tab tamamlama destekli terminal",
         "Türkçe harflere duyarlı arama, kategori filtresi ve favoriler",
@@ -231,11 +252,13 @@
         "JavaScript": 2,
         "HTML/CSS": 2
       },
-      "demo": {
-        "order": 5,
-        "title": "Bu sitenin içini gör",
-        "text": "Hazır kütüphane ya da şablon yok; yalnızca HTML, CSS ve JavaScript. Röntgeni aç, hangi kutunun hangi etiketle ve düzenle kurulduğunu sayfanın üstünde gör."
-      }
+      "demos": [
+        {
+          "type": "xray",
+          "title": "Bu sitenin içini gör",
+          "text": "Hazır kütüphane ya da şablon yok; yalnızca HTML, CSS ve JavaScript. Röntgeni aç, hangi kutunun hangi etiketle ve düzenle kurulduğunu sayfanın üstünde gör."
+        }
+      ]
     },
     {
       "id": "sifre-yoneticisi",
@@ -277,11 +300,13 @@
         "Java": 2,
         "SQL": 1
       },
-      "demo": {
-        "order": 4,
-        "title": "Bir harf değişir, hepsi değişir",
-        "text": "Parolaları AES-256 ile saklayan bir Java uygulaması. Buradaki yazının tek harfini değiştir: Her şifrelemede yeni rastgele değerler kullanıldığı için sonucun tamamı değişir."
-      }
+      "demos": [
+        {
+          "type": "cipher",
+          "title": "Bir harf değişir, hepsi değişir",
+          "text": "Parolaları AES-256 ile saklayan bir Java uygulaması. Buradaki yazının tek harfini değiştir: Her şifrelemede yeni rastgele değerler kullanıldığı için sonucun tamamı değişir."
+        }
+      ]
     },
     {
       "id": "tarif-maliyet",
@@ -327,61 +352,36 @@
         "Java": 2,
         "C": 2
       },
-      "demo": {
-        "order": 3,
-        "title": "Dolan düğüm ikiye bölünür",
-        "text": "Bu ders projesinde hazır koleksiyonlar yasaktı; B+ ağacı dahil bütün veri yapılarını ekipçe kendimiz yazdık. Bir fiyat ekle, ağacın kendini nasıl dengelediğini izle."
-      }
+      "demos": [
+        {
+          "type": "tree",
+          "title": "Dolan düğüm ikiye bölünür",
+          "text": "Bu ders projesinde hazır koleksiyonlar yasaktı; B+ ağacı dahil bütün veri yapılarını ekipçe kendimiz yazdık. Bir fiyat ekle, ağacın kendini nasıl dengelediğini izle."
+        }
+      ]
     }
   ],
   "sentences": [
-    "yapay zekâ ile öğrenciler için araçlar geliştiriyorum.",
-    "yapay zekâ ile kendi asistanımı geliştiriyorum.",
-    "yapay zekâ üzerine çalışıyorum ve öğrendiklerimi projeye çeviriyorum.",
-    "yapay zekâ modellerini kendi bilgisayarımda çalıştırıyorum.",
-    "yapay zekâ modellerini kendi görevlerimle ölçüyorum.",
-    "bilgisayar mühendisliği okuyorum ve üçüncü sınıftayım.",
-    "bilgisayar mühendisliği okuyorum ve yapay zekâ üzerine çalışıyorum.",
-    "kendi bilgisayarımda çalışan bir asistan geliştiriyorum.",
-    "kendi bilgisayarımda büyük modeller çalıştırıyorum.",
-    "kendi asistanımı telefondan da kullanıyorum.",
-    "kendi görevlerimle modelleri ölçüyorum.",
-    "C öğrenen öğrenciler için bir eklenti geliştiriyorum.",
-    "C öğrenen öğrenciler hatanın nedenini anlasın istiyorum.",
-    "C ile veri yapıları yazdık.",
-    "C ve Java ile bir ağaç yazdık.",
-    "Java ile parolaları şifreleyen bir uygulama yazdık.",
-    "Java ile veri yapıları yazdık ve hazır sınıf kullanmadık.",
-    "KodMentor hatanın nedenini anlatıyor ama hazır çözümü vermiyor.",
-    "KodMentor koda bakıyor ama hazır çözümü vermiyor.",
-    "KodMentor Türkçe konuşuyor ve sesli soru alıyor.",
-    "KodMentor TÜBİTAK desteği aldı.",
-    "Mira adını söyleyince dinliyor ve sesli cevap veriyor.",
-    "Mira telefonda çalışıyor ve sesli cevap veriyor.",
-    "asistanım belgelerimi okuyor ve sorularımı yanıtlıyor.",
-    "asistanım kaynak göstererek araştırma yapıyor.",
-    "asistanım riskli adımlardan önce onayımı istiyor.",
-    "bir konuyu en iyi onunla bir şey yaparken öğreniyorum.",
-    "bir uygulama yazarken yeni bir konu öğreniyorum.",
-    "bir yarışmaya katılmak istiyorum.",
-    "bir web ürünü yayınlamak istiyorum.",
-    "merak ettiğim konuları çalışan bir projeye çeviriyorum.",
-    "derste gördüğüm konuları çalışan bir projeye çeviriyorum.",
-    "siber güvenlik eğitimi aldım ve ağ güvenliğinin temellerini öğrendim.",
-    "siber savunma topluluğunun yönetim ekibindeyim.",
-    "bu site kütüphane kullanmadan yazıldı.",
-    "bu site kendi röntgenini çekebiliyor.",
-    "bu cümleyi küçük bir dil modeli yazıyor.",
-    "bu cümleyi sen de tamamlayabilirsin.",
-    "bu modeli senin tarayıcın çalıştırıyor.",
-    "küçük bir dil modeli sıradaki kelimeyi tahmin ediyor.",
-    "küçük modeller telefonda çalışıyor.",
-    "büyük modeller de sıradaki kelimeyi tahmin ediyor.",
-    "büyük modeller kendi bilgisayarımda çalışıyor.",
-    "staj için bana yazabilirsin.",
-    "proje için bana yazabilirsin.",
-    "öğrenciler için bir eklenti geliştiriyorum ve adını KodMentor koydum.",
-    "telefonum için bir uygulama geliştiriyorum ve adını Mira koydum.",
-    "öğrenciler hazır çözümü kopyalamasın istiyorum."
+    "asistanım kendi bilgisayarımda çalışır.",
+    "asistanım belgelerimi okur ve sorularımı yanıtlar.",
+    "asistanım belgelerimi okur ve kaynağını gösterir.",
+    "asistanım internette araştırma yapar ve kaynağını gösterir.",
+    "asistanım internette araştırma yapar ve bana rapor yazar.",
+    "asistanım tek cümleden sunum hazırlar.",
+    "asistanım tek cümleden rapor hazırlar.",
+    "asistanım riskli bir adımdan önce bana sorar.",
+    "Mira adını duyunca uyanır ve sesli cevap verir.",
+    "Mira adını duyunca uyanır ve beni dinler.",
+    "Mira telefonumda çalışır ve sesli cevap verir.",
+    "Mira soruyu bilgisayarıma iletir ve cevabı sesli okur.",
+    "büyük model bilgisayarımda çalışır.",
+    "büyük model yavaştır ama iyi anlar.",
+    "küçük model telefonumda çalışır.",
+    "küçük model hızlıdır ama bazen yanılır.",
+    "dil modeli sıradaki kelimeyi tahmin eder.",
+    "dil modeli cümleyi kelime kelime kurar.",
+    "bu cümleyi birlikte kuruyoruz.",
+    "bu cümleyi senin tarayıcın kuruyor.",
+    "bu kelimeyi sen de seçebilirsin."
   ]
 }

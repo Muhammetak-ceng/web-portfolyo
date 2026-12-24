@@ -2,11 +2,9 @@
    style.css — Sitenin tek stil dosyası
    Fikir: projeler anlatılmaz, denenir. Her projenin bir rengi vardır (.project-color);
    ana sayfadaki bölüm, proje kartı ve detay sayfası aynı rengi kullanır.
-   Yazı tipi Anybody'nin genişliği ve kalınlığı ayrı ayrı değişir; girişte bir kelimenin
-   ne kadar geniş olduğu, dil modelinin o kelimeden ne kadar emin olduğunu gösterir.
 
    1. Yazı tipleri ve değişkenler   2. Temel stiller   3. Yardımcı sınıflar ve butonlar
-   4. Üst bilgi     5. Giriş (dil modeli)   6. Denenebilir projeler
+   4. Üst bilgi     5. Giriş     6. Denenebilir projeler
    7. Denemeler     8. Terminal ve çağrı    9. Kartlar ve araç çubuğu
    10. Durum kutuları ve GitHub   11. Proje detayı   12. Hakkımda
    13. İletişim     14. Alt bilgi   15. Röntgen modu
@@ -529,37 +527,81 @@ button:disabled {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-/* ---------- 5. Giriş: cümleyi yazan dil modeli ---------- */
+/* ---------- 5. Giriş ---------- */
 .hero {
-  padding-block: clamp(1rem, 3vw, 2.5rem) var(--space-xl);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) var(--space-xl);
   background-color: var(--field);
   color: var(--on-field);
 }
 
-/* Başlık ve modelin cümlesi tek bir paragraf gibi akar */
-.writer {
-  min-height: 5.4em;
-  font-family: var(--font-display);
-  font-size: clamp(2.05rem, 5.5vw, 4.6rem);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+.hero-grid {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
 }
 
-.writer h1,
-.writer p {
-  display: inline;
-  font-size: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  text-wrap: wrap;
-}
-
-.writer h1 {
-  font-stretch: 125%;
+.hero h1 {
+  font-size: clamp(1.9rem, 10.4vw, 4.4rem);
+  font-stretch: 122%;
   font-weight: 900;
 }
 
-/* Olasılık js/home.js'ten gelir: emin olunan kelime geniş ve kalın, olunmayan dar ve ince */
+.hero-lead {
+  max-width: 34rem;
+  margin-block: var(--space-md) var(--space-sm);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--space-md);
+}
+
+/* Gerçek ekran görüntüleri: bilgisayar arkada, telefon önünde */
+.hero-figure {
+  position: relative;
+  padding-bottom: 12%;
+}
+
+.hero-figure img {
+  border: 3px solid var(--ink);
+  background-color: #ffffff;
+}
+
+.hero-desktop {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.hero-phone {
+  position: absolute;
+  right: -0.4rem;
+  bottom: 0;
+  width: 25%;
+  border-radius: clamp(10px, 1.6vw, 22px);
+}
+
+.hero-figure figcaption {
+  max-width: 70%;
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+}
+
+/* Cümle kuran dil modeli (js/demos/writer.js) */
+.writer-text {
+  min-height: 2.3em;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 3.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: wrap;
+}
+
+/* Olasılık JavaScript'ten gelir: emin olunan kelime geniş ve kalın, olunmayan dar ve ince */
 .writer-word,
 .candidate-word {
   font-stretch: var(--word-width);
@@ -577,7 +619,7 @@ button:disabled {
 }
 
 /* Yazım imleci */
-#writer-text::after {
+.writer-text::after {
   content: "";
   display: inline-block;
   width: 0.09em;
@@ -587,23 +629,9 @@ button:disabled {
   background-color: currentColor;
 }
 
-.writer-panel {
-  display: grid;
-  gap: var(--space-md) var(--space-lg);
-  padding-block: var(--space-md);
-}
-
-.writer-panel[hidden] {
-  display: none;
-}
-
 .writer-question {
   margin-bottom: 0.6rem;
-  font-family: var(--font-body);
-  font-size: 1.1rem;
-  font-stretch: 100%;
   font-weight: 700;
-  letter-spacing: 0;
 }
 
 .candidates {
@@ -652,28 +680,6 @@ button:disabled {
 
 .writer-controls .demo-field {
   flex: 1 1 11rem;
-}
-
-.hero-foot {
-  display: grid;
-  gap: var(--space-sm) var(--space-xl);
-  padding-top: var(--space-md);
-  border-top: 2px solid currentColor;
-}
-
-.hero-foot p {
-  max-width: 44rem;
-  font-size: 1.25rem;
-  font-weight: 500;
-}
-
-.hero-foot .hero-note {
-  font-size: 1rem;
-  font-weight: 400;
-}
-
-.hero-foot a {
-  color: inherit;
 }
 
 /* ---------- 6. Denenebilir projeler ---------- */
@@ -785,6 +791,13 @@ html.dark .project-color--web-portfolyo {
 
 .exhibit-link {
   font-weight: 700;
+}
+
+.exhibit-picture {
+  width: 100%;
+  margin-top: var(--space-md);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
 }
 
 /* ---------- 7. Denemeler (js/demos/) ---------- */
@@ -1646,8 +1659,10 @@ html.dark .terminal {
   border-top: 2px solid currentColor;
 }
 
-.detail-demo h2 {
-  margin-bottom: var(--space-lg);
+.detail-demo-text {
+  max-width: 44rem;
+  margin-block: var(--space-sm) var(--space-lg);
+  font-size: 1.15rem;
 }
 
 .detail-content {
@@ -2298,7 +2313,6 @@ html.dark .site-footer {
     gap: var(--space-lg);
   }
 
-  .hero-foot,
   .demo-memory {
     grid-template-columns: 1fr 1fr;
     column-gap: var(--space-lg);
@@ -2350,8 +2364,21 @@ html.dark .site-footer {
     gap: var(--space-xl);
   }
 
-  .writer-panel {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.3rem, 5.4vw, 4.4rem);
+  }
+
+  .demo-writer {
     grid-template-columns: 1fr 22rem;
+    column-gap: var(--space-xl);
+  }
+
+  .demo-writer > .writer-text {
+    grid-column: 1 / -1;
   }
 
   .candidates {
@@ -2369,6 +2396,26 @@ html.dark .site-footer {
 
   .exhibit-header h2 {
     grid-row: 1 / 3;
+  }
+
+  /* Ekran görüntüsü varsa yazılar solda alt alta, görüntü sağda */
+  .exhibit-header--picture {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .exhibit-header--picture > :not(.exhibit-picture) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .exhibit-header--picture .exhibit-text {
+    margin-top: var(--space-sm);
+  }
+
+  .exhibit-header--picture .exhibit-picture {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    margin-top: 0;
   }
 
   /* Denemenin sütunları, üstündeki başlık ve açıklamayla aynı hizadadır */
@@ -2389,23 +2436,6 @@ html.dark .site-footer {
 
   .exhibit-text {
     margin-top: 0;
-  }
-
-  /* Şifreleme ve röntgen denemelerinde açıklama ile deneme yan yana durur */
-  .exhibit.project-color--sifre-yoneticisi .exhibit-inner,
-  .exhibit.project-color--web-portfolyo .exhibit-inner {
-    grid-template-columns: 5fr 7fr;
-    align-items: start;
-  }
-
-  .exhibit.project-color--sifre-yoneticisi .exhibit-header,
-  .exhibit.project-color--web-portfolyo .exhibit-header {
-    display: block;
-  }
-
-  .exhibit.project-color--sifre-yoneticisi .exhibit-text,
-  .exhibit.project-color--web-portfolyo .exhibit-text {
-    margin-top: var(--space-sm);
   }
 
   .terminal-grid {

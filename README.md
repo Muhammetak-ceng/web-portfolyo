@@ -8,15 +8,15 @@ Yazı tipleri Google Fonts'taki açık lisanslı `Anybody` ve `Commissioner`; do
 
 ## Sitenin amacı
 
-Bilgisayar mühendisliği öğrencisi **Muhammet AK**'ın projelerini tek yerden tanıtmak. Site projeleri yalnızca anlatmaz, **ziyaretçinin denemesine açar**: ana sayfada beş projenin her birinin sayfada çalışan küçük bir denemesi vardır. Ziyaretçi ayrıca projeleri arayıp filtreleyebilir, favorilere ekleyebilir, siteyi terminalden komutla gezebilir ve iletişim formuyla mesaj hazırlayabilir.
+Bilgisayar mühendisliği öğrencisi **Muhammet AK**'ın projelerini tek yerden tanıtmak. Site projeleri yalnızca anlatmaz, **ziyaretçinin denemesine açar**: beş projenin her birinin sayfada çalışan küçük bir denemesi vardır. Ziyaretçi ayrıca projeleri arayıp filtreleyebilir, favorilere ekleyebilir, siteyi terminalden komutla gezebilir ve iletişim formuyla mesaj hazırlayabilir.
 
 ## Sayfalar
 
 | Sayfa | Dosya | İçerik |
 |---|---|---|
-| Ana sayfa | `index.html` | Cümleyi kelime kelime tamamlayan küçük dil modeli, beş projenin denemesi, komutla gezilen terminal |
+| Ana sayfa | `index.html` | Gerçek ekran görüntülü tanıtım, üzerinde çalışılan iki projenin denemesi, diğer projeler ve komutla gezilen terminal |
 | Projeler | `projects.html` | Arama, kategori ve favori filtresi; GitHub API'den canlı depo listesi ve dil dağılımı |
-| Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sayfa: projenin denemesi, sorun, çözüm, özellikler; önceki / sonraki proje |
+| Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sayfa: projenin denemesi, sorun, çözüm, özellikler, varsa ekran görüntüleri; önceki / sonraki proje |
 | Hakkımda | `about.html` | Eğitim bilgileri, çalışılan konular, projelerde kullanılan dilleri gösteren matris, yetkinlikler, eğitimler, hedefler ve verilerden oluşturulan proje zaman çizelgesi |
 | İletişim | `contact.html` | Doğrulanan, taslağı saklanan ve mesajı e-posta uygulamasında hazır açan form |
 | Hata sayfası | `404.html` | Olmayan bir adrese gidilince GitHub Pages'in gösterdiği sayfa |
@@ -27,8 +27,8 @@ Hepsi JavaScript ile yazıldı, hazır kütüphane kullanılmadı. Sonuçlar o a
 
 | Deneme | Ne yapar? | Dosya |
 |---|---|---|
-| Dil modeli (giriş) | `data.json`'daki cümlelerde hangi kelimenin hangisinden sonra geldiğini sayar, sıradaki kelimelerin olasılığını hesaplar. Kelimenin genişliği ve kalınlığı olasılığını gösterir | `js/word-model.js`, `js/home.js` |
 | Yerel LLM Asistanı | Bir modelin 8 GB ekran kartı ve 32 GB RAM'e sığıp sığmadığını hesaplar: parametre × bit ÷ 8 | `js/demos/memory.js` |
+| Yerel LLM Asistanı (ikinci deneme) | Küçük bir dil modeli: `data.json`'daki cümlelerde hangi iki kelimeden sonra hangi kelimenin geldiğini sayar, sıradaki kelimelerin olasılığını hesaplar. Kelimenin genişliği ve kalınlığı olasılığını gösterir | `js/word-model.js`, `js/demos/writer.js` |
 | KodMentor | Bitmeyen bir C döngüsünü satır satır çalıştırır, hatayı "Sorun, Nedeni, Kontrol adımı" biçiminde açıklar | `js/demos/debugger.js` |
 | Tarif Maliyet Hesaplayıcı | Sayı eklenen, dolan düğümü bölünen ve içinde arama yapılan bir B+ ağacı | `js/demos/tree.js` |
 | Şifre Yöneticisi | Yazıyı tarayıcının Web Crypto aracıyla AES-256-GCM kullanarak şifreler ve çözer | `js/demos/cipher.js` |
@@ -61,8 +61,8 @@ web-portfolyo/
 │   ├── main.js              # Ortak: menü, tema, veri çekme, durum kutuları, proje kartı, favoriler
 │   ├── xray.js              # Röntgen modu
 │   ├── word-model.js        # Küçük dil modeli: sayma ve olasılık hesabı
-│   ├── home.js              # Ana sayfa: cümle yazan giriş ve denenebilir projeler
-│   ├── demos/               # Proje denemeleri: memory, debugger, tree, cipher ve listesi (index.js)
+│   ├── home.js              # Ana sayfa: denenebilir projeler ve diğer proje kartları
+│   ├── demos/               # Proje denemeleri: memory, writer, debugger, tree, cipher ve listesi (index.js)
 │   ├── terminal.js          # Ana sayfadaki terminal
 │   ├── projects.js          # Arama, filtreleme ve GitHub API
 │   ├── project-detail.js    # Proje detay sayfası
@@ -104,22 +104,22 @@ Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır v
 | Gereksinim | Konum |
 |---|---|
 | En az 3 ayrı sayfa | 5 HTML dosyası (yukarıdaki tablo) |
-| Ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (`index.html` 32) |
-| Anlamsal etiketler | `header` (`index.html` 28), `nav` (32), `main` (50), `section` (52), `footer` (132); `article` (`about.html` 74); `search` (`projects.html` 56) |
+| Ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (`index.html` 29) |
+| Anlamsal etiketler | `header` (`index.html` 25), `nav` (29), `main` (47), `section` (48), `footer` (121); `article` (`about.html` 74); `search` (`projects.html` 56) |
 | `meta viewport` | Her sayfada 5. satır |
 | Doğrulama nitelikli form | `contact.html` 64: `required`, `type="email"`, `minlength`, `maxlength` |
-| Anlamlı `alt` metni | `about.html` 75; proje görselleri için `data/data.json` içindeki `imageAlt` |
+| Anlamlı `alt` metni | `about.html` 75; `index.html` içindeki ekran görüntüleri; proje görselleri için `data/data.json` içindeki `imageAlt` ve `alt` |
 
 ### CSS (`css/style.css`)
 | Gereksinim | Satır |
 |---|---|
-| CSS değişkenleri | `:root` 59, koyu tema `html.dark` 106, proje renkleri `.project-color` 681 |
-| Flexbox | `.header-inner` 385, `.candidates` 609, `.toolbar` 1457 |
-| CSS Grid | `.exhibit-inner` 761, `.memory-cells` 945, `.card-grid` 1352, `.contact-grid` 1961 |
-| Mobilde açılıp kapanan menü | `.main-nav` 413, `.main-nav.is-open` 425 |
-| Medya sorguları | `640px` 2266, `768px` 2285, `1024px` 2347 |
-| Geçiş ve animasyon | `transition` 313, `@view-transition` 2223, `@keyframes settle` 2228, `@keyframes spin` 2235, `@keyframes pop` 2241; hareket azaltma tercihi `prefers-reduced-motion` 2248 |
-| `:hover` ve `:focus` | `:focus-visible` 234, `.btn-primary:hover` 326, `.form-control:focus` 2020 |
+| CSS değişkenleri | `:root` 57, koyu tema `html.dark` 104, proje renkleri `.project-color` 687 |
+| Flexbox | `.header-inner` 383, `.candidates` 637, `.toolbar` 1470 |
+| CSS Grid | `.exhibit-inner` 767, `.memory-cells` 958, `.card-grid` 1365, `.contact-grid` 1976 |
+| Mobilde açılıp kapanan menü | `.main-nav` 411, `.main-nav.is-open` 423 |
+| Medya sorguları | `640px` 2281, `768px` 2300, `1024px` 2361 |
+| Geçiş ve animasyon | `transition` 311, `@view-transition` 2238, `@keyframes settle` 2243, `@keyframes spin` 2250, `@keyframes pop` 2256; hareket azaltma tercihi `prefers-reduced-motion` 2263 |
+| `:hover` ve `:focus` | `:focus-visible` 232, `.btn-primary:hover` 324, `.form-control:focus` 2035 |
 
 ### Duyarlı düzen
 
@@ -145,7 +145,7 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
 | 3+ farklı olay | `click` (`js/main.js` 299), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 344) |
-| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createExhibit` (`js/home.js` 153), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 141), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
+| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createExhibit` (`js/home.js` 14), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 138), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
 | `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 258), `setupMobileNav` (`js/main.js` 288), `setActiveFilterButton` (`js/projects.js` 145), `toggleXray` (`js/xray.js` 87) |
 
@@ -228,7 +228,7 @@ Yerelde VS Code **Live Server** ile ya da `python -m http.server 5500` komutuyla
 **Benim yaptıklarım ve kararlarım:**
 
 - Konuyu ve sitenin terminal komutlarıyla (`cd`, `ls`, `cat`) gezilmesi fikrini ben belirledim.
-- Hazır bir portfolyoya benzemesini istemedim; tasarımı bu nedenle iki kez baştan yaptırdım.
+- Hazır bir portfolyoya benzemesini istemedim; tasarımı bu nedenle iki kez baştan yaptırdım. Son denemede girişi kalabalık bulup sadeleştirttim ve gerçek ekran görüntüleri koydurdum.
 - Projeler sayfasının GitHub hesabıma bağlanmasını istedim: herkese açık depolarım ve kullanılan diller GitHub API'den canlı gelir. Commit listesi gibi gereksiz bulduğum kısımları çıkarttım.
 - Tanıtılan projeleri, eğitim bilgilerimi ve Hakkımda sayfasının içeriğini ben sağladım.
 - Ara sürümleri deneyip beğenmediğim yerleri (ilk terminal komutları, Hakkımda metni, logo) değiştirttim; telefonda fark ettiğim terminal kaydırma sorununu düzelttirdim.

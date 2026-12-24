@@ -125,31 +125,33 @@ function createPager(projects, currentIndex) {
   return nav;
 }
 
-/* Projenin denemesi varsa başlığıyla birlikte üst bölüme eklenir */
-function createDemoSection(project) {
-  const demo = createProjectDemo(project);
-  if (!demo) return null;
-
+function createDemoSection(demoInfo, data) {
   const section = createElement("section", "detail-demo");
-  section.setAttribute("aria-labelledby", "demo-title");
-  const title = createElement("h2", "", project.demo.title);
-  title.id = "demo-title";
-  section.append(title, demo);
+  const titleId = `demo-${demoInfo.type}`;
+  section.setAttribute("aria-labelledby", titleId);
+  const title = createElement("h2", "", demoInfo.title);
+  title.id = titleId;
+  section.append(title, createElement("p", "detail-demo-text", demoInfo.text), createDemo(demoInfo, data));
   return section;
 }
 
-function renderProject(projects, currentIndex) {
+function renderProject(data, currentIndex) {
+  const { projects } = data;
   const project = projects[currentIndex];
   document.title = `${project.title} | Muhammet AK`;
 
-  // Üst bölüm: projenin renginde başlık ve deneme
+  // Üst bölüm: projenin renginde başlık ve denemeler
   const backLink = createElement("p", "back-link");
   const allProjects = createElement("a", "", "Bütün projeler");
   allProjects.href = "projects.html";
   backLink.append(allProjects);
 
   const topInner = createElement("div", "container");
-  topInner.append(...[backLink, createDetailHeader(project), createDemoSection(project)].filter(Boolean));
+  topInner.append(
+    backLink,
+    createDetailHeader(project),
+    ...project.demos.map((demoInfo) => createDemoSection(demoInfo, data))
+  );
   const top = createElement("div", `detail-top project-color project-color--${project.id}`);
   top.append(topInner);
 
@@ -206,7 +208,7 @@ async function loadProjectDetail() {
       renderNotFound();
       return;
     }
-    renderProject(data.projects, currentIndex);
+    renderProject(data, currentIndex);
   } catch (error) {
     console.error("Proje yüklenemedi:", error);
     renderStatus(projectContainer, "error", DATA_ERROR_MESSAGE, loadProjectDetail);

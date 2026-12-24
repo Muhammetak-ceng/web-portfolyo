@@ -13,11 +13,8 @@
   <script src="data/data.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/xray.js" defer></script>
-  <script src="js/word-model.js" defer></script>
   <script src="js/demos/memory.js" defer></script>
   <script src="js/demos/debugger.js" defer></script>
-  <script src="js/demos/tree.js" defer></script>
-  <script src="js/demos/cipher.js" defer></script>
   <script src="js/demos/index.js" defer></script>
   <script src="js/home.js" defer></script>
   <script src="js/terminal.js" defer></script>
@@ -48,52 +45,44 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Giriş: cümleyi js/word-model.js'teki küçük dil modeli tamamlar -->
     <section class="hero" aria-labelledby="intro-title">
-      <div class="container">
-        <div class="writer">
+      <div class="container hero-grid">
+        <div>
           <h1 id="intro-title">Merhaba, ben Muhammet.</h1>
-          <p id="writer-text">Yapay zekâ üzerine projeler geliştiriyorum.</p>
-        </div>
-        <p class="visually-hidden" id="writer-status" role="status"></p>
-
-        <div class="writer-panel" id="writer-panel" hidden>
-          <div>
-            <h2 class="writer-question" id="writer-question">Sıradaki kelime ne olsun?</h2>
-            <div class="candidates" id="writer-candidates"></div>
-          </div>
-          <div class="writer-controls">
-            <div class="demo-field">
-              <label for="writer-randomness">Rastgelelik</label>
-              <input class="range" type="range" id="writer-randomness" min="0.3" max="3" step="0.1" value="1">
-            </div>
-            <div class="demo-buttons">
-              <button type="button" class="btn btn-solid" id="writer-write">Model yazsın</button>
-              <button type="button" class="btn btn-line" id="writer-restart">Baştan</button>
-            </div>
+          <p class="hero-lead">
+            Kendi bilgisayarımda çalışan bir yapay zekâ asistanı ve C öğrenenler için
+            Türkçe konuşan bir VS Code eklentisi geliştiriyorum.
+          </p>
+          <p>Recep Tayyip Erdoğan Üniversitesi'nde bilgisayar mühendisliği üçüncü sınıf öğrencisiyim.</p>
+          <div class="hero-actions">
+            <a href="projects.html" class="btn btn-primary">Projelerim</a>
+            <a href="about.html" class="btn btn-outline">Hakkımda</a>
           </div>
         </div>
 
-        <div class="hero-foot">
-          <p>
-            Bilgisayar mühendisliği üçüncü sınıf öğrencisiyim. Projelerimi burada yalnızca anlatmıyorum;
-            aşağıdaki beşini de sayfadan ayrılmadan deneyebilirsin.
-          </p>
-          <p class="hero-note">
-            Yukarıdaki cümleyi tarayıcında çalışan küçük bir dil modeli yazıyor. Benim yazdığım
-            <span id="writer-size">48</span> cümlede hangi kelimenin hangisinden sonra geldiğini saydı.
-            Emin olduğu kelime geniş ve kalın görünür. Bazen de uydurur; doğrusu
-            <a href="about.html">Hakkımda</a> sayfasında.
-          </p>
-        </div>
+        <figure class="hero-figure">
+          <img class="hero-desktop" src="img/projects/yerel-llm/arastirma.webp" alt="Yerel LLM Asistanı'nın bilgisayar ekranı: James Webb teleskobu sorusuna kaynaklı bir cevap" width="1264" height="800" fetchpriority="high">
+          <img class="hero-phone" src="img/projects/yerel-llm/canli.webp" alt="Aynı asistanın telefondaki sesli konuşma ekranı" width="384" height="820">
+          <figcaption>Geliştirdiğim asistan, bilgisayarda ve telefonda.</figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- Denenebilir projeler: data/data.json'dan js/home.js ile oluşturulur -->
     <div id="exhibits"></div>
 
+    <section class="section" aria-labelledby="others-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="others-title">Diğer projelerim</h2>
+          <a href="projects.html">Bütün projeler</a>
+        </header>
+        <div class="card-grid" id="other-projects"></div>
+      </div>
+    </section>
+
     <!-- Terminal: komutlar js/terminal.js içinde tanımlıdır -->
-    <section class="section terminal-section" aria-labelledby="terminal-title">
+    <section class="section section--tint terminal-section" aria-labelledby="terminal-title">
       <div class="container terminal-grid">
         <div>
           <h2 id="terminal-title">Siteyi terminalden gez</h2>

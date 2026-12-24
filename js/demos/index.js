@@ -1,18 +1,19 @@
 /*
- * demos/index.js — Hangi projenin hangi denemesi var?
- *  - Ana sayfa ve proje detay sayfası denemeyi buradan ister
+ * demos/index.js — Deneme türleri
+ *  - data/data.json'daki her denemenin "type" değeri, onu oluşturan fonksiyonla eşleşir
+ *  - Ana sayfa ve proje detay sayfası denemeleri buradan ister
+ *  - Fonksiyonlar ancak çağrılınca aranır; bu sayede ana sayfa yalnızca kullandığı deneme dosyalarını yükler
  */
 
-const PROJECT_DEMOS = {
-  "yerel-llm": createMemoryDemo,
-  kodmentor: createDebuggerDemo,
-  "tarif-maliyet": createTreeDemo,
-  "sifre-yoneticisi": createCipherDemo,
-  "web-portfolyo": createXrayDemo,
+const DEMO_TYPES = {
+  memory: () => createMemoryDemo(),
+  writer: (data) => createWriterDemo(data.sentences),
+  debugger: () => createDebuggerDemo(),
+  tree: () => createTreeDemo(),
+  cipher: () => createCipherDemo(),
+  xray: () => createXrayDemo(),
 };
 
-/* Deneme bölümünü oluşturur; projenin denemesi yoksa null döner */
-function createProjectDemo(project) {
-  if (!project.demo || !Object.hasOwn(PROJECT_DEMOS, project.id)) return null;
-  return PROJECT_DEMOS[project.id]();
+function createDemo(demoInfo, data) {
+  return DEMO_TYPES[demoInfo.type](data);
 }

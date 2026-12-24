@@ -1,46 +1,32 @@
 /*
  * word-model.js — Tarayıcıda çalışan küçük dil modeli
- *  - Eğitim: data/data.json'daki cümlelerde hangi kelimenin hangisinden sonra kaç kez geldiğini sayar
- *  - Tahmin: son iki kelimeye (üçlü) ve son kelimeye (ikili) bakıp sıradaki kelimelerin olasılığını hesaplar
+ *  - Eğitim: data/data.json'daki cümlelerde, hangi iki kelimeden sonra hangi kelimenin kaç kez geldiğini sayar
+ *  - Tahmin: son iki kelimeye bakıp sıradaki kelimelerin olasılığını hesaplar
  *  - Büyük dil modelleri de aynı soruyu yanıtlar: "Buraya kadarki metinden sonra hangi parça gelir?"
  */
 
 const SENTENCE_START = "<baş>";
 const SENTENCE_END = ".";
-// Son iki kelimenin söylediğine, yalnızca son kelimeninkinden daha çok güvenilir
-const TWO_WORD_WEIGHT = 0.7;
 
-/* "Mira dinliyor." -> ["Mira", "dinliyor", "."] */
+/* "Mira dinler." -> ["Mira", "dinler", "."] */
 function splitIntoWords(sentence) {
   return sentence.replace(/([.,])/g, " $1").trim().split(/\s+/);
 }
 
-function countNextWord(table, context, nextWord) {
-  if (!table.has(context)) table.set(context, new Map());
-  const counts = table.get(context);
-  counts.set(nextWord, (counts.get(nextWord) || 0) + 1);
-}
-
+/* Modelin bildiği her şey bu tablodadır: "son iki kelime" -> { sıradaki kelime: kaç kez geldi } */
 function trainWordModel(sentences) {
-  const model = { afterOneWord: new Map(), afterTwoWords: new Map(), sentenceCount: sentences.length };
+  const model = new Map();
 
   sentences.forEach((sentence) => {
     const words = [SENTENCE_START, SENTENCE_START, ...splitIntoWords(sentence)];
     for (let index = 2; index < words.length; index += 1) {
-      countNextWord(model.afterOneWord, words[index - 1], words[index]);
-      countNextWord(model.afterTwoWords, `${words[index - 2]} ${words[index - 1]}`, words[index]);
+      const lastTwoWords = `${words[index - 2]} ${words[index - 1]}`;
+      if (!model.has(lastTwoWords)) model.set(lastTwoWords, new Map());
+      const counts = model.get(lastTwoWords);
+      counts.set(words[index], (counts.get(words[index]) || 0) + 1);
     }
   });
   return model;
-}
-
-/* Sayıları, toplamı "weight" olan olasılıklara çevirip ortak tabloya ekler */
-function addProbabilities(probabilities, counts, weight) {
-  if (!counts) return;
-  const total = [...counts.values()].reduce((sum, count) => sum + count, 0);
-  counts.forEach((count, word) => {
-    probabilities.set(word, (probabilities.get(word) || 0) + (weight * count) / total);
-  });
 }
 
 /*
@@ -49,17 +35,12 @@ function addProbabilities(probabilities, counts, weight) {
  */
 function predictNextWords(model, words, randomness = 1) {
   const context = [SENTENCE_START, SENTENCE_START, ...words];
-  const lastWord = context[context.length - 1];
-  const twoWordCounts = model.afterTwoWords.get(`${context[context.length - 2]} ${lastWord}`);
+  const counts = model.get(context.slice(-2).join(" ")) || new Map([[SENTENCE_END, 1]]);
 
-  const probabilities = new Map();
-  addProbabilities(probabilities, twoWordCounts, twoWordCounts ? TWO_WORD_WEIGHT : 0);
-  addProbabilities(probabilities, model.afterOneWord.get(lastWord), twoWordCounts ? 1 - TWO_WORD_WEIGHT : 1);
-
-  const scaled = [...probabilities].map(([word, value]) => ({ word, probability: value ** (1 / randomness) }));
-  const total = scaled.reduce((sum, item) => sum + item.probability, 0);
-  return scaled
-    .map((item) => ({ word: item.word, probability: item.probability / total }))
+  const scores = [...counts].map(([word, count]) => ({ word, score: count ** (1 / randomness) }));
+  const total = scores.reduce((sum, item) => sum + item.score, 0);
+  return scores
+    .map(({ word, score }) => ({ word, probability: score / total }))
     .sort((first, second) => second.probability - first.probability);
 }
 
