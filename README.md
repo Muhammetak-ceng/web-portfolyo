@@ -4,22 +4,35 @@
 - **GitHub deposu:** https://github.com/Muhammetak-ceng/web-portfolyo
 
 Çerçeve (framework) veya kütüphane kullanmadan, yalnızca **HTML, CSS ve JavaScript** ile geliştirilmiş çok sayfalı, duyarlı ve etkileşimli portfolyo sitesi.
-Dışarıdan yalnızca Google Fonts web fontları (`Martian Mono`, `Commissioner`) kullanılır.
+Yazı tipleri Google Fonts'taki açık lisanslı `Anybody` ve `Commissioner`; dosyaları `fonts/` klasöründedir, bu yüzden site internet olmadan da aynı görünür.
 
 ## Sitenin amacı
 
-Bilgisayar mühendisliği öğrencisi **Muhammet AK**'ın projelerini tek yerden tanıtmak. Ziyaretçi projeleri arayıp filtreleyebilir, favorilere ekleyebilir, her projenin ayrıntısını okuyabilir, siteyi terminalden komutla gezebilir ve iletişim formuyla mesaj hazırlayabilir.
+Bilgisayar mühendisliği öğrencisi **Muhammet AK**'ın projelerini tek yerden tanıtmak. Site projeleri yalnızca anlatmaz, **ziyaretçinin denemesine açar**: ana sayfada beş projenin her birinin sayfada çalışan küçük bir denemesi vardır. Ziyaretçi ayrıca projeleri arayıp filtreleyebilir, favorilere ekleyebilir, siteyi terminalden komutla gezebilir ve iletişim formuyla mesaj hazırlayabilir.
 
 ## Sayfalar
 
 | Sayfa | Dosya | İçerik |
 |---|---|---|
-| Ana sayfa | `index.html` | Kısa tanıtım, projelerde kullanılan dilleri gösteren etkileşimli matris, komutla gezilen terminal, öne çıkan projeler |
+| Ana sayfa | `index.html` | Cümleyi kelime kelime tamamlayan küçük dil modeli, beş projenin denemesi, komutla gezilen terminal |
 | Projeler | `projects.html` | Arama, kategori ve favori filtresi; GitHub API'den canlı depo listesi ve dil dağılımı |
-| Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sorun, çözüm ve özellik anlatımı; önceki / sonraki proje |
-| Hakkımda | `about.html` | Eğitim bilgileri, çalışılan konular, yetkinlikler, eğitimler, hedefler ve verilerden oluşturulan proje zaman çizelgesi |
+| Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sayfa: projenin denemesi, sorun, çözüm, özellikler; önceki / sonraki proje |
+| Hakkımda | `about.html` | Eğitim bilgileri, çalışılan konular, projelerde kullanılan dilleri gösteren matris, yetkinlikler, eğitimler, hedefler ve verilerden oluşturulan proje zaman çizelgesi |
 | İletişim | `contact.html` | Doğrulanan, taslağı saklanan ve mesajı e-posta uygulamasında hazır açan form |
 | Hata sayfası | `404.html` | Olmayan bir adrese gidilince GitHub Pages'in gösterdiği sayfa |
+
+### Denemeler
+
+Hepsi JavaScript ile yazıldı, hazır kütüphane kullanılmadı. Sonuçlar o anda hesaplanır; yalnızca KodMentor denemesindeki açıklama metinleri hazırdır (eklentinin kendisi VS Code içinde bir yapay zekâ modeli kullanır).
+
+| Deneme | Ne yapar? | Dosya |
+|---|---|---|
+| Dil modeli (giriş) | `data.json`'daki cümlelerde hangi kelimenin hangisinden sonra geldiğini sayar, sıradaki kelimelerin olasılığını hesaplar. Kelimenin genişliği ve kalınlığı olasılığını gösterir | `js/word-model.js`, `js/home.js` |
+| Yerel LLM Asistanı | Bir modelin 8 GB ekran kartı ve 32 GB RAM'e sığıp sığmadığını hesaplar: parametre × bit ÷ 8 | `js/demos/memory.js` |
+| KodMentor | Bitmeyen bir C döngüsünü satır satır çalıştırır, hatayı "Sorun, Nedeni, Kontrol adımı" biçiminde açıklar | `js/demos/debugger.js` |
+| Tarif Maliyet Hesaplayıcı | Sayı eklenen, dolan düğümü bölünen ve içinde arama yapılan bir B+ ağacı | `js/demos/tree.js` |
+| Şifre Yöneticisi | Yazıyı tarayıcının Web Crypto aracıyla AES-256-GCM kullanarak şifreler ve çözer | `js/demos/cipher.js` |
+| Kişisel Portfolyo | Röntgen modu: sayfadaki anlamsal etiketleri, Grid ve Flexbox kutularını sayfanın üstüne çizer. Her sayfanın altındaki "Sayfanın röntgeni" butonuyla da açılır | `js/xray.js` |
 
 ### Terminal komutları
 
@@ -46,15 +59,20 @@ web-portfolyo/
 ├── js/
 │   ├── theme.js             # Tema tercihini sayfa çizilmeden uygular
 │   ├── main.js              # Ortak: menü, tema, veri çekme, durum kutuları, proje kartı, favoriler
+│   ├── xray.js              # Röntgen modu
+│   ├── word-model.js        # Küçük dil modeli: sayma ve olasılık hesabı
+│   ├── home.js              # Ana sayfa: cümle yazan giriş ve denenebilir projeler
+│   ├── demos/               # Proje denemeleri: memory, debugger, tree, cipher ve listesi (index.js)
 │   ├── terminal.js          # Ana sayfadaki terminal
-│   ├── home.js              # Öne çıkan projeler ve proje / dil matrisi
 │   ├── projects.js          # Arama, filtreleme ve GitHub API
 │   ├── project-detail.js    # Proje detay sayfası
 │   ├── about.js             # Zaman çizelgesi
+│   ├── matrix.js            # Proje / dil matrisi
 │   └── contact.js           # Form doğrulama ve taslak
 ├── data/
-│   ├── data.json            # Proje ve dil verisi (fetch ile okunur)
+│   ├── data.json            # Projeler, diller ve dil modelinin cümleleri (fetch ile okunur)
 │   └── data.js              # data.json'ın kopyası; site sunucusuz açıldığında yedek olarak kullanılır
+├── fonts/                   # Anybody ve Commissioner yazı tipleri ile lisansları (SIL Open Font License)
 ├── img/                     # Favicon, proje çizimleri ve ekran görüntüleri
 ├── scripts/
 │   └── update-projects.mjs  # Projelerin güncel durumunu data.json'a aktarır (sitede çalışmaz)
@@ -75,7 +93,7 @@ flowchart LR
 
 1. Tarayıcı `muhammetak-ceng.github.io` adını DNS ile GitHub Pages sunucularının IP adresine çevirir.
 2. HTTPS ile `index.html` istenir; ardından içindeki CSS, JavaScript ve görseller ayrı isteklerle gelir.
-3. `js/main.js`, `data/data.json` dosyasını `fetch` ile ister ve gelen JSON'dan proje kartlarını oluşturur. Yanıt başarısızsa (`response.ok`) `data/data.js` içindeki yedek veri kullanılır; o da yoksa hata kutusu ve "Tekrar dene" butonu gösterilir.
+3. `js/main.js`, `data/data.json` dosyasını `fetch` ile ister ve gelen JSON'dan proje bölümlerini ve kartlarını oluşturur. Yanıt başarısızsa (`response.ok`) `data/data.js` içindeki yedek veri kullanılır; o da yoksa hata kutusu ve "Tekrar dene" butonu gösterilir.
 4. Projeler sayfası ayrıca GitHub REST API'ye istek atar. Bu, sitenin sunucusundan bağımsız ikinci bir sunucudur.
 
 Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır ve kullanıcı hesabı gerektirmez. Kişisel tercihler (tema, favoriler, form taslağı) sunucuya gönderilmez, ziyaretçinin tarayıcısında kalır.
@@ -86,22 +104,22 @@ Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır v
 | Gereksinim | Konum |
 |---|---|
 | En az 3 ayrı sayfa | 5 HTML dosyası (yukarıdaki tablo) |
-| Ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (`index.html` 28) |
-| Anlamsal etiketler | `header` (`index.html` 24), `nav` (28), `main` (46), `section` (47), `footer` (113); `article` (`about.html` 75); `search` (`projects.html` 58) |
+| Ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (`index.html` 32) |
+| Anlamsal etiketler | `header` (`index.html` 28), `nav` (32), `main` (50), `section` (52), `footer` (132); `article` (`about.html` 74); `search` (`projects.html` 56) |
 | `meta viewport` | Her sayfada 5. satır |
-| Doğrulama nitelikli form | `contact.html` 66: `required`, `type="email"`, `minlength`, `maxlength` |
-| Anlamlı `alt` metni | `about.html` 76; proje görselleri için `data/data.json` içindeki `imageAlt` |
+| Doğrulama nitelikli form | `contact.html` 64: `required`, `type="email"`, `minlength`, `maxlength` |
+| Anlamlı `alt` metni | `about.html` 75; proje görselleri için `data/data.json` içindeki `imageAlt` |
 
 ### CSS (`css/style.css`)
 | Gereksinim | Satır |
 |---|---|
-| CSS değişkenleri | `:root` 23, koyu tema `html.dark` 70 |
-| Flexbox | `.header-inner` 321, `.toolbar` 823 |
-| CSS Grid | `.intro-grid` 470, `.card-grid` 708, `.detail-top` 983, `.contact-grid` 1248 |
-| Mobilde açılıp kapanan menü | `.main-nav` 350, `.main-nav.is-open` 362 |
-| Medya sorguları | `640px` 1444, `768px` 1459, `1024px` 1523 |
-| Geçiş ve animasyon | `@view-transition` 1404, `@keyframes spin` 1408, `@keyframes heat-in` 1414, `@keyframes pop` 1420; hareket azaltma tercihi `prefers-reduced-motion` 1427 |
-| `:hover` ve `:focus` | `:focus-visible` 190, `.btn-primary:hover` 283, `.form-control:focus` 1307 |
+| CSS değişkenleri | `:root` 59, koyu tema `html.dark` 106, proje renkleri `.project-color` 681 |
+| Flexbox | `.header-inner` 385, `.candidates` 609, `.toolbar` 1457 |
+| CSS Grid | `.exhibit-inner` 761, `.memory-cells` 945, `.card-grid` 1352, `.contact-grid` 1961 |
+| Mobilde açılıp kapanan menü | `.main-nav` 413, `.main-nav.is-open` 425 |
+| Medya sorguları | `640px` 2266, `768px` 2285, `1024px` 2347 |
+| Geçiş ve animasyon | `transition` 313, `@view-transition` 2223, `@keyframes settle` 2228, `@keyframes spin` 2235, `@keyframes pop` 2241; hareket azaltma tercihi `prefers-reduced-motion` 2248 |
+| `:hover` ve `:focus` | `:focus-visible` 234, `.btn-primary:hover` 326, `.form-control:focus` 2020 |
 
 ### Duyarlı düzen
 
@@ -109,27 +127,27 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 
 | Genişlik | Düzen |
 |---|---|
-| 640 px altı | Tek sütun, hamburger menü |
-| 640 px ve üzeri | Form alanları iki sütun, zaman çizelgesinde tarih ve içerik yan yana |
-| 768 px ve üzeri | Yatay menü, iki sütunlu öne çıkan projeler ve Hakkımda bölümleri |
-| 1024 px ve üzeri | Tanıtım, terminal, proje detayı ve iletişim bölümleri yan yana |
+| 640 px altı | Tek sütun, hamburger menü; geniş B+ ağacı kendi alanında yana kaydırılır |
+| 640 px ve üzeri | Form ve şifreleme alanları iki sütun, zaman çizelgesinde tarih ve içerik yan yana |
+| 768 px ve üzeri | Yatay menü; denemelerde ayarlar ve sonuç yan yana |
+| 1024 px ve üzeri | Başlık ve açıklama yan yana, proje listesinde iki geniş ve üç dar kart, detay ve iletişim iki sütun |
 
 ### Erişilebilirlik
 
 - **Yapı:** `lang="tr"`, her sayfada tek `h1`, sıralı başlıklar, etiketli bölgeler (`aria-labelledby`) ve "İçeriğe geç" bağlantısı.
 - **Klavye:** Bütün işlemler klavyeyle yapılır, odak her zaman görünür (`:focus-visible`). Menü Escape ile kapanır ve odak butona döner. Hatalı formda odak ilk hatalı alana gider.
-- **Ekran okuyucu:** Menü `aria-expanded`, filtreler ve favoriler `aria-pressed`, form hataları `aria-invalid` ve `aria-describedby`, sonuç sayısı `aria-live` ile bildirilir.
+- **Ekran okuyucu:** Menü `aria-expanded`, filtreler ve favoriler `aria-pressed`, form hataları `aria-invalid` ve `aria-describedby`, denemelerin sonucu `role="status"` ile bildirilir.
 - **Renk ve hareket:** Metin renklerinin sayfa zeminleriyle kontrastı iki temada da en az 4,6:1'dir. Hareket azaltma tercihi olan kullanıcıda animasyonlar kapanır.
-- **Test:** axe-core 4.10 ile beş sayfa açık (1280 px) ve koyu (360 px) temada tarandı; bulunan tek yapı uyarısı düzeltildi.
+- **Test:** axe-core 4.10 ile bütün sayfalar açık (1280 px) ve koyu (390 px) temada tarandı; ihlal kalmadı.
 
 ### JavaScript: DOM ve olaylar
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
-| 3+ farklı olay | `click` (`js/main.js` 299), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 344) |
-| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 128), `renderLanguageMatrix` (`js/home.js` 78), `createTimelineItem` (`js/about.js` 6) |
+| 3+ farklı olay | `click` (`js/main.js` 299), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 344) |
+| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createExhibit` (`js/home.js` 153), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 141), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
-| `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 258), `setupMobileNav` (`js/main.js` 288), `setActiveFilterButton` (`js/projects.js` 145) |
+| `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 258), `setupMobileNav` (`js/main.js` 288), `setActiveFilterButton` (`js/projects.js` 145), `toggleXray` (`js/xray.js` 87) |
 
 ### JavaScript: veri
 | Gereksinim | Konum |
@@ -204,12 +222,13 @@ Yerelde VS Code **Live Server** ile ya da `python -m http.server 5500` komutuyla
 
 ## Yapay zekâ / kaynak kullanım beyanı
 
-- **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımının HTML, CSS ve JavaScript kodu, terminal, proje / dil matrisi, proje detay sayfası, projelerin otomatik güncellenmesi, proje çizimleri, metin taslakları, hata sayfası, testler ve bu README.
+- **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımlarının HTML, CSS ve JavaScript kodu, proje denemeleri, dil modeli, terminal, proje / dil matrisi, proje detay sayfası, projelerin otomatik güncellenmesi, proje çizimleri, metin taslakları, hata sayfası, testler ve bu README. Son tasarımda `frontend-design` ve `modern-web-guidance` rehberlerinden yararlanıldı.
 - **Google Antigravity:** ilk sürümün kod incelemesi, erişilebilirlik ve duyarlı düzen düzeltmeleri.
 
 **Benim yaptıklarım ve kararlarım:**
 
-- Konuyu, renk ve yazı tipi yönünü ve sitenin terminal komutlarıyla (`cd`, `ls`, `cat`) gezilmesi fikrini ben belirledim.
+- Konuyu ve sitenin terminal komutlarıyla (`cd`, `ls`, `cat`) gezilmesi fikrini ben belirledim.
+- Hazır bir portfolyoya benzemesini istemedim; tasarımı bu nedenle iki kez baştan yaptırdım.
 - Projeler sayfasının GitHub hesabıma bağlanmasını istedim: herkese açık depolarım ve kullanılan diller GitHub API'den canlı gelir. Commit listesi gibi gereksiz bulduğum kısımları çıkarttım.
 - Tanıtılan projeleri, eğitim bilgilerimi ve Hakkımda sayfasının içeriğini ben sağladım.
 - Ara sürümleri deneyip beğenmediğim yerleri (ilk terminal komutları, Hakkımda metni, logo) değiştirttim; telefonda fark ettiğim terminal kaydırma sorununu düzelttirdim.
