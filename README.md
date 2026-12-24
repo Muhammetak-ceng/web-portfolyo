@@ -117,7 +117,7 @@ web-portfolyo/
 │   ├── data.json            # Projeler, adadaki yerleri, diller ve dil modelinin cümleleri (fetch ile okunur)
 │   └── data.js              # data.json'ın kopyası; site sunucusuz açıldığında yedek olarak kullanılır
 ├── fonts/                   # Anybody ve Commissioner yazı tipleri ile lisansları (SIL Open Font License)
-├── img/                     # Favicon, proje çizimleri ve gerçek ekran görüntüleri; screenshots/ bu README içindir
+├── img/                     # Favicon, proje çizimleri, gerçek ekran görüntüleri ve paylaşım görseli; screenshots/ bu README içindir
 ├── scripts/
 │   └── update-projects.mjs  # Projelerin güncel durumunu data.json'a aktarır (sitede çalışmaz)
 └── .github/workflows/
@@ -148,11 +148,11 @@ Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır v
 | Gereksinim | Konum |
 |---|---|
 | En az 3 ayrı sayfa | 5 sayfa ve hata sayfası `404.html` (yukarıdaki tablo) |
-| Ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (`index.html` 28) |
-| Anlamsal etiketler | `header` (`index.html` 24), `nav` (28), `main` (46), `section` (48), `footer` (105); `article` (`about.html` 74); `search` (`projects.html` 56) |
+| Ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (`index.html` 34) |
+| Anlamsal etiketler | `header` (`index.html` 30), `nav` (34), `main` (52), `section` (54), `footer` (111); `article` (`about.html` 80); `search` (`projects.html` 62) |
 | `meta viewport` | Her sayfada 5. satır |
-| Doğrulama nitelikli form | `contact.html` 64: `required`, `type="email"`, `minlength`, `maxlength` |
-| Anlamlı `alt` metni | `about.html` 75; proje görselleri için `data/data.json` içindeki `imageAlt` ve `alt` |
+| Doğrulama nitelikli form | `contact.html` 70: `required`, `type="email"`, `minlength`, `maxlength` |
+| Anlamlı `alt` metni | `about.html` 81; proje görselleri için `data/data.json` içindeki `imageAlt` ve `alt` |
 
 ### CSS (`css/style.css`)
 | Gereksinim | Satır |
@@ -254,6 +254,7 @@ Site statik dosyalardan oluşur ve **GitHub Pages** ile yayınlanır. Yayına al
 | HTTPS | Zorunlu (`Enforce HTTPS`): `http://` istekleri `301` ile `https://` adresine yönlenir |
 | Önbellek | Sunucu dosyaları 10 dakika önbellekletir (`max-age=600`). `data.json` `no-cache` ile istendiği için her açılışta güncelliği sorulur (`js/main.js` 96) |
 | Hata sayfası | Olmayan adreslerde `404` durum koduyla `404.html` gösterilir |
+| Paylaşım önizlemesi | Bağlantı bir sohbette ya da sosyal medyada paylaşılınca başlık, açıklama ve ada görseli çıkar (Open Graph etiketleri, `img/onizleme.jpg`) |
 
 Ayrı bir alan adı satın alınmadı. Alınırsa DNS'te GitHub Pages'e yönlendirilip `Settings → Pages → Custom domain` alanına yazılması yeterlidir; göreli yollar sayesinde kod değişmez, yalnızca `404.html` içindeki `<base>` adresi güncellenir.
 
