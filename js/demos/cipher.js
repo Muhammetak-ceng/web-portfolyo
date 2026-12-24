@@ -2,6 +2,7 @@
  * cipher.js — "Şifre Yöneticisi" denemesi
  *  - Yazıyı tarayıcının kendi şifreleme aracıyla (Web Crypto) gerçekten şifreler
  *  - Ana parola -> PBKDF2 -> 256 bit anahtar -> AES-256-GCM
+ *  - Örnek değerlerle açılır; "Sıfırla" kutuları boşaltır, ziyaretçi kendi yazısını dener
  *  - Hiçbir değer saklanmaz ya da sunucuya gönderilmez
  */
 
@@ -37,12 +38,13 @@ async function decryptText({ salt, iv, data }, masterPassword) {
   return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data));
 }
 
-function createCipherField(id, labelText, value) {
+/* value: açılıştaki örnek, placeholder: kutu boşaltılınca görünen yönlendirme */
+function createCipherField(id, labelText, value, placeholder) {
   const field = createElement("div", "demo-field");
   const label = createElement("label", "", labelText);
   label.htmlFor = id;
   const input = createElement("input", "form-control");
-  Object.assign(input, { type: "text", id, maxLength: 32, autocomplete: "off", spellcheck: false });
+  Object.assign(input, { type: "text", id, maxLength: 32, autocomplete: "off", spellcheck: false, placeholder });
   input.value = value;
   field.append(label, input);
   return { field, input };
@@ -61,10 +63,14 @@ function createCipherDemo() {
     return demo;
   }
 
-  const secret = createCipherField("cipher-text", "Gizlenecek yazı", "denizmavisi42");
-  const master = createCipherField("cipher-master", "Ana parola", "ornek-ana-parola");
+  const secret = createCipherField("cipher-text", "Gizlenecek yazı", "denizmavisi42", "Kendi yazını yaz");
+  const master = createCipherField("cipher-master", "Ana parola", "ornek-ana-parola", "Bir parola uydur");
+  const resetButton = createElement("button", "btn btn-line", "Sıfırla");
+  resetButton.type = "button";
+  const resetRow = createElement("div", "demo-buttons");
+  resetRow.append(resetButton);
   const inputs = createElement("div", "demo-controls");
-  inputs.append(secret.field, master.field);
+  inputs.append(secret.field, master.field, resetRow);
 
   const tiles = createElement("div", "bytes");
   tiles.setAttribute("aria-hidden", "true");
@@ -72,7 +78,7 @@ function createCipherDemo() {
   message.setAttribute("role", "status");
 
   const openForm = createElement("form", "cipher-open");
-  const attempt = createCipherField("cipher-attempt", "Bu parolayla açmayı dene", "yanlis-parola");
+  const attempt = createCipherField("cipher-attempt", "Bu parolayla açmayı dene", "yanlis-parola", "Ana parolayı yaz");
   const openButton = createElement("button", "btn btn-solid", "Aç");
   openButton.type = "submit";
   const openRow = createElement("div", "demo-buttons");
@@ -89,13 +95,24 @@ function createCipherDemo() {
   async function update() {
     requestNumber += 1;
     const currentRequest = requestNumber;
+    openResult.textContent = "";
+
+    // İki kutu da dolmadan şifrelenecek bir şey yoktur
+    if (!secret.input.value || !master.input.value) {
+      encrypted = null;
+      tiles.replaceChildren();
+      message.textContent = secret.input.value
+        ? "Şimdi bir ana parola yaz; şifreli hâli burada görünecek."
+        : "Gizlemek istediğin bir şey yaz; şifreli hâli burada görünecek.";
+      return;
+    }
+
     try {
       const result = await encryptText(secret.input.value, master.input.value);
       if (currentRequest !== requestNumber) return; // bu arada yeni bir harf yazıldı
       encrypted = result;
       tiles.replaceChildren(...[...result.iv, ...result.data].map(createByteTile));
       message.textContent = `${secret.input.value.length} karakter, ${result.iv.length + result.data.length} baytlık şifreli veriye dönüştü.`;
-      openResult.textContent = "";
     } catch (error) {
       console.error("Şifreleme denemesi başarısız:", error);
       message.textContent = "Tarayıcı şifreleme işlemini tamamlayamadı.";
@@ -109,9 +126,22 @@ function createCipherDemo() {
     });
   });
 
+  resetButton.addEventListener("click", () => {
+    clearTimeout(timerId);
+    [secret, master, attempt].forEach(({ input }) => {
+      input.value = "";
+    });
+    update();
+    secret.input.focus();
+  });
+
   openForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!encrypted) return;
+    if (!encrypted) {
+      openResult.textContent = "Önce yukarıya bir yazı ve ana parola yaz.";
+      openResult.classList.remove("is-open");
+      return;
+    }
     try {
       const text = await decryptText(encrypted, attempt.input.value);
       openResult.textContent = `Açıldı: ${text || "(boş yazı)"}`;

@@ -55,7 +55,7 @@ Proje sayfaları uzun anlatım yerine denenerek gezilir. Hepsi JavaScript ile ya
 | KodMentor | Hatalı beş C programı düzenlenip inceletilir; ziyaretçi kendi kodunu da yapıştırabilir. Yedi kural sık yapılan hataları arar ve çözümü vermeden "Sorun, Nedeni, Kontrol adımı" yazar. Açıklama Türkçe dinlenebilir | `js/c-review.js`, `js/demos/mentor.js` |
 | Yerel LLM Asistanı ve KodMentor | Model haritası: bir işe dokununca onu yapan modeller ve internete giden bilgi, bir modele dokununca yaptığı işler görünür | `js/model-map.js` |
 | Tarif Maliyet Hesaplayıcı | Sayı eklenen, dolan düğümü bölünen ve içinde arama yapılan bir B+ ağacı | `js/demos/tree.js` |
-| Şifre Yöneticisi | Yazıyı tarayıcının Web Crypto aracıyla AES-256-GCM kullanarak şifreler ve çözer | `js/demos/cipher.js` |
+| Şifre Yöneticisi | Yazıyı tarayıcının Web Crypto aracıyla AES-256-GCM kullanarak şifreler ve çözer. Örnekle açılır; "Sıfırla" kutuları boşaltır, ziyaretçi kendi yazısını ve parolasını dener | `js/demos/cipher.js` |
 | Kişisel Portfolyo | Röntgen modu: sayfadaki anlamsal etiketleri, Grid ve Flexbox kutularını sayfanın üstüne çizer. Her sayfanın altındaki "Sayfanın röntgeni" butonuyla da açılır | `js/xray.js` |
 
 Sitede bir yapay zekâ modeli çalışmaz. Asistan denemesi aracı kurallarla seçer, KodMentor denemesi kodu kurallarla inceler; ikisi de bunu sayfada belirtir. Projelerin kendisi, haritada adı geçen modelleri kullanır.
@@ -272,7 +272,7 @@ Site statik dosyalardan oluşur ve **GitHub Pages** ile yayınlanır. Yayına al
 | Alan adı | `muhammetak-ceng.github.io`: GitHub'ın hesaba verdiği ücretsiz alt alan adı. Site, depo adından gelen `/web-portfolyo/` yolunda durur |
 | Göreli yollar | Dosyalar `css/style.css` gibi göreli adreslerle çağrılır; site alt yolda, yerel sunucuda ve zip'ten aynı şekilde açılır |
 | HTTPS | Zorunlu (`Enforce HTTPS`): `http://` istekleri `301` ile `https://` adresine yönlenir |
-| Önbellek | Sunucu dosyaları 10 dakika önbellekletir (`max-age=600`). `data.json` `no-cache` ile istendiği için her açılışta güncelliği sorulur. CSS ve JavaScript dosyaları sürüm numarasıyla çağrılır (`js/main.js?v=2`); bu dosyalar değişince numara artırılır ve tarayıcı eski kopyayı kullanmaz. Yine de uyumsuz bir dosya kalırsa `showDataError` (`js/main.js` 148) dosyaları tazeleyip sayfayı yeniler (`loadPortfolioData`, `js/main.js` 106) |
+| Önbellek | Sunucu dosyaları 10 dakika önbellekletir (`max-age=600`). `data.json` `no-cache` ile istendiği için her açılışta güncelliği sorulur. CSS ve JavaScript dosyaları sürüm numarasıyla çağrılır (`js/main.js?v=3`); bu dosyalar değişince numara artırılır ve tarayıcı eski kopyayı kullanmaz. Yine de uyumsuz bir dosya kalırsa `showDataError` (`js/main.js` 148) dosyaları tazeleyip sayfayı yeniler (`loadPortfolioData`, `js/main.js` 106) |
 | Hata sayfası | Olmayan adreslerde `404` durum koduyla `404.html` gösterilir |
 | Paylaşım önizlemesi | Bağlantı bir sohbette ya da sosyal medyada paylaşılınca başlık, açıklama ve ada görseli çıkar (Open Graph etiketleri, `img/onizleme.jpg`) |
 
