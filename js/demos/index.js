@@ -6,14 +6,14 @@
  */
 
 const DEMO_TYPES = {
-  memory: () => createMemoryDemo(),
-  writer: (data) => createWriterDemo(data.sentences),
-  debugger: () => createDebuggerDemo(),
+  assistant: (demoInfo) => createAssistantDemo(demoInfo),
+  mentor: (demoInfo) => createMentorDemo(demoInfo),
+  writer: (demoInfo, data) => createWriterDemo(data.sentences),
   tree: () => createTreeDemo(),
   cipher: () => createCipherDemo(),
   xray: () => createXrayDemo(),
 };
 
 function createDemo(demoInfo, data) {
-  return DEMO_TYPES[demoInfo.type](data);
+  return DEMO_TYPES[demoInfo.type](demoInfo, data);
 }

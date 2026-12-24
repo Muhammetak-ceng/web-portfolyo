@@ -33,27 +33,102 @@ window.PORTFOLIO_DATA = {
       "year": 2026,
       "start": "2026-10",
       "period": "Ekim 2026 – devam ediyor",
-      "problem": "C öğrenirken hazır çözümü kopyalamak kolay, hatanın nedenini anlamak zordur. Yapay zekâ araçları da çoğu zaman doğrudan düzeltilmiş kodu verir.",
-      "solution": "KodMentor en önemli sorunu “Sorun, Nedeni, Kontrol adımı” biçiminde açıklar ve tam çözüm kodu vermez. Kodu çalıştırmaz, derlemez, değiştirmez. Öğrenci yazarak ya da konuşarak soru sorabilir.",
+      "problem": "Yapay zekâya kod verince çoğu zaman düzeltilmiş hâli gelir. Öğrenci kopyalayıp geçer, hatanın nedenini öğrenmez.",
+      "solution": "KodMentor, VS Code içinde kodun yanında durur. Sorunu ve nasıl kontrol edileceğini söyler; kodu çalıştırmaz, değiştirmez, düzeltmeyi öğrenciye bırakır.",
       "highlights": [
-        "Yazılı ve sesli soru; algılanan metin öğrenci onaylamadan işlenmez",
-        "Yanıtı Türkçe seslendirme ve C terimleri için 270 girdilik telaffuz sözlüğü",
-        "Kaydedince veya yazmaya ara verince yardım öneren, isteğe bağlı proaktif mod",
-        "Öğrenci kendi API anahtarını girer; anahtar yalnızca VS Code'un gizli deposunda (SecretStorage) tutulur"
+        "Tek kişiyle yapılan ilk denemede 20 sesli komutun 20'si doğru anlaşıldı",
+        "KodMentor'un sunucusu yok: Öğrenci kendi ücretsiz Gemini anahtarını kullanır, anahtar VS Code'un gizli deposunda durur",
+        "Cevaplar yapay zekâ önerisidir ve yanılabilir"
       ],
       "facts": [
+        {
+          "label": "Kullanılan modeller",
+          "value": "Gemini 3.5 Flash-Lite, Gemini 3.8 Live"
+        },
         {
           "label": "Destek",
           "value": "TÜBİTAK 2209-A, 2026"
         },
         {
           "label": "Durum",
-          "value": "Araştırma prototipi"
+          "value": "Araştırma prototipi, deneme aşamasında"
         }
       ],
       "languages": {
         "TypeScript": 2,
         "C": 1
+      },
+      "modelMap": {
+        "text": "Bir işe dokun: hangi modelin çalıştığını ve neyin internete gittiğini gör. Bir modele dokunursan yaptığı işler görünür.",
+        "models": [
+          {
+            "id": "flash",
+            "name": "Gemini 3.5 Flash-Lite",
+            "role": "Kodu inceler, soruları yanıtlar, sesli soruyu yazıya çevirir. Google'ın sunucusunda çalışır."
+          },
+          {
+            "id": "live",
+            "name": "Gemini 3.8 Live",
+            "role": "Karşılıklı ve kesintisiz konuşmayı sağlar. Google'ın sunucusunda çalışır."
+          },
+          {
+            "id": "ses",
+            "name": "Windows Türkçe sesi",
+            "role": "Açıklamayı okur. Bilgisayarda çalışır, internete bir şey göndermez."
+          }
+        ],
+        "jobs": [
+          {
+            "name": "Kodu inceler",
+            "models": [
+              "flash"
+            ],
+            "text": "En önemli sorunu seçer; ne olduğunu, nedenini ve nasıl kontrol edileceğini söyler. İstersen yalnızca seçtiğin satırlara bakar.",
+            "outside": "açık C dosyası"
+          },
+          {
+            "name": "Yazılı soruyu yanıtlar",
+            "models": [
+              "flash"
+            ],
+            "text": "“Bu döngü neden bitmiyor?” diye sorabilirsin. Son dört konuşmayı hatırlar.",
+            "outside": "soru ve açık C dosyası"
+          },
+          {
+            "name": "Sesli soruyu dinler",
+            "models": [
+              "flash",
+              "ses"
+            ],
+            "text": "Konuşman yazıya çevrilir. Sen metni onaylamadan işlenmez.",
+            "outside": "ses kaydı ve açık C dosyası"
+          },
+          {
+            "name": "Karşılıklı konuşur",
+            "models": [
+              "live"
+            ],
+            "text": "Canlı asistan, düğmeye basmadan konuşmanı sağlar; sözünü ettiği satırı kodda vurgular. Deneme aşamasında.",
+            "outside": "dinlediği sürece mikrofon sesi ve açık C dosyası"
+          },
+          {
+            "name": "Açıklamayı okur",
+            "models": [
+              "ses"
+            ],
+            "text": "C terimlerini doğru okumak için 270 girdilik telaffuz sözlüğü kullanır. Hızı 0,75 ile 1,5 kat arasında ayarlanır.",
+            "outside": ""
+          },
+          {
+            "name": "Kendiliğinden yardım eder",
+            "models": [
+              "flash",
+              "live"
+            ],
+            "text": "Kaydedince ya da yazmaya ara verince koda bakar. Başlangıçta kapalıdır, istersen açarsın.",
+            "outside": "açık C dosyası"
+          }
+        ]
       },
       "latest": {
         "version": "0.1.1",
@@ -66,9 +141,51 @@ window.PORTFOLIO_DATA = {
       },
       "demos": [
         {
-          "type": "debugger",
-          "title": "Bu döngü neden bitmiyor?",
-          "text": "KodMentor, C öğrenenler için Türkçe konuşan bir VS Code eklentisi. Hatayı düzeltmez; sorunu, nedenini ve nasıl kontrol edileceğini söyler. Programı çalıştır, hatayı sen bul."
+          "type": "mentor",
+          "title": "Hatayı sen bul",
+          "text": "Beş küçük C programının her birinde bir hata var. Kodu düzelt ve incelet. KodMentor gibi yalnızca sorunu, nedenini ve kontrol adımını söyler; çözümü sana bırakır.",
+          "programs": [
+            {
+              "name": "dongu.c",
+              "keep": [
+                "while|for",
+                "printf"
+              ],
+              "code": "#include <stdio.h>\n\nint main(void) {\n    int i = 0;\n    while (i < 5) {\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}"
+            },
+            {
+              "name": "dizi.c",
+              "keep": [
+                "sayilar\\[i\\]",
+                "while|for"
+              ],
+              "code": "#include <stdio.h>\n\nint main(void) {\n    int sayilar[5] = {1, 2, 3, 4, 5};\n    for (int i = 0; i <= 5; i++) {\n        printf(\"%d\\n\", sayilar[i]);\n    }\n    return 0;\n}"
+            },
+            {
+              "name": "kosul.c",
+              "keep": [
+                "if",
+                "x\\s*==\\s*5|5\\s*==\\s*x"
+              ],
+              "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 3;\n    // Amaç: yalnızca x beş ise yazdırmak\n    if (x = 5) {\n        printf(\"Bes\\n\");\n    }\n    return 0;\n}"
+            },
+            {
+              "name": "toplam.c",
+              "keep": [
+                "toplam\\s*(\\+=|=\\s*toplam)",
+                "while|for"
+              ],
+              "code": "#include <stdio.h>\n\nint main(void) {\n    int toplam;\n    for (int i = 1; i <= 3; i++) {\n        toplam += i;\n    }\n    printf(\"%d\\n\", toplam);\n    return 0;\n}"
+            },
+            {
+              "name": "selam.c",
+              "keep": [
+                "printf",
+                "return"
+              ],
+              "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Merhaba\\n\")\n    return 0;\n}"
+            }
+          ]
         }
       ],
       "gallery": [
@@ -92,7 +209,7 @@ window.PORTFOLIO_DATA = {
     {
       "id": "yerel-llm",
       "title": "Yerel LLM Asistanı",
-      "description": "Kendi bilgisayarımda çalışan kişisel yapay zekâ asistanı: ders belgeleri üzerinde soru-cevap, kaynaklı araştırma, onayla çalışan kodlama ajanı ve telefondan sesli kullanım.",
+      "description": "Kendi bilgisayarımda çalışan kişisel yapay zekâ asistanı. Belge okur, kaynak göstererek araştırır, sunum ve görsel hazırlar, kod yazar; telefondan sesle de çalışır.",
       "category": "Yapay Zekâ",
       "tags": [
         "Python",
@@ -108,28 +225,26 @@ window.PORTFOLIO_DATA = {
       "year": 2026,
       "start": "2026-11",
       "period": "Kasım 2026 – devam ediyor",
-      "problem": "Bulut tabanlı asistanlara ders notu, e-posta veya proje dosyası yüklemek, kişisel veriyi başka bir sunucuya göndermek demektir.",
-      "solution": "Modeller Ollama ve llama.cpp ile dizüstü bilgisayarda çalışır; belgeler ve notlar yerel modelle işlenir. Tarayıcıdaki arayüzde sohbet, araştırma ve kod bölümleri bulunur. Kodlama ajanı yalnızca seçilen klasörde çalışır ve riskli adımlardan önce onay ister. Telefondaki Android uygulaması Mira, adıyla çağrılınca soruyu şifreli bağlantıyla bilgisayara iletir ve cevabı sesli okur. Bilgisayar kapalıysa telefondaki küçük model devreye girer.",
+      "problem": "Buluttaki bir asistana ders notu, e-posta ya da proje dosyası yüklemek, kişisel veriyi başka bir sunucuya göndermektir.",
+      "solution": "Ana model kendi bilgisayarımda çalışır. Asistan isteğe bakar, gereken aracı ve modeli kendisi seçer. Aynı asistana tarayıcıdan, Telegram'dan ve kendi yazdığım Android uygulaması Mira'dan ulaşılır.",
       "highlights": [
-        "Uzun PDF'lerde anlam ve anahtar kelime aramasını birleştiren RAG, taranmış sayfalarda OCR",
-        "Asistanın araç seçimi ve ajan döngüsü düz Python ile yazıldı; Kod bölümü açık kaynaklı Pi ajanını kullanır",
-        "35 milyar parametreli model, 8 GB ekran kartlı dizüstünde saniyede yaklaşık 40 token hızla yazar",
-        "Yavaşlığın nedenini bulup giderdim: aynı deneme sorusunda ilk ses 17-28 saniye yerine 4,4 saniyede geldi",
-        "Kendi hazırladığım 15 görevlik zor kod setinde başarı, model ve ajan değişiklikleriyle 10'dan 14'e çıktı",
-        "Her değişiklikten sonra çalışan 250'den fazla otomatik test"
+        "Araç seçimini ve ajan döngüsünü düz Python ile yazdım; Kod bölümünde açık kaynaklı Pi ajanı çalışır",
+        "Günlük model, kendi testlerimde 69 isteğin 68'inde doğru aracı seçti; 15 zor kod görevinin 14'ünü çözdü",
+        "Sesli cevabın ilk sesini aynı soruda 17-28 saniyeden 4,4 saniyeye indirdim",
+        "Her değişiklikten sonra çalışan 270'ten fazla otomatik test var"
       ],
       "facts": [
-        {
-          "label": "Donanım",
-          "value": "RTX 4070 (8 GB), 32 GB RAM"
-        },
         {
           "label": "Günlük model",
           "value": "Qwen3.6 35B"
         },
         {
-          "label": "Arayüz",
-          "value": "Tarayıcı, Android uygulaması, Telegram ve komut satırı"
+          "label": "Nereden kullanılır?",
+          "value": "Tarayıcı, Android uygulaması, Telegram ve klavye kısayolu"
+        },
+        {
+          "label": "Kaynaklar",
+          "value": "Çevrimdışı Türkçe Vikipedi, internet araması ve kendi belgelerim"
         }
       ],
       "languages": {
@@ -138,40 +253,160 @@ window.PORTFOLIO_DATA = {
         "TypeScript": 1,
         "HTML/CSS": 1
       },
-      "capabilities": [
-        {
-          "title": "Araştırır",
-          "text": "İnternette ve çevrimdışı Türkçe Vikipedi'de arar, cevabı kaynak numarasıyla verir, uzun rapor yazar."
-        },
-        {
-          "title": "Ders çalıştırır",
-          "text": "Ders belgelerinden soru cevaplar, bilgi kartı hazırlar, aralıklı tekrar ve sesli sözlü yaptırır."
-        },
-        {
-          "title": "Belge hazırlar",
-          "text": "Tek cümlelik istekten sunum, PDF, Word, formüllü Excel ve grafik üretir."
-        },
-        {
-          "title": "Görsel ve ses üretir",
-          "text": "Görsel oluşturur ve düzenler, metni seslendirir, ders kaydını nota çevirir."
-        },
-        {
-          "title": "Günü düzenler",
-          "text": "Yapılacaklar, takvim, hava, kur ve deprem bilgisi; her gün Telegram'a kısa özet."
-        },
-        {
-          "title": "Kod yazar",
-          "text": "Seçilen klasörde önce plan yapar, sonra yazar ve test eder; riskli adımda onay bekler."
-        },
-        {
-          "title": "Telefondan çalışır",
-          "text": "Android uygulaması Mira adıyla uyanır ve sesli cevap verir; Telegram'dan da komut alır."
-        },
-        {
-          "title": "Gizliliği gözetir",
-          "text": "Ana model bilgisayarda çalışır. İnternet araması, Telegram ve isteğe bağlı bulut servisleri dışarı bağlanır."
-        }
-      ],
+      "modelMap": {
+        "text": "Tek model her işi yapmıyor. Bir işe dokun: hangi modellerin çalıştığını ve neyin internete gittiğini gör. Bir modele dokunursan yaptığı işler görünür.",
+        "models": [
+          {
+            "id": "qwen36",
+            "name": "Qwen3.6 35B",
+            "role": "Günlük model. Sohbet eder, aracı seçer, belge ve kod yazar, fotoğrafı yorumlar."
+          },
+          {
+            "id": "qwen4",
+            "name": "Qwen4 35B",
+            "role": "Ağır iş modeli. Daha yavaş ama daha dikkatli; uzun raporları yazar."
+          },
+          {
+            "id": "kizagan",
+            "name": "Kızagan E4B",
+            "role": "Küçük Türkçe model. Ağır iş sürerken sohbet kapanmasın diye çalışır."
+          },
+          {
+            "id": "gemma",
+            "name": "Gemma 4 E2B",
+            "role": "Telefonun içinde, internetsiz çalışır. Bilgisayar kapalıyken cevap verir."
+          },
+          {
+            "id": "bge",
+            "name": "bge-m3",
+            "role": "Belgede anlamca yakın bölümleri bulur. Sonuçları bge-reranker yeniden sıralar."
+          },
+          {
+            "id": "paddle",
+            "name": "PaddleOCR-VL",
+            "role": "Taranmış sayfadaki yazıyı okur."
+          },
+          {
+            "id": "whisper",
+            "name": "Whisper Large-v3",
+            "role": "Konuşmayı yazıya çevirir."
+          },
+          {
+            "id": "piper",
+            "name": "Piper",
+            "role": "Cevabı bilgisayarda, internetsiz seslendirir. İstenirse Edge ya da Pocket sesi seçilir."
+          },
+          {
+            "id": "flux",
+            "name": "FLUX 3 Klein",
+            "role": "Görsel çizer ve var olan görseli düzenler."
+          },
+          {
+            "id": "h3",
+            "name": "MiniMax-H3",
+            "role": "Bilgisayarda sesli kısa video üretir. Bulutta aynı işi LTX-2.5 yapar."
+          },
+          {
+            "id": "nemotron",
+            "name": "Nemotron 3.5 Super",
+            "role": "İsteğe bağlı bulut modeli. Yalnızca ağır kod işinde elle seçilir."
+          }
+        ],
+        "jobs": [
+          {
+            "name": "Ders çalıştırır",
+            "models": [
+              "qwen36",
+              "bge",
+              "paddle"
+            ],
+            "text": "PDF, Word ve fotoğraf okur; soruyu belgenin içinden yanıtlar. Bilgi kartı hazırlar, sözlü sınav yapar.",
+            "outside": "",
+            "try": "Kümelerden bilgi kartı hazırla"
+          },
+          {
+            "name": "Araştırır",
+            "models": [
+              "qwen36",
+              "qwen4",
+              "bge"
+            ],
+            "text": "Kısa cevap ya da bölümlü uzun rapor yazar. Her bilginin yanında kaynak numarası durur.",
+            "outside": "arama ifadesi",
+            "try": "Kapadokya nedir?"
+          },
+          {
+            "name": "Günü düzenler",
+            "models": [
+              "qwen36"
+            ],
+            "text": "Hava, kur, haber, deprem, takvim ve yapılacaklar. “Her sabah 8'de hava durumunu gönder” gibi kurallar da kurar.",
+            "outside": "şehir ya da para birimi adı",
+            "try": "Rize'de yarın hava nasıl?"
+          },
+          {
+            "name": "Belge hazırlar",
+            "models": [
+              "qwen36",
+              "flux"
+            ],
+            "text": "Sunum, PDF, Word, formüllü Excel ve grafik üretir. “3. slaytı kısalt” deyince yalnızca o slaydı düzeltir.",
+            "outside": "konu internetten araştırılacaksa arama ifadesi",
+            "try": "Güneş Sistemi için sunum hazırla"
+          },
+          {
+            "name": "Görsel ve video üretir",
+            "models": [
+              "qwen36",
+              "flux",
+              "h3",
+              "piper"
+            ],
+            "text": "Resim çizer, afişe Türkçe yazı yazar, telefona uygun seslendirmeli kısa video hazırlar.",
+            "outside": "video bulutta üretilirse videonun tarifi",
+            "try": "Kapadokya'da gün doğumunda balonlar çiz"
+          },
+          {
+            "name": "Kod yazar",
+            "models": [
+              "qwen36",
+              "nemotron"
+            ],
+            "text": "Klasörü okur, plan yapar, yazar ve test eder. Riskli adımdan önce onay ister, klasörün dışına çıkmaz.",
+            "outside": "bulut modeli seçilirse proje dosyaları",
+            "try": "Fibonacci programı yaz"
+          },
+          {
+            "name": "Ağır işi üstlenir",
+            "models": [
+              "qwen4",
+              "kizagan"
+            ],
+            "text": "Belgeyi baştan sona okuyup karşılaştırmalı rapor yazar. O sırada sohbete küçük model devam eder.",
+            "outside": ""
+          },
+          {
+            "name": "Dinler ve konuşur",
+            "models": [
+              "whisper",
+              "qwen36",
+              "piper"
+            ],
+            "text": "Ders kaydını nota çevirir. Canlı kipte sözünü keserek konuşabilir, kamerayı gösterip soru sorabilirsin.",
+            "outside": ""
+          },
+          {
+            "name": "Telefonda çalışır",
+            "models": [
+              "whisper",
+              "qwen36",
+              "gemma"
+            ],
+            "text": "Android uygulaması Mira adıyla uyanır. Bilgisayar açıksa şifreli bağlantıyla ona sorar, kapalıysa telefondaki model cevap verir.",
+            "outside": "özel olmayan cevapların metni, seslendirme için"
+          }
+        ]
+      },
       "gallery": [
         {
           "src": "img/projects/yerel-llm/arastirma.webp",
@@ -209,14 +444,120 @@ window.PORTFOLIO_DATA = {
       },
       "demos": [
         {
-          "type": "memory",
-          "title": "35 milyar parametre bir dizüstüne sığar mı?",
-          "text": "Asistanım internetteki bir sunucuda değil, 8 GB ekran kartlı kendi bilgisayarımda çalışıyor. Bunu mümkün kılan, modelin sayılarını daha az bitle saklamak. Farklı boyutları kendin dene."
+          "type": "assistant",
+          "title": "Asistana bir iş ver",
+          "text": "Bir istek yaz ya da hazır olanlardan birini seç. Hangi aracın ve modelin çalışacağını, neyin internete gideceğini gör.",
+          "examples": [
+            "Rize'de yarın hava nasıl?",
+            "100 euro kaç lira?",
+            "Kapadokya nedir?",
+            "2 üzeri 64 kaç?",
+            "Lab raporunu bitir, listeme ekle",
+            "Kümelerden bilgi kartı hazırla",
+            "Güneş Sistemi için sunum hazırla",
+            "Kapadokya'da gün doğumunda balonlar çiz",
+            "Fibonacci programı yaz"
+          ],
+          "routes": [
+            {
+              "pattern": "sunum|slayt",
+              "tool": "Sunum hazırlama",
+              "models": "Qwen3.6 35B, FLUX 3 Klein",
+              "outside": "Konu araştırılacaksa arama ifadesi",
+              "text": "Asistanın gerçekten hazırladığı bir sunum. İstek tek cümleydi; planı, metni ve tasarımı kendisi yaptı.",
+              "picture": {
+                "src": "img/projects/yerel-llm/sunum.webp",
+                "alt": "Asistanın hazırladığı Güneş Sistemi sunumundan dört slayt",
+                "caption": "Tek cümlelik istekle hazırlanan sunum.",
+                "width": 1204,
+                "height": 692
+              }
+            },
+            {
+              "pattern": "video|shorts|reels",
+              "tool": "Video üretimi",
+              "models": "Qwen3.6 35B, MiniMax-H3 ya da bulutta LTX-2.5",
+              "outside": "Bulutta üretilirse videonun tarifi",
+              "text": "Asistan önce kısa bir senaryo yazar, sahneleri üretir, seslendirir ve altyazı ekler."
+            },
+            {
+              "pattern": "resim|resmi|görsel|çiz|afiş|poster",
+              "tool": "Görsel üretimi",
+              "models": "Qwen3.6 35B, FLUX 3 Klein",
+              "outside": "Hiçbir şey",
+              "text": "Asistanın kendi bilgisayarımda çizdiği bir görsel. Bu örneği önceki çizim modeli Z-Image Turbo üretti; şimdi FLUX 3 Klein kullanılıyor.",
+              "picture": {
+                "src": "img/projects/yerel-llm/balonlar.webp",
+                "alt": "Yapay zekâ çizimi: gün doğumunda peribacalarının üzerinde uçan sıcak hava balonları",
+                "caption": "Asistanın çizdiği görsel: Kapadokya'da gün doğumunda balonlar.",
+                "width": 720,
+                "height": 1280
+              }
+            },
+            {
+              "pattern": "bilgi kart|kart hazırla|kartı|sınav|sözlü",
+              "tool": "Bilgi kartları",
+              "models": "Qwen3.6 35B, bge-m3",
+              "outside": "Hiçbir şey",
+              "text": "",
+              "cards": [
+                {
+                  "question": "A ∩ B hangi elemanlardan oluşur?",
+                  "answer": "Hem A'da hem B'de bulunan elemanlardan."
+                },
+                {
+                  "question": "3 elemanlı bir kümenin kaç alt kümesi vardır?",
+                  "answer": "2³ = 8. Boş küme ve kümenin kendisi de sayılır."
+                },
+                {
+                  "question": "Boş kümenin kaç alt kümesi vardır?",
+                  "answer": "Bir tane: yine boş küme."
+                }
+              ]
+            },
+            {
+              "pattern": "kod yaz|kodu yaz|program|fonksiyon|python|uygulama yap|site yap",
+              "tool": "Kod ajanı",
+              "models": "Qwen3.6 35B",
+              "outside": "Hiçbir şey",
+              "text": "",
+              "approval": {
+                "plan": [
+                  "fibonacci.py dosyasını yaz",
+                  "test_fibonacci.py ile sına",
+                  "Testler geçene kadar düzelt"
+                ],
+                "approved": "Dosyalar yazıldı, 21 testin tamamı geçti. Gerçek denemede bu iş 87 saniye sürdü.",
+                "rejected": "Hiçbir dosya yazılmadı. Onay vermediğin adım çalışmaz."
+              }
+            },
+            {
+              "pattern": "pdf|word|excel|tablo|dilekçe|belge|grafik",
+              "tool": "Belge hazırlama",
+              "models": "Qwen3.6 35B",
+              "outside": "Hiçbir şey",
+              "text": "Asistan belgeyi hazırlar, eksik bölüm ve bozuk formül var mı diye kontrol eder, dosyayı indirmen için verir."
+            },
+            {
+              "pattern": "ders kaydı|ses kaydı|seslendir|sesli|dinle",
+              "tool": "Ses",
+              "models": "Whisper Large-v3, Qwen3.6 35B, Piper",
+              "outside": "Hiçbir şey",
+              "text": "Asistan kaydı yazıya çevirir, ders notuna dönüştürür, istersen sesli özetini de hazırlar."
+            },
+            {
+              "pattern": "haber|deprem|takvim|mail|e-posta|altın|bitcoin|kaç km",
+              "tool": "Canlı bilgi",
+              "models": "Qwen3.6 35B",
+              "outside": "Yalnızca sorunun konusu; mail ve takvim yalnızca yerel modele gider",
+              "text": "Asistan bunu haber kaynaklarından, AFAD'dan ya da takvimden alır. Bu sayfada yalnızca izleyeceği yolu görüyorsun."
+            }
+          ]
         },
         {
           "type": "writer",
-          "title": "Bir dil modeli cümleyi nasıl kurar?",
-          "text": "Her adımda tek soruyu yanıtlar: Sıradaki kelime ne? Buradaki küçük model, 21 cümlede hangi iki kelimeden sonra hangisinin geldiğini saydı. Emin olduğu kelimeyi geniş ve kalın yazar. Asistanımın kullandığı büyük model de kelime kelime ilerler, yalnızca çok daha fazlasını görmüştür."
+          "title": "Model cümleyi nasıl kurar?",
+          "text": "Her adımda tek soruyu yanıtlar: Sıradaki kelime ne? Buradaki küçük model 21 cümleden öğrendi. Kelimeyi sen seç ya da modele bırak."
         }
       ],
       "stop": {

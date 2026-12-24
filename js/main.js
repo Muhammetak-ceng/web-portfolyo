@@ -10,6 +10,7 @@ const THEME_STORAGE_KEY = "portfolio-theme";
 const FAVORITES_STORAGE_KEY = "portfolio-favorites";
 const DATA_URL = "data/data.json";
 const DESKTOP_NAV_BREAKPOINT = 768;
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 const FETCH_TIMEOUT_MS = 10000;
 const DATA_ERROR_MESSAGE = "Veriler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.";
 
@@ -49,6 +50,13 @@ function createElement(tagName, className, text) {
     // Güvenli kodlama: içerik her zaman textContent ile yazılır (innerHTML kullanılmaz)
     element.textContent = text;
   }
+  return element;
+}
+
+/* SVG öğeleri kendi ad alanıyla oluşturulur */
+function createSvgElement(tagName, attributes = {}) {
+  const element = document.createElementNS(SVG_NAMESPACE, tagName);
+  Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
   return element;
 }
 

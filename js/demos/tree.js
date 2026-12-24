@@ -12,7 +12,6 @@ const START_PRICES = [45, 120, 80, 20, 155, 95, 60, 32, 140, 110, 68];
 const TREE_SHAPE = { keyWidth: 48, nodeHeight: 44, gap: 18, levelHeight: 96, padding: 14 };
 const TREE_MOVE_MS = 450;
 const MAX_TREE_SCALE = 1.5;
-const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 
 /* ---------- Veri yapısı ---------- */
 let nextNodeId = 1;
@@ -107,12 +106,6 @@ function layoutTree(root) {
     width: nextX - TREE_SHAPE.gap,
     height: (depthCount - 1) * TREE_SHAPE.levelHeight + TREE_SHAPE.nodeHeight,
   };
-}
-
-function createSvgElement(tagName, attributes = {}) {
-  const element = document.createElementNS(SVG_NAMESPACE, tagName);
-  Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
-  return element;
 }
 
 function createTreeBox(box, pathIds, activeKey) {

@@ -37,7 +37,7 @@ function createHighlights(project) {
   const section = createElement("section", "detail-section");
   const list = createElement("ul", "detail-list");
   list.append(...project.highlights.map((highlight) => createElement("li", "", highlight)));
-  section.append(createElement("h2", "", "Neler var?"), list);
+  section.append(createElement("h2", "", "Öne çıkanlar"), list);
   return section;
 }
 
@@ -68,21 +68,6 @@ function createGallery(gallery) {
   });
 
   section.append(createElement("h2", "", "Ekran görüntüleri"), list);
-  return section;
-}
-
-/* İsteğe bağlı yetenek listesi: başlık ve tek cümlelik açıklama */
-function createCapabilities(capabilities) {
-  const section = createElement("section", "detail-wide");
-  const list = createElement("ul", "capability-grid");
-
-  capabilities.forEach(({ title, text }) => {
-    const item = createElement("li", "capability");
-    item.append(createElement("h3", "", title), createElement("p", "", text));
-    list.append(item);
-  });
-
-  section.append(createElement("h2", "", "Neler yapabiliyor?"), list);
   return section;
 }
 
@@ -151,6 +136,11 @@ function createDemoSection(demoInfo, project, data) {
   return section;
 }
 
+/* Model haritasındaki örnek isteği aynı sayfadaki asistan denemesine iletir */
+function askAssistant(request) {
+  document.dispatchEvent(new CustomEvent(ASK_EVENT, { detail: request }));
+}
+
 function renderProject(data, project) {
   document.title = `${project.title} | Muhammet AK`;
 
@@ -181,13 +171,12 @@ function renderProject(data, project) {
   top.append(topGrid);
 
   const content = createElement("div", "container detail-content");
-  content.append(
-    body,
-    ...project.demos.map((demoInfo) => createDemoSection(demoInfo, project, data))
-  );
-  if (project.capabilities) content.append(createCapabilities(project.capabilities));
+  // Önce denenecek şeyler, sonra kısa anlatım
+  const [mainDemo, ...otherDemos] = project.demos.map((demoInfo) => createDemoSection(demoInfo, project, data));
+  content.append(mainDemo);
+  if (project.modelMap) content.append(createModelMap(project.modelMap, askAssistant));
   if (project.gallery) content.append(createGallery(project.gallery));
-  content.append(createPager(map.stops, stopIndex));
+  content.append(...otherDemos, body, createPager(map.stops, stopIndex));
 
   const article = createElement("article", "detail");
   article.append(top, content);
