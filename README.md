@@ -297,7 +297,6 @@ Yerelde VS Code **Live Server** ile ya da `python -m http.server 5500` komutuyla
 
 - **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımlarının HTML, CSS ve JavaScript kodu, proje adası, proje denemeleri, dil modeli, terminal, proje / dil matrisi, proje detay sayfası, projelerin otomatik güncellenmesi, proje çizimleri, metin taslakları, hata sayfası, testler ve bu README. Tasarımda `frontend-design`, `frontend-ui-engineering` ve `modern-web-guidance` rehberlerinden yararlanıldı.
 - **Google Antigravity:** ilk sürümün kod incelemesi, erişilebilirlik ve duyarlı düzen düzeltmeleri; sonraki bir sürümde hata taraması.
-- **İncelenen siteler:** Yazı boyutları ve sadelik için bilinen kişisel siteler incelendi (leerob.com, brittanychiang.com, emilkowal.ski, taniarascia.com). Bu sitelerden kod, metin ya da görsel alınmadı.
 - **Örnek görsel:** Asistan denemesindeki balon görselini kendi asistanım Z-Image Turbo modeliyle üretti (`img/projects/yerel-llm/balonlar.webp`).
 - **Yazı tipleri:** Google Fonts'taki `Commissioner` ve `Anybody` (SIL Open Font License; lisans metinleri `fonts/` klasöründe).
 
