@@ -1,14 +1,28 @@
-# Kişisel Portfolyo — CEN303 Web Mobil Programlama Final Projesi
+# Proje Adası
 
 - **Canlı site:** https://muhammetak-ceng.github.io/web-portfolyo/
 - **GitHub deposu:** https://github.com/Muhammetak-ceng/web-portfolyo
 
-Çerçeve (framework) veya kütüphane kullanmadan, yalnızca **HTML, CSS ve JavaScript** ile geliştirilmiş çok sayfalı, duyarlı ve etkileşimli portfolyo sitesi.
-Yazı tipleri Google Fonts'taki açık lisanslı `Commissioner` (sitenin tamamı) ve `Anybody` (yalnızca dil modeli denemesi); dosyaları `fonts/` klasöründedir, bu yüzden site internet olmadan da aynı görünür.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/screenshots/kapak-koyu.webp">
+  <img src="img/screenshots/kapak-acik.webp" alt="Sitenin ana sayfası: solda tanıtım ve proje kartı, sağda projelerden oluşan ada">
+</picture>
 
 ## Sitenin amacı
 
-Bilgisayar mühendisliği öğrencisi **Muhammet AK**'ın projelerini tek yerden tanıtmak. Ana sayfada projelerden oluşan, döndürülebilen bir **ada** vardır: her tepe bir proje, tepenin yüksekliği projenin commit sayısıdır. Site projeleri yalnızca anlatmaz, **ziyaretçinin denemesine açar**: beş projenin her birinin sayfada çalışan küçük bir denemesi vardır. Ziyaretçi ayrıca projeleri arayıp filtreleyebilir, favorilere ekleyebilir, siteyi terminalden komutla gezebilir ve iletişim formuyla mesaj hazırlayabilir.
+Merhaba, ben **Muhammet AK**. Recep Tayyip Erdoğan Üniversitesi'nde bilgisayar mühendisliği okuyorum. Burası projelerimi tanıttığım kişisel sitem.
+
+Projelerimi alt alta sıralamak yerine onlardan bir **ada** kurdum. Adadaki her tepe bir proje, tepenin yüksekliği o projenin commit sayısı. Aralarındaki yol, hangisini ne zaman yaptığımı gösteriyor. Ada hazır bir resim değil; tarayıcı onu projelerin verisinden çiziyor.
+
+Sitede şunları yapabilirsiniz:
+
+- **Adayı gezin:** Sürükleyerek çevirin, bir durağa dokunun, projenin sayfasına geçin.
+- **Projeleri deneyin:** Beş projenin her birinin sayfasında, fikrini gösteren ve gerçekten çalışan küçük bir deneme var.
+- **Komut yazın:** Harita yerine ana sayfadaki terminalde `ls`, `cd` ve `cat` ile dolaşın.
+- **İçine bakın:** Her sayfanın altındaki "Sayfanın röntgeni" butonu, sayfanın hangi etiketlerle ve düzenlerle kurulduğunu gösterir.
+- **Arayın ve saklayın:** Projeleri filtreleyin, favorilere ekleyin, açık ya da koyu temayı seçin.
+
+Site, **CEN303 Web Mobil Programlama** dersinin final projesi olarak hazırlandı.
 
 ## Sayfalar
 
