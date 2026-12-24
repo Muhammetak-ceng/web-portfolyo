@@ -123,9 +123,8 @@ function createWriterDemo(sentences) {
   controls.append(randomnessField, buttons);
   demo.append(sentence, status, picker, controls);
 
-  // Deneme boş açılmaz: örnek bir cümlenin ilk iki kelimesi hazır gelir
+  // Deneme boş açılmaz: en olası ilk kelime hazır gelir, ziyaretçi devamını seçer
   randomness.dispatchEvent(new Event("input"));
-  addWord(getCandidates()[0]);
   addWord(getCandidates()[0]);
   return demo;
 }

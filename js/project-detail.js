@@ -125,8 +125,9 @@ function createPager(projects, currentIndex) {
   return nav;
 }
 
-function createDemoSection(demoInfo, data) {
-  const section = createElement("section", "detail-demo");
+/* Deneme paneli projenin hafif tonunda gösterilir */
+function createDemoSection(demoInfo, project, data) {
+  const section = createElement("section", `detail-demo project-color project-color--${project.id}`);
   const titleId = `demo-${demoInfo.type}`;
   section.setAttribute("aria-labelledby", titleId);
   const title = createElement("h2", "", demoInfo.title);
@@ -140,20 +141,10 @@ function renderProject(data, currentIndex) {
   const project = projects[currentIndex];
   document.title = `${project.title} | Muhammet AK`;
 
-  // Üst bölüm: projenin renginde başlık ve denemeler
   const backLink = createElement("p", "back-link");
   const allProjects = createElement("a", "", "Bütün projeler");
   allProjects.href = "projects.html";
   backLink.append(allProjects);
-
-  const topInner = createElement("div", "container");
-  topInner.append(
-    backLink,
-    createDetailHeader(project),
-    ...project.demos.map((demoInfo) => createDemoSection(demoInfo, data))
-  );
-  const top = createElement("div", `detail-top project-color project-color--${project.id}`);
-  top.append(topInner);
 
   const story = createElement("div", "detail-story");
   story.append(
@@ -166,14 +157,17 @@ function renderProject(data, currentIndex) {
   const body = createElement("div", "detail-body");
   body.append(story, createFacts(project));
 
-  const content = createElement("div", "container detail-content");
-  content.append(body);
-  if (project.capabilities) content.append(createCapabilities(project.capabilities));
-  if (project.gallery) content.append(createGallery(project.gallery));
-  content.append(createPager(projects, currentIndex));
+  const article = createElement("article", "container detail");
+  article.append(
+    backLink,
+    createDetailHeader(project),
+    body,
+    ...project.demos.map((demoInfo) => createDemoSection(demoInfo, project, data))
+  );
+  if (project.capabilities) article.append(createCapabilities(project.capabilities));
+  if (project.gallery) article.append(createGallery(project.gallery));
+  article.append(createPager(projects, currentIndex));
 
-  const article = createElement("article", "detail");
-  article.append(top, content);
   projectContainer.className = "";
   projectContainer.setAttribute("aria-busy", "false");
   projectContainer.replaceChildren(article);

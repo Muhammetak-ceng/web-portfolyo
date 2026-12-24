@@ -21,8 +21,8 @@
         "Gemini",
         "C"
       ],
-      "image": "img/projects/kodmentor.svg",
-      "imageAlt": "Bir C döngüsünün hatalı satırını işaretleyen ve yanında sorunu açıklayan KodMentor çizimi",
+      "image": "img/projects/kodmentor/vscode.webp",
+      "imageAlt": "VS Code içinde solda bir C dosyası, sağda KodMentor eklentisinin başlangıç ekranı",
       "demoUrl": "",
       "repoUrl": "",
       "year": 2026,
@@ -66,17 +66,25 @@
           "text": "KodMentor, C öğrenenler için Türkçe konuşan bir VS Code eklentisi. Hatayı düzeltmez; sorunu, nedenini ve nasıl kontrol edileceğini söyler. Programı çalıştır, hatayı sen bul."
         }
       ],
-      "homeOrder": 2,
       "gallery": [
         {
           "src": "img/projects/kodmentor/vscode.webp",
           "alt": "VS Code içinde solda bitmeyen döngülü bir C dosyası, sağda KodMentor eklentisinin başlangıç ekranı",
           "caption": "KodMentor, VS Code içinde: solda C dosyası, sağda eklentinin başlangıç ekranı.",
           "width": 1440,
-          "height": 900,
-          "onHome": true
+          "height": 900
         }
-      ]
+      ],
+      "home": {
+        "order": 1,
+        "text": "C öğrenenler için Türkçe konuşan bir VS Code eklentisi. Hatayı düzeltmez; sorunu, nedenini ve nasıl kontrol edileceğini anlatır. TÜBİTAK 2209-A desteğiyle geliştiriyorum.",
+        "image": {
+          "src": "img/projects/kodmentor/vscode.webp",
+          "alt": "VS Code içinde solda bitmeyen döngülü bir C dosyası, sağda KodMentor eklentisinin başlangıç ekranı",
+          "width": 1440,
+          "height": 900
+        }
+      }
     },
     {
       "id": "yerel-llm",
@@ -90,8 +98,8 @@
         "llama.cpp",
         "RAG"
       ],
-      "image": "img/projects/yerel-llm.svg",
-      "imageAlt": "Dizüstü bilgisayarın içinde dönen planla, kodla, test et döngüsünün çizimi",
+      "image": "img/projects/yerel-llm/arastirma.webp",
+      "imageAlt": "Yerel LLM Asistanı'nın bir soruya verdiği kaynaklı cevap",
       "demoUrl": "",
       "repoUrl": "",
       "year": 2026,
@@ -208,12 +216,21 @@
           "text": "Her adımda tek soruyu yanıtlar: Sıradaki kelime ne? Buradaki küçük model, 21 cümlede hangi iki kelimeden sonra hangisinin geldiğini saydı. Emin olduğu kelimeyi geniş ve kalın yazar. Asistanımın kullandığı büyük model de kelime kelime ilerler, yalnızca çok daha fazlasını görmüştür."
         }
       ],
-      "homeOrder": 1
+      "home": {
+        "order": 2,
+        "text": "Belgelerimi okuyan, internette kaynak göstererek araştıran ve tek cümleden sunum hazırlayan asistan. Modeller kendi bilgisayarımda çalışıyor; ders notlarım buluta gitmiyor.",
+        "image": {
+          "src": "img/projects/yerel-llm/sunum.webp",
+          "alt": "Asistanın hazırladığı Güneş Sistemi sunumundan dört slayt",
+          "width": 1204,
+          "height": 692
+        }
+      }
     },
     {
       "id": "web-portfolyo",
       "title": "Kişisel Portfolyo",
-      "description": "Şu an gezdiğiniz site. Framework kullanmadan yazıldı; projeleri yalnızca anlatmaz, her birinin küçük bir denemesini sayfada çalıştırır.",
+      "description": "Şu an gezdiğiniz site. Framework kullanmadan yazıldı; her projenin sayfasında, çalışan küçük bir denemesi var.",
       "category": "Web",
       "tags": [
         "HTML",

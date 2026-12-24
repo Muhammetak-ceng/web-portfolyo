@@ -1,62 +1,47 @@
 /*
  * home.js — Ana sayfa
- *  - Üzerinde çalışılan projeleri, sayfada çalışan denemeleriyle birlikte gösterir ("homeOrder" değeri olanlar)
- *  - Diğer projeleri kart olarak listeler
- *  - Hepsi data/data.json'dan createElement ile oluşturulur
+ *  - Üzerinde çalışılan projeleri görüntüsüyle öne çıkarır (data.json'da "home" alanı olanlar)
+ *  - Diğer projeleri liste olarak gösterir
  */
 
-function createPicture({ src, alt, width, height }) {
-  const image = createElement("img", "exhibit-picture");
-  Object.assign(image, { src, alt, width, height, loading: "lazy" });
-  return image;
-}
+function createFeature(project) {
+  const feature = createElement("article", "feature");
 
-function createExhibit(project, data) {
-  const [demoInfo] = project.demos;
-  const section = createElement("section", `exhibit project-color project-color--${project.id}`);
-  const titleId = `exhibit-${project.id}`;
-  section.setAttribute("aria-labelledby", titleId);
+  const image = createElement("img", "feature-image");
+  Object.assign(image, project.home.image, { loading: "lazy" });
 
-  const title = createElement("h2", "", demoInfo.title);
-  title.id = titleId;
-  const link = createElement("a", "exhibit-link", `${project.title} projesini incele`);
+  const link = createElement("a", "feature-link", "İncele ve dene");
   link.href = getProjectUrl(project.id);
+  link.setAttribute("aria-label", `İncele ve dene: ${project.title}`);
+  const linkRow = document.createElement("p");
+  linkRow.append(link);
 
-  const header = createElement("header", "exhibit-header");
-  header.append(title, createElement("p", "exhibit-text", demoInfo.text), link);
-
-  // Galerisinde "onHome" işaretli bir ekran görüntüsü varsa başlığın yanında gösterilir
-  const picture = (project.gallery || []).find((item) => item.onHome);
-  if (picture) {
-    header.classList.add("exhibit-header--picture");
-    header.append(createPicture(picture));
-  }
-
-  const inner = createElement("div", "container exhibit-inner");
-  inner.append(header, createDemo(demoInfo, data));
-  section.append(inner);
-  return section;
+  const text = document.createElement("div");
+  text.append(createElement("h3", "", project.title), createElement("p", "", project.home.text), linkRow);
+  feature.append(image, text);
+  return feature;
 }
 
 async function loadHomeContent() {
-  const exhibits = document.getElementById("exhibits");
+  const features = document.getElementById("features");
   const otherProjects = document.getElementById("other-projects");
-  if (!exhibits || !otherProjects) return;
-  renderStatus(exhibits, "loading", "Projeler yükleniyor...");
+  if (!features || !otherProjects) return;
+  renderStatus(features, "loading", "Projeler yükleniyor...");
 
   try {
-    const data = await loadPortfolioData();
-    const highlighted = data.projects
-      .filter((project) => project.homeOrder)
-      .sort((first, second) => first.homeOrder - second.homeOrder);
-    const others = data.projects.filter((project) => !project.homeOrder);
+    const { projects } = await loadPortfolioData();
+    const featured = projects
+      .filter((project) => project.home)
+      .sort((first, second) => first.home.order - second.home.order);
 
-    exhibits.setAttribute("aria-busy", "false");
-    exhibits.replaceChildren(...highlighted.map((project) => createExhibit(project, data)));
-    otherProjects.replaceChildren(...others.map((project) => createProjectCard(project)));
+    features.setAttribute("aria-busy", "false");
+    features.replaceChildren(...featured.map(createFeature));
+    otherProjects.replaceChildren(
+      ...projects.filter((project) => !project.home).map((project) => createProjectCard(project))
+    );
   } catch (error) {
     console.error("Ana sayfa verisi yüklenemedi:", error);
-    renderStatus(exhibits, "error", DATA_ERROR_MESSAGE, loadHomeContent);
+    renderStatus(features, "error", DATA_ERROR_MESSAGE, loadHomeContent);
   }
 }
 

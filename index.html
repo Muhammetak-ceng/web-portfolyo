@@ -6,16 +6,13 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Muhammet AK: yapay zekâya meraklı bilgisayar mühendisliği öğrencisinin projeleri.">
   <title>Muhammet AK | Bilgisayar mühendisliği öğrencisi</title>
-  <link rel="icon" href="img/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.svg?v=4" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <!-- Tema tercihini sayfa çizilmeden önce uygular (yanıp sönmeyi önler) -->
   <script src="js/theme.js"></script>
   <script src="data/data.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/xray.js" defer></script>
-  <script src="js/demos/memory.js" defer></script>
-  <script src="js/demos/debugger.js" defer></script>
-  <script src="js/demos/index.js" defer></script>
   <script src="js/home.js" defer></script>
   <script src="js/terminal.js" defer></script>
 </head>
@@ -53,7 +50,7 @@
             Kendi bilgisayarımda çalışan bir yapay zekâ asistanı ve C öğrenenler için
             Türkçe konuşan bir VS Code eklentisi geliştiriyorum.
           </p>
-          <p>Recep Tayyip Erdoğan Üniversitesi'nde bilgisayar mühendisliği üçüncü sınıf öğrencisiyim.</p>
+          <p class="hero-note">Recep Tayyip Erdoğan Üniversitesi'nde bilgisayar mühendisliği üçüncü sınıf öğrencisiyim.</p>
           <div class="hero-actions">
             <a href="projects.html" class="btn btn-primary">Projelerim</a>
             <a href="about.html" class="btn btn-outline">Hakkımda</a>
@@ -63,13 +60,20 @@
         <figure class="hero-figure">
           <img class="hero-desktop" src="img/projects/yerel-llm/arastirma.webp" alt="Yerel LLM Asistanı'nın bilgisayar ekranı: James Webb teleskobu sorusuna kaynaklı bir cevap" width="1264" height="800" fetchpriority="high">
           <img class="hero-phone" src="img/projects/yerel-llm/canli.webp" alt="Aynı asistanın telefondaki sesli konuşma ekranı" width="384" height="820">
-          <figcaption>Geliştirdiğim asistan, bilgisayarda ve telefonda.</figcaption>
+          <figcaption>Yerel LLM Asistanı, bilgisayarda ve telefonda.</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Denenebilir projeler: data/data.json'dan js/home.js ile oluşturulur -->
-    <div id="exhibits"></div>
+    <!-- Projeler: data/data.json'dan js/home.js ile oluşturulur -->
+    <section class="section section--tint" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="features-title">Şu sıralar üzerinde çalıştıklarım</h2>
+        </header>
+        <div id="features"></div>
+      </div>
+    </section>
 
     <section class="section" aria-labelledby="others-title">
       <div class="container">
@@ -110,7 +114,7 @@
     </section>
 
     <!-- Öne çıkan projeler: data/data.json dosyasından dinamik olarak oluşturulur -->
-    <section class="section cta-section" aria-labelledby="cta-title">
+    <section class="section" aria-labelledby="cta-title">
       <div class="container cta">
         <h2 id="cta-title">Bir fikriniz ya da sorunuz mu var?</h2>
         <a href="contact.html" class="btn btn-primary">Bana yaz</a>

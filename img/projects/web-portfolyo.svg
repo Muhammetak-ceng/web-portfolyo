@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
 <rect x="60" y="48" width="520" height="304" rx="12" fill="#ffffff"/>
-<rect x="84" y="70" width="90" height="12" rx="3" fill="#14201f"/><g fill="#b4bac3"><rect x="400" y="70" width="44" height="12" rx="3"/><rect x="456" y="70" width="44" height="12" rx="3"/><rect x="512" y="70" width="44" height="12" rx="3"/></g>
-<rect x="84" y="112" width="180" height="22" rx="3" fill="#1f4bd8"/><rect x="84" y="146" width="140" height="22" rx="3" fill="#1f4bd8"/><rect x="84" y="188" width="78" height="26" rx="5" fill="#ffd12f"/>
-<rect x="292" y="104" width="264" height="128" rx="8" fill="#14201f"/>
-<text x="310" y="136" font-family="Consolas, Menlo, monospace" font-size="17" fill="#ffd12f" text-anchor="start" font-weight="400">$ ls projeler</text><text x="310" y="164" font-family="Consolas, Menlo, monospace" font-size="16" fill="#ffffff" text-anchor="start" font-weight="400">kodmentor</text><text x="310" y="188" font-family="Consolas, Menlo, monospace" font-size="16" fill="#ffffff" text-anchor="start" font-weight="400">yerel-llm</text><text x="310" y="212" font-family="Consolas, Menlo, monospace" font-size="17" fill="#ffd12f" text-anchor="start" font-weight="400">$ _</text>
-<rect x="84" y="256" width="148" height="72" rx="6" fill="#ffd12f"/><rect x="246" y="256" width="148" height="72" rx="6" fill="#1f4bd8"/><rect x="408" y="256" width="148" height="72" rx="6" fill="#ff7a59"/>
+<rect x="84" y="70" width="90" height="12" rx="3" fill="#26403c"/><g fill="#b4bac3"><rect x="400" y="70" width="44" height="12" rx="3"/><rect x="456" y="70" width="44" height="12" rx="3"/><rect x="512" y="70" width="44" height="12" rx="3"/></g>
+<rect x="84" y="112" width="180" height="22" rx="3" fill="#5b7fbf"/><rect x="84" y="146" width="140" height="22" rx="3" fill="#5b7fbf"/><rect x="84" y="188" width="78" height="26" rx="5" fill="#e9c46a"/>
+<rect x="292" y="104" width="264" height="128" rx="8" fill="#26403c"/>
+<text x="310" y="136" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e9c46a" text-anchor="start" font-weight="400">$ ls projeler</text><text x="310" y="164" font-family="Consolas, Menlo, monospace" font-size="16" fill="#ffffff" text-anchor="start" font-weight="400">kodmentor</text><text x="310" y="188" font-family="Consolas, Menlo, monospace" font-size="16" fill="#ffffff" text-anchor="start" font-weight="400">yerel-llm</text><text x="310" y="212" font-family="Consolas, Menlo, monospace" font-size="17" fill="#e9c46a" text-anchor="start" font-weight="400">$ _</text>
+<rect x="84" y="256" width="148" height="72" rx="6" fill="#e9c46a"/><rect x="246" y="256" width="148" height="72" rx="6" fill="#5b7fbf"/><rect x="408" y="256" width="148" height="72" rx="6" fill="#d98a6c"/>
 </svg>

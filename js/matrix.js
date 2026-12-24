@@ -6,7 +6,7 @@
 
 // data.json'daki değerler: 2 = ana dil, 1 = yardımcı dil, yoksa kullanılmadı
 const USAGE_LABELS = ["kullanılmadı", "yardımcı dil", "ana dil"];
-const MATRIX_HINT = "Turuncu ana dil, mavi yardımcı dil. Ayrıntı için bir kareye gel.";
+const MATRIX_HINT = "Dolu kare ana dil, soluk kare yardımcı dil. Ayrıntı için bir kareye gel.";
 
 function createMatrixCell(project, language, order) {
   const usage = project.languages[language] || 0;

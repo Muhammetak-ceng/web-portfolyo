@@ -111,7 +111,7 @@ function toggleXray(shouldOpen = !isXrayOpen()) {
 /* "Kişisel Portfolyo" denemesi: sayfanın kendi yapısını sayar ve röntgeni açar */
 function createXrayDemo() {
   const demo = createElement("div", "demo demo-xray");
-  const button = createElement("button", "btn btn-solid btn-large", "Bu sayfanın röntgenini çek");
+  const button = createElement("button", "btn btn-solid", "Bu sayfanın röntgenini çek");
   button.type = "button";
   button.dataset.xrayToggle = "";
   button.setAttribute("aria-pressed", "false");
