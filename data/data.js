@@ -203,9 +203,9 @@ window.PORTFOLIO_DATA = {
         }
       ],
       "latest": {
-        "version": "Mira 0.39.3",
+        "version": "Mira 0.39.5",
         "date": "2026-12-24",
-        "commits": 130
+        "commits": 133
       },
       "demos": [
         {
