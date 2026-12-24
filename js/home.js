@@ -86,7 +86,7 @@ async function loadHomeContent() {
     setupIsland(await loadPortfolioData(), container);
   } catch (error) {
     console.error("Ana sayfa verisi yüklenemedi:", error);
-    renderStatus(container, "error", DATA_ERROR_MESSAGE, loadHomeContent);
+    showDataError(container);
   }
 }
 

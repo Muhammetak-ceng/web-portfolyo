@@ -36,7 +36,7 @@ async function loadTimeline() {
     container.replaceChildren(list);
   } catch (error) {
     console.error("Zaman çizelgesi yüklenemedi:", error);
-    renderStatus(container, "error", DATA_ERROR_MESSAGE, loadTimeline);
+    showDataError(container);
   }
 }
 

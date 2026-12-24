@@ -82,7 +82,7 @@ async function loadLanguageMatrix() {
     renderLanguageMatrix(data.projects, data.languages, container);
   } catch (error) {
     console.error("Dil matrisi yüklenemedi:", error);
-    renderStatus(container, "error", DATA_ERROR_MESSAGE, loadLanguageMatrix);
+    showDataError(container);
   }
 }
 

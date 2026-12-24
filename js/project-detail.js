@@ -218,7 +218,7 @@ async function loadProjectDetail() {
     renderProject(data, project);
   } catch (error) {
     console.error("Proje yüklenemedi:", error);
-    renderStatus(projectContainer, "error", DATA_ERROR_MESSAGE, loadProjectDetail);
+    showDataError(projectContainer);
   }
 }
 

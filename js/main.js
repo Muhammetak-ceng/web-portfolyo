@@ -12,7 +12,9 @@ const DATA_URL = "data/data.json";
 const DESKTOP_NAV_BREAKPOINT = 768;
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 const FETCH_TIMEOUT_MS = 10000;
-const DATA_ERROR_MESSAGE = "Veriler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.";
+const DATA_ERROR_MESSAGE = "İçerik gösterilemedi. Tekrar dene butonu sayfayı güncel dosyalarla yeniden açar.";
+const OFFLINE_MESSAGE = "Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.";
+const REFRESH_FLAG = "portfolio-refreshed";
 
 /* ---------- Güvenli localStorage yardımcıları ---------- */
 function readFromStorage(key, fallbackValue) {
@@ -137,6 +139,33 @@ function renderStatus(container, type, message, onRetry) {
   }
 
   container.append(statusBox);
+}
+
+/*
+ * İçerik oluşturulamadığında çağrılır. Olası neden, yeni bir yayından sonra tarayıcının sakladığı eski dosyalardır.
+ * Bu yüzden sayfa oturumda bir kez kendiliğinden yenilenir; sorun sürerse hata kutusu gösterilir.
+ */
+function showDataError(container) {
+  if (sessionStorage.getItem(REFRESH_FLAG)) {
+    renderStatus(container, "error", DATA_ERROR_MESSAGE, () => refreshSiteFiles(container));
+    return;
+  }
+  sessionStorage.setItem(REFRESH_FLAG, "1");
+  refreshSiteFiles(container);
+}
+
+/* Sayfanın dosyalarını önbelleği atlayarak yeniden indirir, sonra sayfayı yeniler */
+async function refreshSiteFiles(container) {
+  renderStatus(container, "loading", "Sayfa güncelleniyor...");
+  const files = [...document.querySelectorAll("script[src], link[rel='stylesheet']")].map((file) => file.src || file.href);
+
+  try {
+    await Promise.all([window.location.href, ...files].map((url) => fetch(url, { cache: "reload" })));
+    window.location.reload();
+  } catch (error) {
+    console.error("Dosyalar yenilenemedi:", error);
+    renderStatus(container, "error", OFFLINE_MESSAGE, () => refreshSiteFiles(container));
+  }
 }
 
 /* ---------- Favoriler (localStorage) ---------- */

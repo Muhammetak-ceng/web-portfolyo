@@ -213,7 +213,7 @@ async function loadProjects() {
     renderProjects(false);
   } catch (error) {
     console.error("Projeler yüklenemedi:", error);
-    renderStatus(projectsGrid, "error", DATA_ERROR_MESSAGE, loadProjects);
+    showDataError(projectsGrid);
   }
 }
 
