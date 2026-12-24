@@ -32,7 +32,7 @@ Site, **CEN303 Web Mobil Programlama** dersinin final projesi olarak hazırland�
 | Projeler | `projects.html` | Arama, kategori ve favori filtresi; GitHub API'den canlı depo listesi ve dil dağılımı |
 | Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sayfa: projenin adadaki yeri, denemesi, hangi işi hangi yapay zekâ modelinin yaptığını gösteren harita (iki büyük projede), büyütülebilen ekran görüntüleri, kısa anlatım ve önceki / sonraki durak |
 | Hakkımda | `about.html` | Eğitim bilgileri, çalışılan konular, projelerde kullanılan dilleri gösteren matris, yetkinlikler, eğitimler, hedefler ve adadaki yolla aynı sırada, verilerden oluşturulan zaman çizelgesi |
-| İletişim | `contact.html` | Doğrulanan, taslağı saklanan ve mesajı e-posta uygulamasında hazır açan form |
+| İletişim | `contact.html` | Doğrulanan, taslağı saklanan ve mesajı doğrudan e-posta olarak gönderen form |
 | Hata sayfası | `404.html` | Olmayan bir adrese gidilince GitHub Pages'in gösterdiği sayfa |
 
 ### Proje adası
@@ -88,7 +88,7 @@ Hazır framework, kütüphane ya da şablon yok; site tarayıcının kendi özel
 | **Web Speech** | KodMentor denemesinde açıklamanın tarayıcının Türkçe sesiyle okunması |
 | **SVG** | Model haritasındaki patikalar ve B+ ağacı |
 | **localStorage** | Tema, favoriler, form taslağı ve GitHub yanıtlarının saklanması |
-| **Herkese açık API'ler** | GitHub (depolar ve dil dağılımı), Open-Meteo (hava), Frankfurter (döviz), Vikipedi (özet) |
+| **Herkese açık API'ler** | GitHub (depolar ve dil dağılımı), Open-Meteo (hava), Frankfurter (döviz), Vikipedi (özet), FormSubmit (iletişim formunu e-postaya iletme) |
 | **GitHub Actions** | Proje sürümlerinin ve commit sayılarının her gün güncellenmesi |
 | **GitHub Pages** | Ücretsiz yayın |
 | **Yazı tipleri** | Google Fonts'taki açık lisanslı `Commissioner` (sitenin tamamı) ve `Anybody` (yalnızca dil modeli denemesi). Dosyaları `fonts/` klasöründedir; site internet olmadan da aynı görünür |
@@ -140,12 +140,13 @@ flowchart LR
   T["Tarayıcı (istemci)"] -->|"HTTPS GET: HTML, CSS, JS, data.json"| P["GitHub Pages (statik sunucu)"]
   T -->|"fetch: depolar ve diller (JSON)"| A["GitHub REST API"]
   T -->|"fetch: yalnızca istek yazılınca"| O["Open-Meteo, Frankfurter, Vikipedi"]
+  T -->|"POST: iletişim formu gönderilince"| F["FormSubmit → e-posta"]
   G["GitHub Actions (günde bir)"] -->|"data.json güncellemesi"| P
 ```
 
 1. Tarayıcı `muhammetak-ceng.github.io` adını DNS ile GitHub Pages sunucularının IP adresine çevirir.
 2. HTTPS ile `index.html` istenir; ardından içindeki CSS, JavaScript ve görseller ayrı isteklerle gelir.
-3. `js/main.js`, `data/data.json` dosyasını `fetch` ile ister ve gelen JSON'dan adayı, proje kartlarını ve sayfalarını oluşturur. Yanıt başarısızsa (`response.ok`) `data/data.js` içindeki yedek veri kullanılır; o da yoksa hata kutusu ve "Tekrar dene" butonu gösterilir.
+3. `js/main.js`, `data/data.json` dosyasını `fetch` ile ister ve gelen JSON'dan adayı, proje kartlarını ve sayfalarını oluşturur. Yanıt başarısızsa (`response.ok`) `data/data.js` içindeki yedek veri kullanılır; o da yoksa ya da içerik oluşturulamazsa sayfa dosyalarını bir kez kendiliğinden tazeler, sorun sürerse hata kutusu ve "Tekrar dene" butonu gösterilir.
 4. Projeler sayfası ayrıca GitHub REST API'ye istek atar. Bu, sitenin sunucusundan bağımsız ikinci bir sunucudur. Asistan denemesindeki hava, döviz ve Vikipedi istekleri de aynı biçimde çalışır; yalnızca ziyaretçi böyle bir istek yazınca gönderilir.
 
 Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır ve kullanıcı hesabı gerektirmez. Kişisel tercihler (tema, favoriler, form taslağı) sunucuya gönderilmez, ziyaretçinin tarayıcısında kalır.
@@ -196,30 +197,30 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 | Gereksinim | Konum |
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
-| 3+ farklı olay | `click` (`js/main.js` 307), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 272), `pagehide` (`js/demos/mentor.js` 67), `scroll` (`js/main.js` 352), `pointermove` (`js/island-map.js` 277) |
-| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 44), `renderStop` (`js/home.js` 24), `createIslandMap` (`js/island-map.js` 68), `createProjectCard` (`js/main.js` 216), `renderProject` (`js/project-detail.js` 144), `createModelMap` (`js/model-map.js` 7), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
+| 3+ farklı olay | `click` (`js/main.js` 336), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 304, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 318), `pagehide` (`js/demos/mentor.js` 67), `scroll` (`js/main.js` 381), `pointermove` (`js/island-map.js` 277) |
+| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 46), `renderStop` (`js/home.js` 24), `createIslandMap` (`js/island-map.js` 68), `createProjectCard` (`js/main.js` 245), `renderProject` (`js/project-detail.js` 144), `createModelMap` (`js/model-map.js` 7), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
-| `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 266), `setupMobileNav` (`js/main.js` 296), `setActiveFilterButton` (`js/projects.js` 145), `toggleXray` (`js/xray.js` 87) |
+| `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 295), `setupMobileNav` (`js/main.js` 325), `setActiveFilterButton` (`js/projects.js` 145), `toggleXray` (`js/xray.js` 87) |
 
 ### JavaScript: veri
 | Gereksinim | Konum |
 |---|---|
-| `fetch` ve `async/await` | `fetchJson` (`js/main.js` 78), `loadPortfolioData` (`js/main.js` 102), `ask` (`js/demos/assistant.js` 181), `answerWeather` (`js/assistant-tools.js` 44), `loadGithubRepos` (`js/projects.js` 280), `loadSiteLanguages` (`js/projects.js` 323) |
-| Yükleniyor ve hata durumları | `renderStatus` (`js/main.js` 115), "Tekrar dene" butonuyla birlikte; asistan denemesinde `ask` (`js/demos/assistant.js` 181) |
-| `localStorage` | Tema (`js/main.js` 270), favoriler (`toggleFavorite`, `js/main.js` 152), form taslağı (`saveDraft`, `js/contact.js` 172), GitHub yanıtları (`writeGithubCache`, `js/projects.js` 229) |
+| `fetch` ve `async/await` | `fetchJson` (`js/main.js` 80), `loadPortfolioData` (`js/main.js` 104), `ask` (`js/demos/assistant.js` 181), `answerWeather` (`js/assistant-tools.js` 44), `loadGithubRepos` (`js/projects.js` 280), `loadSiteLanguages` (`js/projects.js` 323) |
+| Yükleniyor ve hata durumları | `renderStatus` (`js/main.js` 117), "Tekrar dene" butonuyla birlikte; `showDataError` (`js/main.js` 148); asistan denemesinde `ask` (`js/demos/assistant.js` 181) |
+| `localStorage` | Tema (`js/main.js` 299), favoriler (`toggleFavorite`, `js/main.js` 181), form taslağı (`saveDraft`, `js/contact.js` 175), GitHub yanıtları (`writeGithubCache`, `js/projects.js` 229) |
 
 ### JavaScript: form (`js/contact.js`)
 | Gereksinim | Satır |
 |---|---|
-| `preventDefault` ile doğrulama | `handleSubmit` 231–232 |
-| Hatanın alanın yanında gösterilmesi | `validateField` 105 |
-| Başarılı gönderimde geri bildirim | `showFormAlert` çağrısı 245 |
+| `preventDefault` ile doğrulama | `handleSubmit` 272–273 |
+| Hatanın alanın yanında gösterilmesi | `validateField` 108 |
+| Başarılı gönderimde geri bildirim | `showFormAlert` çağrısı 287 |
 
-Site statik olduğu için mesajı alan bir sunucu yoktur. Doğrulanan mesaj, `buildMailtoUrl` (224) ile ziyaretçinin kendi e-posta uygulamasında doldurulmuş olarak açılır.
+Sitenin kendi sunucusu olmadığı için doğrulanan mesaj `sendMessage` (239) ile FormSubmit servisine gönderilir, servis onu e-posta olarak iletir. Gönderim sırasında buton kapanır, başarıda form temizlenir. Hata olursa yazılanlar korunur ve mesajı ziyaretçinin e-posta uygulamasında hazır açan bağlantı çıkar (`createMailLink` 259). Görünmeyen `_honey` alanı otomatik form dolduran robotları yakalar.
 
 ### Güvenli kodlama
-- Kullanıcı girdisi ve API verisi `textContent` ile yazılır; projede `innerHTML` kullanılmaz (`js/main.js` 44). Örneğin iletişim formunda ada yazılan `<b>` etiketi çalışmaz, düz metin olarak görünür.
-- Dış bağlantılar `isSafeUrl` (`js/main.js` 64) ile denetlenir; yalnızca `http/https` adresleri eklenir.
+- Kullanıcı girdisi ve API verisi `textContent` ile yazılır; projede `innerHTML` kullanılmaz (`js/main.js` 46). Örneğin iletişim formunda ada yazılan `<b>` etiketi çalışmaz, düz metin olarak görünür.
+- Dış bağlantılar `isSafeUrl` (`js/main.js` 66) ile denetlenir; yalnızca `http/https` adresleri eklenir.
 - Ziyaretçinin yapıştırdığı C kodu çalıştırılmaz ve hiçbir yere gönderilmez; hesap makinesi `eval` kullanmaz, işlemi kendisi çözümler (`calculate`, `js/assistant-tools.js` 170).
 - Sitenin kullandığı API'ler anahtar gerektirmez; depoda gizli bilgi yoktur.
 
@@ -245,6 +246,8 @@ Asistan denemesi üç anahtarsız servis daha kullanır (`js/assistant-tools.js`
 | Frankfurter | Avrupa Merkez Bankası döviz kuru | Para birimi | `answerCurrency` 91 |
 | Vikipedi | Maddenin ilk iki cümlesi ve bağlantısı | Arama ifadesi | `answerFromWikipedia` 116 |
 
+**FormSubmit** iletişim formundaki mesajı e-postaya iletir (`js/contact.js` 239). Hesap ya da anahtar gerektirmez, bu yüzden depoda gizli bilgi bulunmaz. Yalnızca ziyaretçinin yazdığı ad, e-posta, konu ve mesaj gider; kullanıldığı formda yazar.
+
 ## Projelerin otomatik güncellenmesi
 
 KodMentor ve Yerel LLM Asistanı'nın depoları gizlidir; ziyaretçinin tarayıcısı bunları okuyamaz. Bu yüzden:
@@ -269,7 +272,7 @@ Site statik dosyalardan oluşur ve **GitHub Pages** ile yayınlanır. Yayına al
 | Alan adı | `muhammetak-ceng.github.io`: GitHub'ın hesaba verdiği ücretsiz alt alan adı. Site, depo adından gelen `/web-portfolyo/` yolunda durur |
 | Göreli yollar | Dosyalar `css/style.css` gibi göreli adreslerle çağrılır; site alt yolda, yerel sunucuda ve zip'ten aynı şekilde açılır |
 | HTTPS | Zorunlu (`Enforce HTTPS`): `http://` istekleri `301` ile `https://` adresine yönlenir |
-| Önbellek | Sunucu dosyaları 10 dakika önbellekletir (`max-age=600`). `data.json` `no-cache` ile istendiği için her açılışta güncelliği sorulur (`js/main.js` 104) |
+| Önbellek | Sunucu dosyaları 10 dakika önbellekletir (`max-age=600`). `data.json` `no-cache` ile istendiği için her açılışta güncelliği sorulur. CSS ve JavaScript dosyaları sürüm numarasıyla çağrılır (`js/main.js?v=2`); bu dosyalar değişince numara artırılır ve tarayıcı eski kopyayı kullanmaz. Yine de uyumsuz bir dosya kalırsa `showDataError` (`js/main.js` 148) dosyaları tazeleyip sayfayı yeniler (`loadPortfolioData`, `js/main.js` 106) |
 | Hata sayfası | Olmayan adreslerde `404` durum koduyla `404.html` gösterilir |
 | Paylaşım önizlemesi | Bağlantı bir sohbette ya da sosyal medyada paylaşılınca başlık, açıklama ve ada görseli çıkar (Open Graph etiketleri, `img/onizleme.jpg`) |
 
@@ -303,6 +306,7 @@ Yerelde VS Code **Live Server** ile ya da `python -m http.server 5500` komutuyla
 - Konuyu ve sitenin terminal komutlarıyla (`cd`, `ls`, `cat`) gezilmesi fikrini ben belirledim.
 - Hazır bir portfolyoya benzemesini istemedim; tasarımı bu nedenle birkaç kez baştan yaptırdım. Bir denemede girişi kalabalık, yazıları ve renkleri baskın buldum; sadeleştirttim ve gerçek ekran görüntüleri koydurdum. Sonra belli kalıplara benzemeyen, etkileşimli ama göz yormayan bir site istedim; proje adası bunun üzerine tasarlandı. Büyütülen görüntünün boşluğa tıklayınca kapanmasını da ben istedim.
 - İki büyük projenin sayfasını uzun yazıyla değil, ziyaretçinin kendisinin deneyebileceği biçimde istedim. Kullanılan modelleri eklettim, işe yaramayan bellek hesabını ve bilgisayarımın donanım bilgisini kaldırttım.
+- İletişim formundaki mesajın e-posta uygulaması açılmadan, doğrudan bana ulaşmasını istedim.
 - Projeler sayfasının GitHub hesabıma bağlanmasını istedim: herkese açık depolarım ve kullanılan diller GitHub API'den canlı gelir. Commit listesi gibi gereksiz bulduğum kısımları çıkarttım.
 - Tanıtılan projeleri, eğitim bilgilerimi ve Hakkımda sayfasının içeriğini ben sağladım.
 - Ara sürümleri deneyip beğenmediğim yerleri (ilk terminal komutları, Hakkımda metni, logo) değiştirttim; telefonda fark ettiğim terminal kaydırma sorununu düzelttirdim.
