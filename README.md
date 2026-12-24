@@ -16,7 +16,7 @@ Bilgisayar mühendisliği öğrencisi **Muhammet AK**'ın projelerini tek yerden
 |---|---|---|
 | Ana sayfa | `index.html` | Gerçek ekran görüntülü tanıtım, üzerinde çalışılan iki proje, diğer projeler ve komutla gezilen terminal |
 | Projeler | `projects.html` | Arama, kategori ve favori filtresi; GitHub API'den canlı depo listesi ve dil dağılımı |
-| Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sayfa: projenin denemesi, sorun, çözüm, özellikler, varsa ekran görüntüleri; önceki / sonraki proje |
+| Proje detayı | `project.html?id=...` | Adresteki `id` değerine göre oluşturulan sayfa: sorun, çözüm, özellikler, projenin denemesi ve varsa büyütülebilen ekran görüntüleri; önceki / sonraki proje |
 | Hakkımda | `about.html` | Eğitim bilgileri, çalışılan konular, projelerde kullanılan dilleri gösteren matris, yetkinlikler, eğitimler, hedefler ve verilerden oluşturulan proje zaman çizelgesi |
 | İletişim | `contact.html` | Doğrulanan, taslağı saklanan ve mesajı e-posta uygulamasında hazır açan form |
 | Hata sayfası | `404.html` | Olmayan bir adrese gidilince GitHub Pages'in gösterdiği sayfa |
@@ -67,6 +67,7 @@ web-portfolyo/
 │   ├── terminal.js          # Ana sayfadaki terminal
 │   ├── projects.js          # Arama, filtreleme ve GitHub API
 │   ├── project-detail.js    # Proje detay sayfası
+│   ├── lightbox.js          # Ekran görüntüsünü sayfada büyütür; boşluğa tıklayınca kapanır
 │   ├── about.js             # Zaman çizelgesi
 │   ├── matrix.js            # Proje / dil matrisi
 │   └── contact.js           # Form doğrulama ve taslak
@@ -74,7 +75,7 @@ web-portfolyo/
 │   ├── data.json            # Projeler, diller ve dil modelinin cümleleri (fetch ile okunur)
 │   └── data.js              # data.json'ın kopyası; site sunucusuz açıldığında yedek olarak kullanılır
 ├── fonts/                   # Anybody ve Commissioner yazı tipleri ile lisansları (SIL Open Font License)
-├── img/                     # Favicon, proje çizimleri ve ekran görüntüleri
+├── img/                     # Favicon, proje çizimleri ve gerçek ekran görüntüleri; screenshots/ bu README içindir
 ├── scripts/
 │   └── update-projects.mjs  # Projelerin güncel durumunu data.json'a aktarır (sitede çalışmaz)
 └── .github/workflows/
@@ -104,23 +105,23 @@ Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır v
 ### HTML
 | Gereksinim | Konum |
 |---|---|
-| En az 3 ayrı sayfa | 5 HTML dosyası (yukarıdaki tablo) |
+| En az 3 ayrı sayfa | 5 sayfa ve hata sayfası `404.html` (yukarıdaki tablo) |
 | Ortak gezinme menüsü | Her sayfada `<nav class="main-nav">` (`index.html` 26) |
 | Anlamsal etiketler | `header` (`index.html` 22), `nav` (26), `main` (44), `section` (45), `footer` (125); `article` (`about.html` 74); `search` (`projects.html` 56) |
 | `meta viewport` | Her sayfada 5. satır |
 | Doğrulama nitelikli form | `contact.html` 64: `required`, `type="email"`, `minlength`, `maxlength` |
-| Anlamlı `alt` metni | `about.html` 75; `index.html` içindeki ekran görüntüleri; proje görselleri için `data/data.json` içindeki `imageAlt` ve `alt` |
+| Anlamlı `alt` metni | `index.html` 61–62, `about.html` 75; proje görselleri için `data/data.json` içindeki `imageAlt` ve `alt` |
 
 ### CSS (`css/style.css`)
 | Gereksinim | Satır |
 |---|---|
 | CSS değişkenleri | `:root` 57, koyu tema `html.dark` 99, proje tonları `.project-color` 657 |
 | Flexbox | `.header-inner` 360, `.candidates` 607, `.toolbar` 1393 |
-| CSS Grid | `.hero-grid` 506, `.feature` 712, `.project-card` 1295, `.memory-cells` 903, `.contact-grid` 1883 |
+| CSS Grid | `.hero-grid` 506, `.feature` 712, `.project-card` 1295, `.memory-cells` 903, `.contact-grid` 1944 |
 | Mobilde açılıp kapanan menü | `.main-nav` 386, `.main-nav.is-open` 398 |
-| Medya sorguları | `640px` 2186, `768px` 2206, `1024px` 2273 |
-| Geçiş ve animasyon | `transition` 299, `@view-transition` 2143, `@keyframes settle` 2148, `@keyframes spin` 2155, `@keyframes pop` 2161; hareket azaltma tercihi `prefers-reduced-motion` 2168 |
-| `:hover` ve `:focus` | `:focus-visible` 221, `.btn-primary:hover` 308, `.form-control:focus` 1943 |
+| Medya sorguları | `640px` 2253, `768px` 2273, `1024px` 2340 |
+| Geçiş ve animasyon | `transition` 299, `@view-transition` 2204, `@keyframes settle` 2209, `@keyframes spin` 2216, `@keyframes appear` 2222, `@keyframes pop` 2228; hareket azaltma tercihi `prefers-reduced-motion` 2235 |
+| `:hover` ve `:focus` | `:focus-visible` 221, `.btn-primary:hover` 308, `.form-control:focus` 2004 |
 
 ### Duyarlı düzen
 
@@ -135,8 +136,8 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 
 ### Erişilebilirlik
 
-- **Yapı:** `lang="tr"`, her sayfada tek `h1`, sıralı başlıklar, etiketli bölgeler (`aria-labelledby`) ve "İçeriğe geç" bağlantısı.
-- **Klavye:** Bütün işlemler klavyeyle yapılır, odak her zaman görünür (`:focus-visible`). Menü Escape ile kapanır ve odak butona döner. Hatalı formda odak ilk hatalı alana gider.
+- **Yapı:** `lang="tr"`, her sayfada tek `h1`, sıralı başlıklar, etiketli bölgeler (`aria-labelledby`); kısa hata sayfası dışında her sayfada "İçeriğe geç" bağlantısı.
+- **Klavye:** Bütün işlemler klavyeyle yapılır, odak her zaman görünür (`:focus-visible`). Menü ve büyütülen ekran görüntüsü Escape ile kapanır, odak açıldığı yere döner. Hatalı formda odak ilk hatalı alana gider.
 - **Ekran okuyucu:** Menü `aria-expanded`, filtreler ve favoriler `aria-pressed`, form hataları `aria-invalid` ve `aria-describedby`, denemelerin sonucu `role="status"` ile bildirilir.
 - **Renk ve hareket:** Metin renklerinin sayfa zeminleriyle kontrastı iki temada da en az 5,5:1'dir. Hareket azaltma tercihi olan kullanıcıda animasyonlar kapanır.
 - **Test:** axe-core 4.10 ile bütün sayfalar açık (1280 px) ve koyu (390 px) temada tarandı; ihlal kalmadı.
@@ -146,7 +147,7 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 |---|---|
 | Harici `.js`, satır içi olay yok | `js/` klasörü |
 | 3+ farklı olay | `click` (`js/main.js` 299), `input` (`js/projects.js` 173), `change` (`js/projects.js` 189), `submit` (`js/contact.js` 258, `js/terminal.js` 323), `keydown` (`js/terminal.js` 329, `js/xray.js` 145), `focusout` (`js/contact.js` 272), `scroll` (`js/main.js` 344) |
-| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createFeature` (`js/home.js` 7), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 139), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
+| JSON'dan `createElement` ile öğe oluşturma | `createElement` yardımcısı (`js/main.js` 43), `createFeature` (`js/home.js` 7), `createProjectCard` (`js/main.js` 208), `renderProject` (`js/project-detail.js` 141), `renderLanguageMatrix` (`js/matrix.js` 62), `createTimelineItem` (`js/about.js` 6) |
 | Arama ve filtreleme | `getVisibleProjects` (`js/projects.js` 48) |
 | `classList` ile görünüm değiştirme | `toggleTheme` (`js/main.js` 258), `setupMobileNav` (`js/main.js` 288), `setActiveFilterButton` (`js/projects.js` 145), `toggleXray` (`js/xray.js` 87) |
 
@@ -167,9 +168,14 @@ Stiller mobil öncelikli yazılmıştır: temel kurallar telefon içindir, medya
 Site statik olduğu için mesajı alan bir sunucu yoktur. Doğrulanan mesaj, `buildMailtoUrl` (224) ile ziyaretçinin kendi e-posta uygulamasında doldurulmuş olarak açılır.
 
 ### Güvenli kodlama
-- Kullanıcı girdisi ve API verisi `textContent` ile yazılır; projede `innerHTML` kullanılmaz (`js/main.js` 43).
+- Kullanıcı girdisi ve API verisi `textContent` ile yazılır; projede `innerHTML` kullanılmaz (`js/main.js` 43). Örneğin iletişim formunda ada yazılan `<b>` etiketi çalışmaz, düz metin olarak görünür.
 - Dış bağlantılar `isSafeUrl` (`js/main.js` 56) ile denetlenir; yalnızca `http/https` adresleri eklenir.
 - Sitenin kullandığı API anahtar gerektirmez; depoda gizli bilgi yoktur.
+
+### Kod yönetimi
+- Kod, herkese açık GitHub deposundadır; `css/`, `js/`, `img/`, `data/` ve `fonts/` klasörlerine ayrılmıştır.
+- Commit mesajları yapılan işin türüyle başlar: `feat` (yeni özellik), `fix` (düzeltme), `style` (görünüm), `refactor` (kod düzeni), `docs` (belge), `chore` (bakım ve otomatik güncelleme).
+- Her JavaScript dosyası tek bir işten sorumludur ve başında ne yaptığını anlatan bir açıklama bulunur. Değişken ve fonksiyon adları yaptıkları işi söyler (`loadPortfolioData`, `renderStatus`, `getVisibleProjects`).
 
 ## Kullanılan API
 
@@ -224,12 +230,14 @@ Yerelde VS Code **Live Server** ile ya da `python -m http.server 5500` komutuyla
 ## Yapay zekâ / kaynak kullanım beyanı
 
 - **Claude Code (Anthropic):** sitenin ilk sürümü ile yeniden tasarımlarının HTML, CSS ve JavaScript kodu, proje denemeleri, dil modeli, terminal, proje / dil matrisi, proje detay sayfası, projelerin otomatik güncellenmesi, proje çizimleri, metin taslakları, hata sayfası, testler ve bu README. Son tasarımda `frontend-design` ve `modern-web-guidance` rehberlerinden yararlanıldı.
-- **Google Antigravity:** ilk sürümün kod incelemesi, erişilebilirlik ve duyarlı düzen düzeltmeleri.
+- **Google Antigravity:** ilk sürümün kod incelemesi, erişilebilirlik ve duyarlı düzen düzeltmeleri; sonraki bir sürümde hata taraması.
+- **İncelenen siteler:** Son tasarımda yazı boyutları ve sadelik için bilinen kişisel siteler incelendi (leerob.com, brittanychiang.com, emilkowal.ski, taniarascia.com). Bu sitelerden kod, metin ya da görsel alınmadı.
+- **Yazı tipleri:** Google Fonts'taki `Commissioner` ve `Anybody` (SIL Open Font License; lisans metinleri `fonts/` klasöründe).
 
 **Benim yaptıklarım ve kararlarım:**
 
 - Konuyu ve sitenin terminal komutlarıyla (`cd`, `ls`, `cat`) gezilmesi fikrini ben belirledim.
-- Hazır bir portfolyoya benzemesini istemedim; tasarımı bu nedenle iki kez baştan yaptırdım. Son denemede girişi kalabalık, yazıları ve renkleri baskın buldum; sadeleştirttim ve gerçek ekran görüntüleri koydurdum.
+- Hazır bir portfolyoya benzemesini istemedim; tasarımı bu nedenle iki kez baştan yaptırdım. Son denemede girişi kalabalık, yazıları ve renkleri baskın buldum; sadeleştirttim ve gerçek ekran görüntüleri koydurdum. Büyütülen görüntünün boşluğa tıklayınca kapanmasını da ben istedim.
 - Projeler sayfasının GitHub hesabıma bağlanmasını istedim: herkese açık depolarım ve kullanılan diller GitHub API'den canlı gelir. Commit listesi gibi gereksiz bulduğum kısımları çıkarttım.
 - Tanıtılan projeleri, eğitim bilgilerimi ve Hakkımda sayfasının içeriğini ben sağladım.
 - Ara sürümleri deneyip beğenmediğim yerleri (ilk terminal komutları, Hakkımda metni, logo) değiştirttim; telefonda fark ettiğim terminal kaydırma sorununu düzelttirdim.
