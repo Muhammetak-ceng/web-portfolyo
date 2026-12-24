@@ -167,11 +167,11 @@ Ayrı bir arka uç ve veritabanı yoktur: sitenin içeriği herkese açıktır v
 |---|---|
 | CSS değişkenleri | `:root` 51, koyu tema `html.dark` 102, proje tonları `.project-color` 822 |
 | Flexbox | `.header-inner` 376, `.stop-actions` 693, `.candidates` 772, `.toolbar` 1663 |
-| CSS Grid | `.hero-grid` 524, `.detail-top-grid` 1819, `.project-card` 1565, `.model-map` 1942, `.contact-grid` 2355 |
+| CSS Grid | `.hero-grid` 524, `.detail-top-grid` 1819, `.project-card` 1565, `.model-map` 1942, `.contact-grid` 2351 |
 | Mobilde açılıp kapanan menü | `.main-nav` 402, `.main-nav.is-open` 414 |
-| Medya sorguları | `640px` 2679, `768px` 2699, `1024px` 2786 |
-| Geçiş ve animasyon | `transition` 315, `@view-transition` 2615, `@keyframes settle` 2620, `@keyframes spin` 2627, `@keyframes appear` 2633, `@keyframes pop` 2654, `@keyframes settle-in` 2640, `@keyframes walk` 2648; hareket azaltma tercihi `prefers-reduced-motion` 2661 |
-| `:hover` ve `:focus` | `:focus-visible` 232, `.btn-primary:hover` 324, `.form-control:focus` 2415 |
+| Medya sorguları | `640px` 2675, `768px` 2695, `1024px` 2778 |
+| Geçiş ve animasyon | `transition` 315, `@view-transition` 2611, `@keyframes settle` 2616, `@keyframes spin` 2623, `@keyframes appear` 2629, `@keyframes pop` 2650, `@keyframes settle-in` 2636, `@keyframes walk` 2644; hareket azaltma tercihi `prefers-reduced-motion` 2657 |
+| `:hover` ve `:focus` | `:focus-visible` 232, `.btn-primary:hover` 324, `.form-control:focus` 2411 |
 
 ### Duyarlı düzen
 

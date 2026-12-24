@@ -2270,12 +2270,8 @@ html:has(.lightbox[open]) {
   color: var(--text-muted);
 }
 
-.about-columns {
-  display: grid;
-  gap: var(--space-lg);
-}
-
-.about-columns p {
+.about-next p {
+  max-width: 42rem;
   margin-top: var(--space-sm);
 }
 
@@ -2718,10 +2714,6 @@ textarea.form-control {
 
   .nav-link {
     padding: 0.5rem 0;
-  }
-
-  .about-columns {
-    grid-template-columns: 1fr 1fr;
   }
 
   /* Adanın gerçek eş yükselti eğrileri; yazının altına girmeyecek kadar sağda */
