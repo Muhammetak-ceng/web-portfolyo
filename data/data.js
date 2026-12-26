@@ -132,8 +132,8 @@ window.PORTFOLIO_DATA = {
       },
       "latest": {
         "version": "0.1.1",
-        "date": "2026-12-22",
-        "commits": 51,
+        "date": "2026-12-25",
+        "commits": 52,
         "added": [
           "Klavye kısayolları",
           "Deney kaydı"
@@ -438,9 +438,9 @@ window.PORTFOLIO_DATA = {
         }
       ],
       "latest": {
-        "version": "Mira 0.39.5",
-        "date": "2026-12-24",
-        "commits": 133
+        "version": "Mira 0.40.1",
+        "date": "2026-12-26",
+        "commits": 137
       },
       "demos": [
         {
