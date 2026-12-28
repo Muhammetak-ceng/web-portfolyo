@@ -439,8 +439,8 @@ window.PORTFOLIO_DATA = {
       ],
       "latest": {
         "version": "Mira 0.43.2",
-        "date": "2026-12-27",
-        "commits": 139
+        "date": "2026-12-28",
+        "commits": 144
       },
       "demos": [
         {
