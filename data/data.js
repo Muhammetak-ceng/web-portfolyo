@@ -132,8 +132,8 @@ window.PORTFOLIO_DATA = {
       },
       "latest": {
         "version": "0.1.1",
-        "date": "2026-12-29",
-        "commits": 56,
+        "date": "2027-01-02",
+        "commits": 57,
         "added": [
           "Klavye kısayolları",
           "Deney kaydı"
